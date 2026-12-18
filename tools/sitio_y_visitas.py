@@ -61,4 +61,4 @@ def visitas():
 
 sitio()
 visitas()
-print('ok')
+print("panel ok")
