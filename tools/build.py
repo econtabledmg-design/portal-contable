@@ -1,0 +1,123 @@
+import sys,os
+HEAD='''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{{color-scheme:light dark;--bg:#0a2540;--ink:#fff;--sky:#8fd3ff;--pink:#ff5c8a;--card:#0f3157;--line:#24507e;--mute:#b9cde3}}
+*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}}
+h1,h2{{line-height:1.05;margin:0}}
+.wrap{{max-width:1240px;margin:0 auto;padding:0 18px}}
+@media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
+header{{border-bottom:1px solid var(--line)}}
+header .wrap{{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}}
+.logo{{font-weight:700;font-size:18px;color:inherit;text-decoration:none}}.logo b{{color:var(--pink)}}
+nav{{display:flex;gap:6px;overflow-x:auto}}
+nav a{{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}}
+nav a.on{{background:var(--sky);color:var(--bg);font-weight:600}}
+.hero{{padding:34px 0 10px}}
+.hero h1{{font-weight:300;font-size:clamp(32px,6vw,52px)}}
+.hero p{{color:var(--mute);max-width:66ch;margin:10px 0 0}}
+.law{{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}}
+.grid{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}}
+@media(max-width:860px){{.grid{{grid-template-columns:minmax(0,1fr)}}}}
+form{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}}
+label{{display:grid;gap:5px;font-size:14px;color:var(--mute)}}
+label small{{font-size:13px;opacity:.85}}
+input,select{{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}}
+input:focus-visible,select:focus-visible,button:focus-visible{{outline:3px solid var(--sky);outline-offset:2px}}
+.two{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}}
+.chk{{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}}
+.chk input{{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}}
+.sample{{font-size:13px;color:var(--mute);margin:0}}
+.out{{display:grid;gap:16px;align-content:start}}
+.total{{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}}
+.total span{{font-size:14px;font-weight:600}}
+.total strong{{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}}
+.total p{{margin:0;font-size:14px}}
+.rows{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}}
+.row{{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}}
+.row:last-child{{border:0}}
+.row b{{font-weight:600}}.row em{{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}}
+.row .v{{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}}
+.acts{{display:flex;gap:10px;flex-wrap:wrap}}
+button{{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}}
+.pri{{background:var(--pink);color:#fff}}.sec{{background:transparent;color:var(--ink);border:1px solid var(--line)}}
+.note{{font-size:13px;color:var(--mute)}}
+.warn{{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}}
+.ad{{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}}
+.rules{{border-top:1px solid var(--line);padding:30px 0 40px}}
+.rules h2{{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}}
+.rl{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}}
+.rl div{{background:var(--card);border-radius:14px;padding:16px}}
+.rl b{{display:block;color:var(--sky);margin-bottom:4px}}
+.rl p{{margin:0;font-size:15px;color:var(--mute)}}
+footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../">Portal<b>Contable</b> AR</a>
+  <nav aria-label="Calculadoras">{nav}</nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>{h1}</h1>
+  <p>{lead}</p>
+  <span class="law">{law}</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+{form}
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>{totlabel}</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Que un contador revise mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Prototipo: acá va el formulario de contacto del estudio.</p>
+    <p class="note">Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>{rulesh}</h2>
+  <div class="rl">{rules}</div>
+</div></section>
+<footer><div class="wrap">Portal Contable AR · Calculadoras revisadas por contador público.</div></footer>
+<script>
+{{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{{s=String(s).replace(/\\./g,'').replace(',','.').replace(/[^\\d.]/g,'');return parseFloat(s)||0}};
+const pd=s=>{{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${{n}}</b><span class="v">${{v}}</span><em>${{e}}</em></div>`;
+{js}
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{{$('ctaMsg').hidden=false}});
+$('cp').addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}}catch(e){{$('cp').textContent='No se pudo copiar'}}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)}});
+calc();
+}}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={{}},t={{}},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{{was[e.id]=v(e)}}));addEventListener('input',e=>{{t[e.target.id]=1;h?.snapshot(()=>({{_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}}))}},true);h?.ready(async d=>{{await L;d._?.forEach(([i,a,b])=>{{const e=$(i);if(e&&was[i]===a){{if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{{bubbles:true}}))}}}})}})</script>
+</body>
+</html>
+'''
+NAV=[("Inicio","../"),("Indemnización","../indemnizacion/"),("Aguinaldo","../aguinaldo/"),("Vacaciones","../vacaciones/")]
+def build(slug,**k):
+    k['nav']='\n    '.join(f'<a{" class=\"on\"" if u==f"../{slug}/" else ""} href="{u}">{n}</a>' for n,u in NAV)
+    k['rules']=''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in k['rules'])
+    os.makedirs(slug,exist_ok=True)
+    open(f'{slug}/index.html','w',encoding='utf-8').write(HEAD.format(**k))
