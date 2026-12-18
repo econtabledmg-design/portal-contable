@@ -48,6 +48,7 @@ build('aguinaldo',
 }''')
 
 build('vacaciones',
+  conv="{sueldo:'sue',ing:'ing'}",
   title='Calculadora de vacaciones 2026: días y cuánto cobrás | Portal Contable AR',
   desc='Calculá cuántos días de vacaciones te corresponden según tu antigüedad y cuánto cobrás (sueldo dividido 25), con las reglas vigentes tras la Ley 27.802. Revisada por contador público.',
   h1='¿Cuántos días de vacaciones te tocan y cuánto cobrás?',

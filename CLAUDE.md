@@ -24,3 +24,9 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Aguinaldo: 50% de la mejor remuneración mensual del semestre; proporcional por días trabajados en el semestre; neto estimado con 17% de aportes (sin Ganancias); vence 30/6 y 18/12 con 4 días hábiles de plazo.
 - Vacaciones: escala art. 150 (14/21/28/35 días, antigüedad al 31/12); valor día = sueldo/25 (art. 155, sin cambios por Ley 27.802); si trabajó menos de la mitad de los días hábiles del año, 1 día cada 20 trabajados (días hábiles aproximados, sin feriados).
 - `tools/build.py` tiene la plantilla común de las calculadoras y `tools/pages.py` sus contenidos. Para regenerar: `python3 tools/pages.py` desde la raíz del repo. La de indemnización es anterior y está escrita a mano.
+
+## Convenios colectivos
+- `assets/convenios.js`: escalas y adicionales de cada convenio (Comercio 130/75, UOM 260/75, SATSAID-ATVC 223/75, Sanidad 122/75, UOCRA 76/75, Gastronómicos 389/04). Es el único archivo a actualizar cuando cambian las paritarias: cambiar `mes`, `fuente` y los básicos de `cats`.
+- `assets/convenio-ui.js`: selector que se muestra arriba de cada calculadora (`<div id="conv">` + `initConvenio({...})`). Calcula básico + antigüedad + presentismo y carga el sueldo; en indemnización también carga el promedio del convenio para el tope (estimado como promedio de los básicos).
+- Cada convenio tiene una lista `verificar` con puntos que el contador todavía no confirmó; se muestran en pantalla como "A confirmar". Al confirmarlos, borrarlos de la lista.
+- UOCRA: régimen de Fondo de Cese Laboral (Ley 22.250), la indemnización del art. 245 no aplica; se muestra un aviso.

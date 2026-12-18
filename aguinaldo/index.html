@@ -75,6 +75,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 </div></section>
 <main class="wrap grid">
   <form id="f" novalidate>
+    <div id="conv"></div>
     <div class="two">
       <label>Semestre<select id="sem"><option value="1">1.º (enero a junio)</option><option value="2" selected>2.º (julio a diciembre)</option></select></label>
       <label>Año<input id="anio" type="number" min="2000" max="2100" value="2026"></label>
@@ -106,6 +107,8 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
   <div class="rl"><div><b>Cuánto es</b><p>El 50% de la mejor remuneración mensual devengada en el semestre.</p></div><div><b>Cuándo se paga</b><p>La primera cuota vence el 30 de junio y la segunda el 18 de diciembre, con hasta 4 días hábiles de plazo.</p></div><div><b>Proporcional</b><p>Si no trabajaste el semestre completo, cobrás la parte proporcional a los días trabajados.</p></div><div><b>Descuentos</b><p>Lleva los aportes habituales: 11% jubilación, 3% PAMI y 3% obra social. Puede tener retención de Ganancias.</p></div></div>
 </div></section>
 <footer><div class="wrap">Portal Contable AR · Calculadoras revisadas por contador público.</div></footer>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/convenio-ui.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -139,6 +142,7 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 $('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
 calc();
+window.initConvenio&&initConvenio({sueldo:'sue'});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>

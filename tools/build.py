@@ -73,6 +73,7 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
 </div></section>
 <main class="wrap grid">
   <form id="f" novalidate>
+    <div id="conv"></div>
 {form}
     <p class="sample">Los valores cargados son un ejemplo.</p>
   </form>
@@ -94,6 +95,8 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
   <div class="rl">{rules}</div>
 </div></section>
 <footer><div class="wrap">Portal Contable AR · Calculadoras revisadas por contador público.</div></footer>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/convenio-ui.js"></script>
 <script>
 {{
 const $=i=>document.getElementById(i);
@@ -109,6 +112,7 @@ $('f').addEventListener('submit',e=>e.preventDefault());
 $('cta').addEventListener('click',()=>{{$('ctaMsg').hidden=false}});
 $('cp').addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}}catch(e){{$('cp').textContent='No se pudo copiar'}}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)}});
 calc();
+window.initConvenio&&initConvenio({conv});
 }}
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={{}},t={{}},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{{was[e.id]=v(e)}}));addEventListener('input',e=>{{t[e.target.id]=1;h?.snapshot(()=>({{_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}}))}},true);h?.ready(async d=>{{await L;d._?.forEach(([i,a,b])=>{{const e=$(i);if(e&&was[i]===a){{if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{{bubbles:true}}))}}}})}})</script>
@@ -117,6 +121,7 @@ calc();
 '''
 NAV=[("Inicio","../"),("Indemnización","../indemnizacion/"),("Aguinaldo","../aguinaldo/"),("Vacaciones","../vacaciones/")]
 def build(slug,**k):
+    k.setdefault('conv',"{sueldo:'sue'}")
     k['nav']='\n    '.join(f'<a{" class=\"on\"" if u==f"../{slug}/" else ""} href="{u}">{n}</a>' for n,u in NAV)
     k['rules']=''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in k['rules'])
     os.makedirs(slug,exist_ok=True)

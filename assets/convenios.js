@@ -1,0 +1,88 @@
+/* Datos de convenios colectivos. Un solo archivo para todas las calculadoras.
+   Para actualizar una escala: cambiar "mes", "fuente" y los básicos de "cats".
+   verificar: lista de puntos que el contador todavía no confirmó (se muestran en pantalla).
+   Fórmula del sueldo remunerativo mensual estimado:
+     básico + antigüedad (antPct% del básico por año, o antFijo $ por año) + presentismo (presPct% sobre básico+antigüedad, o presSobreBasico% solo sobre el básico)
+   noRem: sumas no remunerativas habituales (se informan aparte, no entran en el sueldo). */
+window.CONVENIOS = [
+  {
+    id: 'comercio', nombre: 'Comercio', cct: '130/75', mes: 'noviembre 2026',
+    fuente: 'https://calcularsueldo.com.ar/?p=16667',
+    antPct: 1, presPct: 8.33,
+    noRem: 120000, noRemNota: 'Suma fija de $120.000 (desde diciembre empieza a pasar al básico en cuotas de $20.000). En el convenio la antigüedad y el presentismo también se calculan sobre esta suma.',
+    cats: [
+      ['Maestranza A', 1233448], ['Maestranza B', 1236969], ['Maestranza C', 1249305],
+      ['Administrativo A', 1246664], ['Administrativo B', 1251955], ['Administrativo C', 1257240],
+      ['Administrativo D', 1273103], ['Administrativo E', 1286320], ['Administrativo F', 1305707],
+      ['Cajero A', 1251069], ['Cajero B', 1257240], ['Cajero C', 1265171],
+      ['Auxiliar A', 1251069], ['Auxiliar B', 1259881], ['Auxiliar C', 1288963],
+      ['Auxiliar especializado A', 1261647], ['Auxiliar especializado B', 1277508],
+      ['Vendedor A', 1251069], ['Vendedor B', 1277511], ['Vendedor C', 1286320], ['Vendedor D', 1305707]
+    ],
+    verificar: []
+  },
+  {
+    id: 'uom', nombre: 'Metalúrgicos UOM (Rama 17, mensualizados)', cct: '260/75', mes: 'noviembre 2026',
+    fuente: 'https://calcularsueldo.com.ar/?p=16718',
+    antPct: 1, presPct: 0,
+    noRem: 50000, noRemNota: 'Gratificación extraordinaria de $50.000 de noviembre. En diciembre rige un aumento del 4% sobre los básicos. Ingreso mínimo global de referencia: $1.187.653 (nov.) y $1.219.153 (dic.).',
+    cats: [
+      ['Administrativo de 1.ª', 901251.29], ['Administrativo de 2.ª', 1000218.13], ['Administrativo de 3.ª', 1154899.99], ['Administrativo de 4.ª', 1261330.39],
+      ['Técnico de 1.ª', 901251.29], ['Técnico de 2.ª', 1000372.62], ['Técnico de 3.ª', 1069235.81], ['Técnico de 4.ª', 1212900.30], ['Técnico de 5.ª', 1261379.61], ['Técnico de 6.ª', 1381074.47],
+      ['Auxiliar de 1.ª', 866985.94], ['Auxiliar de 2.ª', 943543.99], ['Auxiliar de 3.ª', 1073763.49]
+    ],
+    verificar: ['Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios jornalizados cobran por hora y no están en esta lista.']
+  },
+  {
+    id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'noviembre 2026',
+    fuente: 'https://calcularsueldo.com.ar/?p=16441',
+    antFijo: 18032.61, presSobreBasico: 10,
+    noRem: null, noRemNota: 'Además se pagan un viático general de $194.147 y una asignación no remunerativa según el grupo. Desde el 1/12/2026 el aumento del 3,6% pasa a ser remunerativo. Títulos: secundario $85.361,05 y terciario $170.722,10.',
+    cats: [
+      ['Grupo 1', 1803261.38], ['Grupo 2', 1707220.98], ['Grupo 3', 1605644.60], ['Grupo 4', 1515627.61],
+      ['Grupo 5', 1429540.47], ['Grupo 6', 1349425.92], ['Grupo 7', 1273190.04], ['Grupo 8', 1200781.28],
+      ['Grupo 9', 1132277.67], ['Grupo 10', 1050044.86], ['Grupo 11', 991366.39], ['Grupo 12', 935600.67]
+    ],
+    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.']
+  },
+  {
+    id: 'sanidad', nombre: 'Sanidad: clínicas y sanatorios FATSA', cct: '122/75', mes: 'noviembre 2026',
+    fuente: 'https://hacecuentas.com/trabajo/escalas/sanidad-clinicas-122-75',
+    antPct: 0, presPct: 0,
+    noRem: 70000, noRemNota: 'Asignación no remunerativa de $70.000 en noviembre y diciembre ($60.000 desde enero 2027).',
+    cats: [
+      ['Obstetricia e instrumentación', 1451261.46], ['Enfermería de piso o consultorios externos', 1349492.40],
+      ['Oficial de mantenimiento', 1312390.26], ['Personal administrativo de primera', 1277406.87]
+    ],
+    verificar: ['Adicional por antigüedad del convenio: todavía no se carga (cargá el sueldo de tu recibo).', 'Solo hay 4 categorías cargadas.']
+  },
+  {
+    id: 'uocra', nombre: 'Construcción UOCRA', cct: '76/75', mes: 'noviembre 2026 (zona A)',
+    fuente: 'https://www.elonce.com/uid-894487',
+    porHora: true, antPct: 0, presPct: 20,
+    noRem: null, noRemNota: 'Básicos por hora de la zona A. El sereno cobra $1.034.783 mensuales. Se toman 176 horas por mes (44 horas semanales) y el 20% de asistencia.',
+    cats: [['Oficial especializado', 7828], ['Oficial', 6697], ['Medio oficial', 6188], ['Ayudante', 5696]],
+    aviso: 'La construcción tiene un régimen propio (Ley 22.250): en lugar de indemnización y preaviso, el empleador deposita un Fondo de Cese Laboral. Esta calculadora de indemnización no aplica a obreros de la construcción.',
+    verificar: ['Horas mensuales (176) y forma de cálculo del 20% de asistencia.', 'Vigencia de la Ley 22.250 tras la Ley 27.802.']
+  },
+  {
+    id: 'gastro', nombre: 'Gastronómicos UTHGRA-FEHGRA', cct: '389/04', mes: '',
+    fuente: 'https://mundoempresarial.ar/escala-salarial-gastronomicos-2026/',
+    antPct: 0, presPct: 0, cats: [],
+    noRemNota: 'La escala cruza la clase del establecimiento (D a Especial) con la función del trabajador (1 a 7). Todavía no está cargada: usá el sueldo de tu recibo.',
+    verificar: ['Cargar la escala vigente y los adicionales (antigüedad, presentismo, alimentación).']
+  }
+];
+
+window.convSueldo = function (c, basico, anios) {
+  if (c.porHora) basico = basico * 176;
+  const ant = c.antFijo ? c.antFijo * anios : basico * (c.antPct || 0) / 100 * anios;
+  const pres = c.presSobreBasico ? basico * c.presSobreBasico / 100 : (basico + ant) * (c.presPct || 0) / 100;
+  return { basico, ant, pres, total: basico + ant + pres };
+};
+
+window.convPromedio = function (c) {
+  if (!c.cats.length) return 0;
+  const b = c.cats.map(x => c.porHora ? x[1] * 176 : x[1]);
+  return b.reduce((a, x) => a + x, 0) / b.length;
+};
