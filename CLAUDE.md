@@ -34,6 +34,12 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Cada convenio tiene una lista `verificar` con puntos que el contador todavía no confirmó; se muestran en pantalla como "A confirmar". Al confirmarlos, borrarlos de la lista.
 - UOCRA: régimen de Fondo de Cese Laboral (Ley 22.250), la indemnización del art. 245 no aplica; se muestra un aviso.
 
+## Agente de datos (automático, sin Claude)
+- `.github/workflows/datos.yml` corre todos los días 8:17 (hora Argentina) en GitHub Actions y ejecuta `tools/actualizar_datos.py`.
+- Baja de la API oficial del BCRA: Régimen de Transparencia (préstamos personales, hipotecarios, prendarios y plazos fijos de cada banco) y Estadísticas Monetarias v4.0 (UVA, CER, ICL). Guarda en `data/*.json` y el estado de cada fuente en `data/estado.json`. Si una fuente falla, deja el archivo anterior.
+- Calculadoras que usan esos datos: prestamos-personales, prestamos-prendarios, credito-hipotecario-uva, plazo-fijo (con `assets/financiero.js`). Si no hay datos, permiten cargar una tasa propia.
+- Pendientes de la tanda siguiente: Ganancias cuarta categoría (tablas ARCA), monotributo, Ingresos Brutos ARBA y actualización de alquileres (IPC INDEC).
+
 ## Marca
 - Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).
 - Colores: azul #1A4BA8, azul noche #0B2545, naranja #FF6B1A, dorado #B59A76, blanco.

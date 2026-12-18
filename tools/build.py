@@ -88,7 +88,7 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
       <button type="button" class="sec" id="cp">Copiar resultado</button>
     </div>
     <p class="note" id="ctaMsg" hidden>Muy pronto vas a poder dejarnos tu consulta desde acá.</p>
-    <p class="note">Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.</p>
+    <p class="note">{nota}</p>
   </section>
 </main>
 <div class="wrap"><div class="ad">Espacio publicitario</div></div>
@@ -97,7 +97,7 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
   <div class="rl">{rules}</div>
 </div></section>
 <footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
-<script src="../assets/convenios.js"></script>
+{scripts}<script src="../assets/convenios.js"></script>
 <script src="../assets/convenio-ui.js"></script>
 <script>
 {{
@@ -123,6 +123,8 @@ calc();
 '''
 NAV=[("Inicio","../"),("Indemnización","../indemnizacion/"),("Aguinaldo","../aguinaldo/"),("Vacaciones","../vacaciones/")]
 def build(slug,**k):
+    k.setdefault('scripts','')
+    k.setdefault('nota','Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.')
     k.setdefault('conv',"{sueldo:'sue'}")
     k['convdiv']='    <div id="conv"></div>\n' if k['conv'] else ''
     k['convinit']=f"window.initConvenio&&initConvenio({k['conv']});" if k['conv'] else ''

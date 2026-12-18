@@ -175,7 +175,7 @@ build('horas-extra',
   last=`Horas extra\\nValor hora: ${fmt(vh)}\\nTotal: ${fmt(tot)}\\nResultado orientativo.`;
 }''')
 
-build('iva',
+build('iva', nota='Resultado orientativo.',
   title='Calculadora de IVA Argentina 2026: agregar o quitar IVA | Estudio DMG',
   desc='Sumá o sacá el IVA de un precio en segundos: 21%, 10,5%, 27% y otras alícuotas vigentes en Argentina. Neto, IVA y total.',
   h1='Agregar o quitar IVA a un precio',
@@ -204,7 +204,7 @@ build('iva',
   last=`IVA ${a*100}%\\nNeto: ${f(neto)}\\nIVA: ${f(iva)}\\nTotal: ${f(t)}`;
 }''')
 
-build('interes-compuesto',
+build('interes-compuesto', nota='Simulación orientativa. No es una recomendación de inversión.',
   title='Calculadora de interés compuesto en pesos 2026 | Estudio DMG',
   desc='Calculá cuánto crece tu ahorro con interés compuesto: capital inicial, aporte mensual, tasa anual y plazo. Con ajuste opcional por inflación.',
   h1='¿Cuánto crece tu ahorro?',
@@ -236,3 +236,127 @@ build('interes-compuesto',
   $('rows').innerHTML=rows;
   last=`Interés compuesto\\nFinal: ${fmt(v)}\\nAportado: ${fmt(ap)}`+(inf?`\\nEn pesos de hoy: ${fmt(real)}`:'');
 }''')
+
+FIN_S = '<script src="../assets/financiero.js"></script>\n'
+
+def prestamo_js(archivo, mon, extra_rows=''):
+    return '''let D=null;
+const lineaSel=()=>D&&$('lin').value!==''?D[+$('lin').value]:null;
+function refill(){if(D)FIN.fillLineas($('lin'),D,{plazo:+$('pla').value||0,mon:%s})}
+$('pla').addEventListener('input',refill);
+function calc(){
+  const M=num($('mon').value),n=Math.max(1,+$('pla').value||1),f=lineaSel(),tea=f?f.tea:num($('tp').value),I=num($('ingr').value);
+  $('tpw').hidden=!!f;
+  const msg=$('msg');msg.innerHTML='';
+  if(!M||!tea){$('tot').textContent='$ 0';$('sum').textContent='Cargá el monto y elegí una línea o una tasa.';$('rows').innerHTML='';return}
+  const i=FIN.mensual(tea),c=FIN.cuota(M,i,n),T=c*n;
+  $('tot').textContent=fmt(c);
+  $('sum').textContent=`${n} cuotas · total a pagar ${fmt(T)}`+(f?` · ${f.banco}`:'');
+  let r=row('Cuota mensual',fmt(c),'Sistema francés, sin IVA ni seguros.')+row('Total a pagar',fmt(T),`Intereses: ${fmt(T-M)}.`)+row('Tasa efectiva anual (TEA)',FIN.pct(tea),`Mensual: ${FIN.pct(i*100)}.`);
+  if(f){r+=row('Costo financiero total (CFT)',FIN.pct(f.cft),'Incluye IVA, seguros y gastos informados por el banco.')+row('Condiciones',f.plazo?`hasta ${f.plazo} meses`:'',`${FIN.esc(f.linea)} · ${FIN.esc(f.ben||'')}${f.max?` · hasta ${fmt(f.max)}`:''}${f.ing?` · ingreso mínimo ${fmt(f.ing)}`:''}. Informado al BCRA el ${FIN.fecha(f.fecha)}.`);
+    if(f.max&&M>f.max)msg.innerHTML='<div class="warn">El monto supera el máximo de esta línea.</div>'}
+  %s
+  if(I&&f&&f.rci&&c>I*f.rci/100)msg.innerHTML+=`<div class="warn">La cuota supera el ${f.rci}%% de tu ingreso que acepta el banco.</div>`;
+  $('rows').innerHTML=r;
+  if(D){const top=D.filter(x=>(!x.plazo||x.plazo>=n)&&x.mon===%s).slice(0,8);
+    msg.innerHTML+='<div class="rows"><div class="row"><b>Las más baratas para '+n+' cuotas (por CFT)</b><span></span></div>'+top.map(x=>`<div class="row"><b>${FIN.esc(x.banco)}</b><span class="v">${fmt(FIN.cuota(M,FIN.mensual(x.tea),n))}</span><em>CFT ${FIN.pct(x.cft)} · ${FIN.esc(x.ben||'')}</em></div>`).join('')+'</div>'}
+  last=`Préstamo ${fmt(M)} en ${n} cuotas\\nCuota: ${fmt(c)}\\nTEA: ${FIN.pct(tea)}`+(f?`\\n${f.banco} · CFT ${FIN.pct(f.cft)}`:'');
+}
+(async()=>{D=await FIN.load('%s');if(D){refill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA: ${D.length} líneas.`}else{$('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.'}calc()})();''' % (mon, extra_rows, mon, archivo)
+
+PREST_FORM = '''    <label>Monto que pedís<input id="mon" inputmode="decimal" value="%s"></label>
+    <label>Plazo (meses)<input id="pla" type="number" min="1" max="480" value="%s"></label>
+    <label>Banco y línea<select id="lin"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando tasas de los bancos…</small></label>
+    <label id="tpw">Tasa efectiva anual (TEA %%)<input id="tp" inputmode="decimal" value="%s"></label>
+    <label>Tu ingreso mensual neto (opcional)<input id="ingr" inputmode="decimal" placeholder="Para ver si la cuota entra"></label>'''
+
+build('prestamos-personales', conv='', scripts=FIN_S, nota='Simulación orientativa con las tasas que los bancos informan al BCRA. No es una oferta ni una recomendación: la condición final la define cada banco.',
+  title='Simulador de préstamos personales 2026: tasas de todos los bancos | Estudio DMG',
+  desc='Compará préstamos personales de los bancos de Argentina con las tasas oficiales del BCRA: cuota, TEA y costo financiero total (CFT) según monto y plazo. Se actualiza todos los días.',
+  h1='¿Cuánto pagás por un préstamo personal?',
+  lead='Compará la cuota y el costo total de los préstamos de los bancos con las tasas que informan al Banco Central.',
+  law='Régimen de Transparencia BCRA · actualizado a diario',
+  form=PREST_FORM % ('3000000', '24', '80'),
+  totlabel='Cuota mensual',
+  rulesh='Cómo leer un préstamo',
+  rules=[('TEA','Tasa efectiva anual: el interés puro del préstamo en un año.'),('CFT','Costo financiero total: suma intereses, IVA, seguros y gastos. Es el número para comparar.'),('Sistema francés','La cuota es fija y al principio pagás más intereses que capital.'),('Datos oficiales','Las tasas son las que cada banco informa al BCRA. La oferta final depende de tu perfil.')],
+  js=prestamo_js('prestamos-personales.json', "'Pesos'"))
+
+build('prestamos-prendarios', conv='', scripts=FIN_S, nota='Simulación orientativa con las tasas que los bancos informan al BCRA. No es una oferta ni una recomendación: la condición final la define cada banco.',
+  title='Simulador de préstamos prendarios para autos 2026 | Estudio DMG',
+  desc='Simulá un préstamo prendario para comprar un auto con las tasas de los bancos de Argentina informadas al BCRA: cuota, TEA y CFT. Actualizado todos los días.',
+  h1='¿Cuánto pagás por un crédito prendario?',
+  lead='Créditos para comprar un vehículo, con las tasas oficiales de cada banco.',
+  law='Régimen de Transparencia BCRA · actualizado a diario',
+  form=PREST_FORM % ('10000000', '48', '45'),
+  totlabel='Cuota mensual',
+  rulesh='Cómo funciona un prendario',
+  rules=[('Garantía','El vehículo queda prendado a favor del banco hasta que terminás de pagar.'),('Financiación','Los bancos suelen financiar un porcentaje del valor del vehículo, no el total.'),('CFT','Compará siempre el costo financiero total, que incluye seguros y gastos.'),('Datos oficiales','Tasas informadas por cada banco al BCRA.')],
+  js=prestamo_js('prestamos-prendarios.json', "'Pesos'"))
+
+build('credito-hipotecario-uva', conv='', scripts=FIN_S, nota='Simulación orientativa con las tasas que los bancos informan al BCRA. No es una oferta ni una recomendación: la condición final la define cada banco.',
+  title='Simulador de crédito hipotecario UVA 2026: cuota y bancos | Estudio DMG',
+  desc='Calculá la cuota inicial de un crédito hipotecario UVA con el valor UVA del día y las tasas de los bancos informadas al BCRA. Ingreso necesario y comparación entre bancos.',
+  h1='¿Cuánto pagás por un crédito hipotecario UVA?',
+  lead='Cuota inicial en pesos y en UVAs, con el valor UVA del día y las tasas de cada banco.',
+  law='Créditos UVA · Régimen de Transparencia BCRA',
+  form='''    <label>Monto que pedís (en pesos)<input id="mon" inputmode="decimal" value="80000000"></label>
+    <label>Plazo (años)<input id="anios" type="number" min="1" max="40" value="20"></label>
+    <label>Banco y línea<select id="lin"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando tasas de los bancos…</small></label>
+    <label id="tpw">Tasa efectiva anual sobre UVA (TEA %)<input id="tp" inputmode="decimal" value="6"></label>
+    <label>Valor UVA<input id="uva" inputmode="decimal" placeholder="Se carga solo"><small id="uvad"></small></label>
+    <label>Tu ingreso mensual neto (opcional)<input id="ingr" inputmode="decimal"></label>''',
+  totlabel='Cuota inicial',
+  rulesh='Cómo funciona un crédito UVA',
+  rules=[('UVA','La deuda se mide en UVAs, que se ajustan todos los días por inflación (CER).'),('La cuota sube','La cuota en UVAs es fija, pero en pesos aumenta con la inflación.'),('Relación cuota-ingreso','Los bancos piden que la cuota no supere un porcentaje de tu ingreso, en general 25% a 30%.'),('Datos oficiales','Valor UVA y tasas del BCRA, actualizados a diario.')],
+  js='''let D=null,U=null;
+const lineaSel=()=>D&&$('lin').value!==''?D[+$('lin').value]:null;
+function refill(){if(D)FIN.fillLineas($('lin'),D,{plazo:(+$('anios').value||1)*12,mon:'UVA'})}
+$('anios').addEventListener('input',refill);
+function calc(){
+  const M=num($('mon').value),n=Math.max(1,(+$('anios').value||1)*12),f=lineaSel(),tea=f?f.tea:num($('tp').value),uva=num($('uva').value),I=num($('ingr').value);
+  $('tpw').hidden=!!f;
+  const msg=$('msg');msg.innerHTML='';
+  if(!M||!uva||!tea){$('tot').textContent='$ 0';$('sum').textContent='Cargá el monto, el valor UVA y una tasa.';$('rows').innerHTML='';return}
+  const mu=M/uva,i=FIN.mensual(tea),cu=FIN.cuota(mu,i,n),c=cu*uva,rci=(f&&f.rci)||25;
+  $('tot').textContent=fmt(c);
+  $('sum').textContent=`${n} cuotas · ${cu.toLocaleString('es-AR',{maximumFractionDigits:2})} UVA por mes`+(f?` · ${f.banco}`:'');
+  let r=row('Deuda en UVAs',mu.toLocaleString('es-AR',{maximumFractionDigits:0})+' UVA',`${fmt(M)} ÷ ${uva.toLocaleString('es-AR')}.`)+row('Cuota en UVAs',cu.toLocaleString('es-AR',{maximumFractionDigits:2}),'Fija durante todo el crédito.')+row('Ingreso necesario',fmt(c/(rci/100)),`Para que la cuota sea el ${rci}% del ingreso.`)+row('Tasa (TEA sobre UVA)',FIN.pct(tea),'');
+  if(f)r+=row('Costo financiero total (CFT)',FIN.pct(f.cft),`${FIN.esc(f.linea)} · ${FIN.esc(f.ben||'')}${f.max?` · hasta ${fmt(f.max)}`:''}. Informado el ${FIN.fecha(f.fecha)}.`);
+  if(I&&c>I*rci/100)msg.innerHTML='<div class="warn">Con tu ingreso, la cuota supera el '+rci+'% que suelen aceptar los bancos.</div>';
+  if(f&&f.max&&M>f.max)msg.innerHTML+='<div class="warn">El monto supera el máximo de esta línea.</div>';
+  $('rows').innerHTML=r;
+  last=`Hipotecario UVA ${fmt(M)} a ${n/12} años\\nCuota inicial: ${fmt(c)} (${cu.toFixed(2)} UVA)\\nTEA: ${FIN.pct(tea)}`;
+}
+(async()=>{[D,U]=await Promise.all([FIN.load('prestamos-hipotecarios.json'),FIN.load('indices.json')]);
+  if(U&&U.uva){if(!$('uva').value)$('uva').value=String(U.uva.valor).replace('.',',');$('uvad').textContent=`Valor oficial del BCRA al ${FIN.fecha(U.uva.fecha)}.`}else $('uvad').textContent='Cargalo a mano: el valor del día no está disponible.';
+  if(D){D=D.filter(x=>x.mon==='UVA').concat(D.filter(x=>x.mon!=='UVA'));refill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA.`}else $('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.';
+  calc()})();''')
+
+build('plazo-fijo', conv='', scripts=FIN_S, nota='Simulación orientativa con las tasas que los bancos informan al BCRA. No es una oferta ni una recomendación: la condición final la define cada banco.',
+  title='Calculadora de plazo fijo 2026: tasas de todos los bancos | Estudio DMG',
+  desc='Calculá cuánto gana tu plazo fijo con las tasas de los bancos de Argentina informadas al BCRA. Interés, TNA y TEA según monto y días. Se actualiza todos los días.',
+  h1='¿Cuánto gana tu plazo fijo?',
+  lead='Elegí el banco o cargá tu tasa, el monto y los días.',
+  law='Régimen de Transparencia BCRA · actualizado a diario',
+  form='''    <label>Monto<input id="mon" inputmode="decimal" value="1000000"></label>
+    <label>Días<input id="dias" type="number" min="1" max="3650" value="30"></label>
+    <label>Banco<select id="lin"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando tasas de los bancos…</small></label>
+    <label id="tpw">Tasa nominal anual (TNA %)<input id="tp" inputmode="decimal" value="30"></label>''',
+  totlabel='Ganás de intereses',
+  rulesh='Cómo se calcula un plazo fijo',
+  rules=[('TNA','Tasa nominal anual: la que suelen publicitar los bancos.'),('Interés','Monto × TNA × días ÷ 365.'),('TEA','Si renovás todo cada 30 días, la ganancia anual efectiva es mayor que la TNA.'),('Datos oficiales','Las tasas son las que cada banco informa al BCRA. Puede variar según el canal (online o sucursal).')],
+  js='''let D=null;
+function fill(){if(!D)return;const sel=$('lin'),prev=sel.value;sel.innerHTML='<option value="">Usar mi propia tasa</option>'+D.slice(0,80).map((f,i)=>`<option value="${i}">${FIN.esc(f.banco)} · ${FIN.esc(f.canal||'')} · TEA ${FIN.pct(f.tea)}${f.mon&&f.mon!=='Pesos'?' · '+FIN.esc(f.mon):''}</option>`).join('');sel.value=prev||'0'}
+function calc(){
+  const M=num($('mon').value),d=Math.max(1,+$('dias').value||30),f=D&&$('lin').value!==''?D[+$('lin').value]:null;
+  $('tpw').hidden=!!f;
+  const tna=f?((Math.pow(1+f.tea/100,30/365)-1)*365/30*100):num($('tp').value);
+  if(!M||!tna){$('tot').textContent='$ 0';$('sum').textContent='Cargá el monto y la tasa.';$('rows').innerHTML='';return}
+  const int=M*tna/100*d/365,tea=(Math.pow(1+tna/100*30/365,365/30)-1)*100;
+  $('tot').textContent=fmt(int);
+  $('sum').textContent=`Al final cobrás ${fmt(M+int)}`+(f?` · ${f.banco}`:'');
+  $('rows').innerHTML=row('TNA',FIN.pct(tna),'Tasa nominal anual.')+row('TEA',FIN.pct(tea),'Si renovás capital e intereses cada 30 días.')+row('Monto final',fmt(M+int),`${d} días.`)+(f?row('Condiciones',f.dias?`desde ${f.dias} días`:'',`${FIN.esc(f.linea)} · ${FIN.esc(f.canal||'')}${f.min?` · mínimo ${fmt(f.min)}`:''}. Informado el ${FIN.fecha(f.fecha)}.`):'');
+  last=`Plazo fijo ${fmt(M)} a ${d} días\\nIntereses: ${fmt(int)}\\nTNA: ${FIN.pct(tna)}`;
+}
+(async()=>{D=await FIN.load('plazos-fijos.json');if(D){fill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA.`}else $('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.';calc()})();''')
