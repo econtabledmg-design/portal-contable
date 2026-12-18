@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulador de crédito hipotecario UVA 2026: cuota y bancos | Estudio DMG</title>
+<title>Simulador de crédito hipotecario UVA 2026: todos los bancos | Estudio DMG</title>
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
-<meta name="description" content="Calculá la cuota inicial de un crédito hipotecario UVA con el valor UVA del día y las tasas de los bancos informadas al BCRA. Ingreso necesario y comparación entre bancos.">
+<meta name="description" content="Calculá la cuota inicial de un crédito hipotecario UVA con el valor UVA del día y las tasas de todos los bancos informadas al BCRA. Ingreso necesario y comparación entre bancos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,8 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
   <form id="f" novalidate>
     <label>Monto que pedís (en pesos)<input id="mon" inputmode="decimal" value="80000000"></label>
     <label>Plazo (años)<input id="anios" type="number" min="1" max="40" value="20"></label>
-    <label>Banco y línea<select id="lin"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando tasas de los bancos…</small></label>
+    <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>
+    <label>Línea del banco<select id="lin"></select></label>
     <label id="tpw">Tasa efectiva anual sobre UVA (TEA %)<input id="tp" inputmode="decimal" value="6"></label>
     <label>Valor UVA<input id="uva" inputmode="decimal" placeholder="Se carga solo"><small id="uvad"></small></label>
     <label>Tu ingreso mensual neto (opcional)<input id="ingr" inputmode="decimal"></label>
@@ -118,11 +119,9 @@ const DAY=864e5;
 let last='';
 const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
 let D=null,U=null;
-const lineaSel=()=>D&&$('lin').value!==''?D[+$('lin').value]:null;
-function refill(){if(D)FIN.fillLineas($('lin'),D,{plazo:(+$('anios').value||1)*12,mon:'UVA'})}
-$('anios').addEventListener('input',refill);
 function calc(){
-  const M=num($('mon').value),n=Math.max(1,(+$('anios').value||1)*12),f=lineaSel(),tea=f?f.tea:num($('tp').value),uva=num($('uva').value),I=num($('ingr').value);
+  const M=num($('mon').value),n=Math.max(1,(+$('anios').value||1)*12),uva=num($('uva').value),I=num($('ingr').value);
+  const sel=D?FIN.bancos($('bco'),$('lin'),D,n,'UVA'):{rk:[],linea:null},f=sel.linea,tea=f?f.tea:num($('tp').value);
   $('tpw').hidden=!!f;
   const msg=$('msg');msg.innerHTML='';
   if(!M||!uva||!tea){$('tot').textContent='$ 0';$('sum').textContent='Cargá el monto, el valor UVA y una tasa.';$('rows').innerHTML='';return}
@@ -134,11 +133,12 @@ function calc(){
   if(I&&c>I*rci/100)msg.innerHTML='<div class="warn">Con tu ingreso, la cuota supera el '+rci+'% que suelen aceptar los bancos.</div>';
   if(f&&f.max&&M>f.max)msg.innerHTML+='<div class="warn">El monto supera el máximo de esta línea.</div>';
   $('rows').innerHTML=r;
+  if(sel.rk.length)msg.innerHTML+=FIN.tabla(sel.rk,x=>fmt(FIN.cuota(mu,FIN.mensual(x.tea),n)*uva),`Todos los bancos a ${n/12} años, del más barato al más caro`);
   last=`Hipotecario UVA ${fmt(M)} a ${n/12} años\nCuota inicial: ${fmt(c)} (${cu.toFixed(2)} UVA)\nTEA: ${FIN.pct(tea)}`;
 }
 (async()=>{[D,U]=await Promise.all([FIN.load('prestamos-hipotecarios.json'),FIN.load('indices.json')]);
   if(U&&U.uva){if(!$('uva').value)$('uva').value=String(U.uva.valor).replace('.',',');$('uvad').textContent=`Valor oficial del BCRA al ${FIN.fecha(U.uva.fecha)}.`}else $('uvad').textContent='Cargalo a mano: el valor del día no está disponible.';
-  if(D){D=D.filter(x=>x.mon==='UVA').concat(D.filter(x=>x.mon!=='UVA'));refill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA.`}else $('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.';
+  $('dat').textContent=D?'Datos del Régimen de Transparencia del BCRA, actualizados todos los días.':'Los datos de los bancos todavía no están disponibles: usá tu propia tasa.';
   calc()})();
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());

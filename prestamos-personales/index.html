@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulador de préstamos personales 2026: tasas de todos los bancos | Estudio DMG</title>
 <link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
-<meta name="description" content="Compará préstamos personales de los bancos de Argentina con las tasas oficiales del BCRA: cuota, TEA y costo financiero total (CFT) según monto y plazo. Se actualiza todos los días.">
+<meta name="description" content="Compará préstamos personales de todos los bancos de Argentina con las tasas oficiales del BCRA: cuota, TEA y costo financiero total (CFT) según monto y plazo. Se actualiza todos los días.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,14 +73,16 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 </div></header>
 <section class="hero"><div class="wrap">
   <h1>¿Cuánto pagás por un préstamo personal?</h1>
-  <p>Compará la cuota y el costo total de los préstamos de los bancos con las tasas que informan al Banco Central.</p>
+  <p>Elegí cualquier banco y compará la cuota y el costo total de todos, con las tasas que informan al Banco Central.</p>
   <span class="law">Régimen de Transparencia BCRA · actualizado a diario</span>
 </div></section>
 <main class="wrap grid">
   <form id="f" novalidate>
     <label>Monto que pedís<input id="mon" inputmode="decimal" value="3000000"></label>
     <label>Plazo (meses)<input id="pla" type="number" min="1" max="480" value="24"></label>
-    <label>Banco y línea<select id="lin"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando tasas de los bancos…</small></label>
+    <label>Moneda del préstamo<select id="mone"><option value="Pesos">Pesos (tasa fija)</option><option value="UVA">UVA (se ajusta por inflación)</option></select></label>
+    <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>
+    <label>Línea del banco<select id="lin"></select></label>
     <label id="tpw">Tasa efectiva anual (TEA %)<input id="tp" inputmode="decimal" value="80"></label>
     <label>Tu ingreso mensual neto (opcional)<input id="ingr" inputmode="decimal" placeholder="Para ver si la cuota entra"></label>
     <p class="sample">Los valores cargados son un ejemplo.</p>
@@ -117,28 +119,25 @@ const DAY=864e5;
 let last='';
 const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
 let D=null;
-const lineaSel=()=>D&&$('lin').value!==''?D[+$('lin').value]:null;
-function refill(){if(D)FIN.fillLineas($('lin'),D,{plazo:+$('pla').value||0,mon:'Pesos'})}
-$('pla').addEventListener('input',refill);
+const MON=()=>$('mone')?$('mone').value:'Pesos';
+function pick(){return D?FIN.bancos($('bco'),$('lin'),D,+$('pla').value||0,MON()):{rk:[],linea:null}}
 function calc(){
-  const M=num($('mon').value),n=Math.max(1,+$('pla').value||1),f=lineaSel(),tea=f?f.tea:num($('tp').value),I=num($('ingr').value);
+  const M=num($('mon').value),n=Math.max(1,+$('pla').value||1),sel=pick(),f=sel.linea,tea=f?f.tea:num($('tp').value),I=num($('ingr').value);
   $('tpw').hidden=!!f;
   const msg=$('msg');msg.innerHTML='';
-  if(!M||!tea){$('tot').textContent='$ 0';$('sum').textContent='Cargá el monto y elegí una línea o una tasa.';$('rows').innerHTML='';return}
-  const i=FIN.mensual(tea),c=FIN.cuota(M,i,n),T=c*n;
+  if(!M||!tea){$('tot').textContent='$ 0';$('sum').textContent='Cargá el monto y elegí un banco o una tasa.';$('rows').innerHTML='';return}
+  const i=FIN.mensual(tea),c=FIN.cuota(M,i,n),T=c*n,uva=MON()==='UVA';
   $('tot').textContent=fmt(c);
-  $('sum').textContent=`${n} cuotas · total a pagar ${fmt(T)}`+(f?` · ${f.banco}`:'');
-  let r=row('Cuota mensual',fmt(c),'Sistema francés, sin IVA ni seguros.')+row('Total a pagar',fmt(T),`Intereses: ${fmt(T-M)}.`)+row('Tasa efectiva anual (TEA)',FIN.pct(tea),`Mensual: ${FIN.pct(i*100)}.`);
+  $('sum').textContent=`${n} cuotas · total ${fmt(T)}`+(f?` · ${f.banco}`:'')+(uva?' · cuota inicial, se ajusta por UVA':'');
+  let r=row(uva?'Cuota inicial':'Cuota mensual',fmt(c),uva?'Línea en UVA: la cuota en pesos sube con la inflación.':'Sistema francés, sin IVA ni seguros.')+row('Total a pagar',fmt(T),uva?'En pesos de hoy, sin contar la inflación.':`Intereses: ${fmt(T-M)}.`)+row('Tasa efectiva anual (TEA)',FIN.pct(tea),`Mensual: ${FIN.pct(i*100)}.`);
   if(f){r+=row('Costo financiero total (CFT)',FIN.pct(f.cft),'Incluye IVA, seguros y gastos informados por el banco.')+row('Condiciones',f.plazo?`hasta ${f.plazo} meses`:'',`${FIN.esc(f.linea)} · ${FIN.esc(f.ben||'')}${f.max?` · hasta ${fmt(f.max)}`:''}${f.ing?` · ingreso mínimo ${fmt(f.ing)}`:''}. Informado al BCRA el ${FIN.fecha(f.fecha)}.`);
     if(f.max&&M>f.max)msg.innerHTML='<div class="warn">El monto supera el máximo de esta línea.</div>'}
-  
   if(I&&f&&f.rci&&c>I*f.rci/100)msg.innerHTML+=`<div class="warn">La cuota supera el ${f.rci}% de tu ingreso que acepta el banco.</div>`;
   $('rows').innerHTML=r;
-  if(D){const vis=new Set(),top=D.filter(x=>(!x.plazo||x.plazo>=n)&&x.mon==='Pesos'&&!vis.has(x.banco)&&vis.add(x.banco)).slice(0,8);
-    msg.innerHTML+='<div class="rows"><div class="row"><b>El banco más barato de cada uno para '+n+' cuotas (por CFT)</b><span></span></div>'+top.map(x=>`<div class="row"><b>${FIN.esc(x.banco)}</b><span class="v">${fmt(FIN.cuota(M,FIN.mensual(x.tea),n))}</span><em>CFT ${FIN.pct(x.cft)} · ${FIN.esc(x.ben||'')}</em></div>`).join('')+'</div>'}
+  if(sel.rk.length)msg.innerHTML+=FIN.tabla(sel.rk,x=>fmt(FIN.cuota(M,FIN.mensual(x.tea),n)),`Todos los bancos para ${n} cuotas, del más barato al más caro`);
   last=`Préstamo ${fmt(M)} en ${n} cuotas\nCuota: ${fmt(c)}\nTEA: ${FIN.pct(tea)}`+(f?`\n${f.banco} · CFT ${FIN.pct(f.cft)}`:'');
 }
-(async()=>{D=await FIN.load('prestamos-personales.json');if(D){refill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA: ${D.length} líneas.`}else{$('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.'}calc()})();
+(async()=>{D=await FIN.load('prestamos-personales.json');$('dat').textContent=D?'Datos del Régimen de Transparencia del BCRA, actualizados todos los días.':'Los datos de los bancos todavía no están disponibles: usá tu propia tasa.';calc()})();
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
