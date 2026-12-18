@@ -3,7 +3,7 @@
 - data/visitas.json: visitas por día, por origen (Google, otros) y por página, desde GoatCounter,
   solo si existe el secreto GOATCOUNTER_TOKEN y la variable GOATCOUNTER_SITE (ej.: estudiodmg).
 Lo corre GitHub Actions todos los días junto con el agente de datos."""
-import json, os, subprocess, datetime, urllib.request, urllib.parse
+import json, os, subprocess, datetime, urllib.request, urllib.parse, urllib.error
 
 RAIZ = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(RAIZ, 'data')
@@ -41,21 +41,32 @@ def gc(path, params):
 def visitas():
     if not os.environ.get('GOATCOUNTER_TOKEN'):
         return
-    hoy = datetime.date.today()
-    rango = {'start': (hoy - datetime.timedelta(days=60)).isoformat(), 'end': hoy.isoformat()}
-    out = {'actualizado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'ok': True}
-    try:
-        tot = gc('stats/total', rango)
-        out['por_dia'] = [{'f': s.get('day'), 'v': s.get('daily', 0)} for s in tot.get('stats', [])]
-        out['total'] = tot.get('total', 0)
-        hits = gc('stats/hits', {**rango, 'limit': 100})
-        out['por_pagina'] = [{'p': h.get('path'), 'v': h.get('count', 0)} for h in hits.get('hits', [])]
-        refs = gc('stats/toprefs', {**rango, 'limit': 20})
-        out['por_origen'] = [{'o': s.get('name') or '(directo)', 'v': s.get('count', 0)} for s in refs.get('stats', [])]
-        loc = gc('stats/locations', {**rango, 'limit': 20})
-        out['por_pais'] = [{'o': s.get('name') or s.get('id'), 'v': s.get('count', 0)} for s in loc.get('stats', [])]
-    except Exception as e:
-        out = {'ok': False, 'error': str(e)[:300], 'actualizado': out['actualizado']}
+    hoy = datetime.datetime.now(datetime.timezone.utc)
+    rango = {'start': (hoy - datetime.timedelta(days=60)).strftime('%Y-%m-%dT00:00:00Z'), 'end': hoy.strftime('%Y-%m-%dT23:59:59Z')}
+    out = {'actualizado': hoy.strftime('%Y-%m-%dT%H:%MZ'), 'ok': True, 'errores': {}}
+
+    def pedir(nombre, path, params, vacio):
+        try:
+            return gc(path, params)
+        except urllib.error.HTTPError as e:
+            out['errores'][nombre] = f'{e.code} {e.read().decode(errors="ignore")[:200]}'
+            return vacio
+        except Exception as e:
+            out['errores'][nombre] = str(e)[:200]
+            return vacio
+
+    tot = pedir('total', 'stats/total', rango, {})
+    out['por_dia'] = [{'f': s.get('day'), 'v': s.get('daily', 0)} for s in tot.get('stats', [])]
+    out['total'] = tot.get('total', 0)
+    hits = pedir('paginas', 'stats/hits', {**rango, 'limit': 100}, {})
+    out['por_pagina'] = [{'p': h.get('path'), 'v': h.get('count', 0)} for h in hits.get('hits', [])]
+    refs = pedir('origen', 'stats/toprefs', {**rango, 'limit': 20}, {})
+    out['por_origen'] = [{'o': s.get('name') or '(directo)', 'v': s.get('count', 0)} for s in refs.get('stats', [])]
+    loc = pedir('paises', 'stats/locations', {**rango, 'limit': 20}, {})
+    out['por_pais'] = [{'o': s.get('name') or s.get('id'), 'v': s.get('count', 0)} for s in loc.get('stats', [])]
+    if not out['total'] and not out['por_pagina'] and len(out['errores']) == 4:
+        out['ok'] = False
+        out['error'] = '; '.join(f'{k}: {v}' for k, v in out['errores'].items())[:400]
     json.dump(out, open(os.path.join(OUT, 'visitas.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 
