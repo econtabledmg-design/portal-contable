@@ -1,7 +1,7 @@
 """Agente de datos: baja información oficial del BCRA y la guarda en data/*.json.
 Lo corre GitHub Actions todos los días (.github/workflows/datos.yml).
 Si una fuente falla, deja el archivo anterior y lo anota en data/estado.json."""
-import json, os, ssl, time, urllib.request, datetime, unicodedata
+import json, os, re, ssl, time, urllib.request, datetime, unicodedata
 
 BASE = 'https://api.bcra.gob.ar'
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data')
@@ -49,7 +49,7 @@ def prestamos(tipo, archivo):
         vistos, filas = set(), []
         for p in res:
             tea, cft = p.get('tasaEfectivaAnualMaxima'), p.get('costoFinancieroEfectivoTotalMaximo')
-            if not tea or tea <= 0 or 'BANCO' not in (p.get('descripcionEntidad') or '').upper():
+            if not tea or tea <= 0 or not re.search(r'\bBANCO\b', (p.get('descripcionEntidad') or '').upper()):
                 continue
             f = {
                 'banco': titulo(p.get('descripcionEntidad')), 'cod': p.get('codigoEntidad'),
@@ -83,7 +83,7 @@ def plazos_fijos():
         for p in res:
             tea = p.get('tasaEfectivaAnualMinima')
             nom = (p.get('nombreCompleto') or '').upper()
-            if not tea or tea <= 0 or 'BANCO' not in (p.get('descripcionEntidad') or '').upper():
+            if not tea or tea <= 0 or not re.search(r'\bBANCO\b', (p.get('descripcionEntidad') or '').upper()):
                 continue
             if any(x in nom for x in ('UVA', 'UVI', 'PRECANCEL', 'DOLAR', 'DÓLAR', 'U$S', 'USD')):
                 continue
