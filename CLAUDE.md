@@ -1,0 +1,23 @@
+# Portal Contable AR
+
+Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El dueño es contador público y revisa cada calculadora antes de publicarla. No programa: explicarle todo en lenguaje simple y en español rioplatense.
+
+## Objetivo
+- Tráfico orgánico desde Google (SEO): una página por calculadora.
+- Ingresos: captar clientes para el estudio contable (botón "Que un contador revise mi caso"), anuncios y afiliados.
+- Más adelante: panel de visitas y agentes que consulten fuentes oficiales (BCRA, Boletín Oficial, ARCA, ARBA, IGJ, CPCE).
+
+## Estructura
+- `index.html`: inicio con el listado de calculadoras (array `C` en el script). Al publicar una calculadora nueva, agregarle su URL en ese array y sumarla a `sitemap.xml`.
+- Cada calculadora vive en su propia carpeta: `nombre-calculadora/index.html`, autocontenida (HTML + CSS + JS en un archivo).
+- Hosting: GitHub Pages desde la rama `main`.
+
+## Reglas para cada calculadora
+- Normativa argentina vigente, con la ley o norma citada en la página. Verificar en fuentes oficiales antes de escribir reglas.
+- `<title>` y `<meta name="description">` pensados para búsquedas reales ("calculadora de ... 2026").
+- Aviso de resultado orientativo, botón de contacto con contador y espacio publicitario marcado.
+- Montos en formato es-AR. Que funcione bien en celular.
+- Nada de generar calculadoras en masa sin revisión: calidad antes que cantidad.
+
+## Criterios confirmados por el contador
+- Indemnización (Ley 27.802): base = mejor sueldo mensual normal y habitual (sin SAC, vacaciones ni premios no mensuales); tope 3 × promedio CCT con piso del 67%; mínimo un sueldo; sin indemnización ni preaviso en los primeros 6 meses; preaviso 1 mes (hasta 5 años) o 2 meses; integración del mes de despido; SAC sobre preaviso, integración y vacaciones como opción activada por defecto.

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de indemnización por despido 2026 (Ley 27.802) | Portal Contable AR</title>
+<meta name="description" content="Calculá gratis tu indemnización por despido sin causa en Argentina con la Ley de Modernización Laboral 27.802: antigüedad, preaviso, integración, aguinaldo y vacaciones. Revisada por contador público.">
+<meta name="claude:search" content="Calculadora de indemnización por despido sin causa en Argentina según la Ley de Modernización Laboral 27.802. Se cargan fechas, sueldo y tope del convenio, y muestra el detalle de antigüedad, preaviso, integración, SAC y vacaciones. Página de fondo azul profundo con resultados en grande, prototipo de un portal contable con calculadoras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0a2540;--ink:#fff;--sky:#8fd3ff;--pink:#ff5c8a;--card:#0f3157;--line:#24507e;--mute:#b9cde3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+nav a small{opacity:.7}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="../" style="color:inherit;text-decoration:none">Portal<b>Contable</b> AR</a>
+  <nav aria-label="Calculadoras">
+    <a href="../">Inicio</a>
+    <a class="on" href="./">Indemnización</a>
+    <a>Préstamos BCRA <small>· pronto</small></a>
+    <a>Interés compuesto <small>· pronto</small></a>
+    <a>Convenios <small>· pronto</small></a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+</style>
+<section class="hero"><div class="wrap">
+  <h1>¿Cuánto te corresponde por despido sin causa?</h1>
+  <p>Cargá tus datos y obtené el detalle de la liquidación final con las reglas de la Ley de Modernización Laboral.</p>
+  <span class="law">Ley 27.802 · vigente desde el 6/3/2026</span>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+</style>
+<style>
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.row.zero{opacity:.5}
+.bar{height:10px;border-radius:99px;background:var(--line);display:flex;overflow:hidden}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+</style>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <div class="two">
+      <label>Fecha de ingreso<input type="date" id="ing" value="2019-03-15"></label>
+      <label>Fecha de despido<input type="date" id="egr" value="2026-12-12"></label>
+    </div>
+    <label>Mejor sueldo mensual, normal y habitual (bruto)
+      <input id="sue" inputmode="decimal" value="1800000">
+      <small>Sin aguinaldo, vacaciones ni premios que no sean mensuales. Si cobrás variables, usá el promedio de los últimos 6 meses (o del año, si es mayor).</small>
+    </label>
+    <label>Salario promedio del convenio (opcional)
+      <input id="cct" inputmode="decimal" placeholder="Ej.: 1200000">
+      <small>Sirve para aplicar el tope: la base no puede superar 3 veces este promedio.</small>
+    </label>
+    <label>Días de vacaciones del año ya tomados
+      <input id="vg" type="number" min="0" value="0">
+    </label>
+    <label class="chk"><input type="checkbox" id="pre"> El empleador me dio preaviso</label>
+    <label class="chk"><input type="checkbox" id="sac" checked> Sumar aguinaldo sobre preaviso, integración y vacaciones <small>(criterio habitual)</small></label>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+
+  <section class="out" aria-live="polite">
+    <div class="total"><span>Total estimado</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="leg"></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Que un contador revise mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Prototipo: acá va el formulario de contacto de tu estudio. Este botón es la forma de conseguir clientes con la web.</p>
+    <p class="note">Resultado orientativo. No reemplaza el asesoramiento de un profesional. No incluye salarios adeudados, horas extra impagas ni fondos de cese que pueda prever tu convenio.</p>
+  </section>
+</main>
+
+<style>
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+</style>
+<div class="wrap"><div class="ad">Espacio publicitario (prototipo)</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Cómo se calcula con la ley nueva</h2>
+  <div class="rl" id="rl"></div>
+</div></section>
+<footer><div class="wrap">Prototipo · Reglas según Ley 27.802 (art. 245 LCT reformado). Revisar antes de publicar.</div></footer>
+
+<script>
+{
+const R=[
+ ["Antigüedad","Un sueldo por cada año trabajado, o fracción de más de 3 meses."],
+ ["Base","Solo el sueldo mensual normal y habitual. Se excluyen aguinaldo, vacaciones y premios no mensuales."],
+ ["Tope y piso","La base no supera 3 veces el promedio del convenio, pero el tope no puede dejarla por debajo del 67% del sueldo."],
+ ["Mínimo","La indemnización por antigüedad nunca es menor a un sueldo."],
+ ["Período de prueba","Despido en los primeros 6 meses: no corresponde indemnización ni preaviso."],
+ ["Preaviso","Si no se dio: 1 sueldo con hasta 5 años de antigüedad, 2 sueldos con más de 5 años."]
+];
+document.getElementById('rl').innerHTML=R.map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const DAY=864e5;
+let last='';
+
+function calc(){
+  const ing=pd($('ing').value),egr=pd($('egr').value),S=num($('sue').value),P=num($('cct').value);
+  const vg=Math.max(0,+$('vg').value||0),pre=$('pre').checked,sac=$('sac').checked;
+  const msg=$('msg');msg.innerHTML='';
+  if(!ing||!egr||!S||egr<=ing){$('tot').textContent='$ 0';$('sum').textContent='Completá fechas válidas y el sueldo.';$('rows').innerHTML='';$('bar').innerHTML='';$('leg').innerHTML='';return}
+
+  let mo=(egr.getFullYear()-ing.getFullYear())*12+egr.getMonth()-ing.getMonth(),xd=egr.getDate()-ing.getDate();
+  if(xd<0){mo--;xd+=30}
+  const yrs=Math.floor(mo/12),rm=mo%12,frac=rm>3||(rm===3&&xd>0);
+  const per=yrs+(frac?1:0),prueba=mo<6;
+
+  let base=S,topeTxt='Sin tope cargado';
+  if(P>0){const t=3*P;if(S>t){base=Math.max(t,.67*S);topeTxt=base>t?'Tope aplicado, con piso del 67%':'Tope de convenio aplicado'}else topeTxt='No supera el tope'}
+  let ant=prueba?0:Math.max(base*per,S);
+
+  const y=egr.getFullYear(),m=egr.getMonth(),d=egr.getDate(),DM=dim(y,m);
+  const pm=prueba||pre?0:(mo>=60?2:1),preav=S*pm;
+  const integ=prueba||pre||d===DM?0:S/DM*(DM-d);
+  const dias=S/DM*d;
+
+  const semI=new Date(y,m<6?0:6,1),from=ing>semI?ing:semI,semF=new Date(y,m<6?6:12,1);
+  const sacp=S/2*((egr-from)/DAY+1)/((semF-semI)/DAY);
+
+  const dec=new Date(y,11,31),aa=(dec-ing)/DAY/365.25;
+  const vd=aa<5?14:aa<10?21:aa<20?28:35;
+  const yI=new Date(y,0,1),fy=ing>yI?ing:yI,wd=(egr-fy)/DAY+1;
+  const vdays=Math.max(0,vd*wd/365-vg),vac=S/25*vdays;
+
+  const k=sac?1/12:0;
+  const rows=[
+   ['Indemnización por antigüedad',ant,'#ff5c8a',prueba?'En período de prueba: no corresponde.':`${per} ${per===1?'período':'períodos'} × ${fmt(base)}. ${topeTxt}.`],
+   ['Preaviso omitido',preav*(1+k),'#8fd3ff',pre?'Se otorgó preaviso.':prueba?'En período de prueba: no corresponde.':`${pm} ${pm===1?'sueldo':'sueldos'}${sac?' + aguinaldo':''}.`],
+   ['Integración del mes de despido',integ*(1+k),'#5fa8ff',integ?`${DM-d} días hasta fin de mes${sac?' + aguinaldo':''}.`:'No corresponde.'],
+   ['Días trabajados del mes',dias,'#ffffff',`${d} días de ${DM}.`],
+   ['Aguinaldo proporcional',sacp,'#ffc2d4','Del semestre en curso.'],
+   ['Vacaciones no gozadas',vac*(1+k),'#c7b3ff',`${vdays.toFixed(1)} días (${vd} por año según antigüedad)${sac?' + aguinaldo':''}.`]
+  ];
+  const tot=rows.reduce((a,r)=>a+r[1],0);
+  $('tot').textContent=fmt(tot);
+  $('sum').textContent=`Antigüedad: ${yrs} años y ${rm} meses.`+(prueba?' Está dentro del período de prueba.':'');
+  $('rows').innerHTML=rows.map(r=>`<div class="row${r[1]?'':' zero'}"><b>${r[0]}</b><span class="v">${fmt(r[1])}</span><em>${r[3]}</em></div>`).join('');
+  $('bar').innerHTML=rows.filter(r=>r[1]).map(r=>`<i style="width:${r[1]/tot*100}%;background:${r[2]}"></i>`).join('');
+  $('leg').innerHTML=rows.filter(r=>r[1]).map(r=>`<span style="--c:${r[2]}">${r[0].split(' ')[0]} ${Math.round(r[1]/tot*100)}%</span>`).join('');
+  if(prueba)msg.innerHTML='<div class="warn">El despido ocurre dentro de los primeros 6 meses: no corresponde indemnización por antigüedad ni preaviso.</div>';
+  last=`Estimación de indemnización (Ley 27.802)\n`+rows.map(r=>`${r[0]}: ${fmt(r[1])}`).join('\n')+`\nTotal: ${fmt(tot)}\nResultado orientativo.`;
+}
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
