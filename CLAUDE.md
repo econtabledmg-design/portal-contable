@@ -8,7 +8,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Más adelante: panel de visitas y agentes que consulten fuentes oficiales (BCRA, Boletín Oficial, ARCA, ARBA, IGJ, CPCE).
 
 ## Estructura
-- `index.html`: inicio con el listado de calculadoras (array `C` en el script). Al publicar una calculadora nueva, agregarle su URL en ese array y sumarla a `sitemap.xml`.
+- `index.html`: inicio con el listado de calculadoras en HTML estático (mejor para Google). Al publicar una calculadora nueva, cambiar su `<div class="item">` por un `<a class="item" href="carpeta/">` sin "Próximamente" y sumarla a `sitemap.xml`.
 - Cada calculadora vive en su propia carpeta: `nombre-calculadora/index.html`, autocontenida (HTML + CSS + JS en un archivo).
 - Hosting: GitHub Pages desde la rama `main`.
 
