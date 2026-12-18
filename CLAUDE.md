@@ -21,3 +21,5 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 
 ## Criterios confirmados por el contador
 - Indemnización (Ley 27.802): base = mejor sueldo mensual normal y habitual (sin SAC, vacaciones ni premios no mensuales); tope 3 × promedio CCT con piso del 67%; mínimo un sueldo; sin indemnización ni preaviso en los primeros 6 meses; preaviso 1 mes (hasta 5 años) o 2 meses; integración del mes de despido; SAC sobre preaviso, integración y vacaciones como opción activada por defecto.
+- Aguinaldo: 50% de la mejor remuneración mensual del semestre; proporcional por días trabajados en el semestre; neto estimado con 17% de aportes (sin Ganancias); vence 30/6 y 18/12 con 4 días hábiles de plazo.
+- Vacaciones: escala art. 150 (14/21/28/35 días, antigüedad al 31/12); valor día = sueldo/25 (art. 155, sin cambios por Ley 27.802); si trabajó menos de la mitad de los días hábiles del año, 1 día cada 20 trabajados (días hábiles aproximados, sin feriados).

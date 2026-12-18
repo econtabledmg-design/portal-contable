@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de aguinaldo (SAC) 2026: completo o proporcional | Portal Contable AR</title>
+<meta name="description" content="Calculá gratis tu aguinaldo de junio o diciembre en Argentina: completo o proporcional por ingreso o egreso en el semestre, bruto y neto estimado. Revisada por contador público.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0a2540;--ink:#fff;--sky:#8fd3ff;--pink:#ff5c8a;--card:#0f3157;--line:#24507e;--mute:#b9cde3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:inherit;text-decoration:none}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../">Portal<b>Contable</b> AR</a>
+  <nav aria-label="Calculadoras"><a href="../">Inicio</a>
+    <a href="../indemnizacion/">Indemnización</a>
+    <a class="on" href="../aguinaldo/">Aguinaldo</a>
+    <a href="../vacaciones/">Vacaciones</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>¿Cuánto vas a cobrar de aguinaldo?</h1>
+  <p>Calculá el sueldo anual complementario del semestre, completo o proporcional si entraste o te fuiste en el medio.</p>
+  <span class="law">Ley 23.041 · Art. 121 a 123 LCT</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <div class="two">
+      <label>Semestre<select id="sem"><option value="1">1.º (enero a junio)</option><option value="2" selected>2.º (julio a diciembre)</option></select></label>
+      <label>Año<input id="anio" type="number" min="2000" max="2100" value="2026"></label>
+    </div>
+    <label>Mejor sueldo mensual bruto del semestre
+      <input id="sue" inputmode="decimal" value="1800000">
+      <small>La remuneración mensual más alta del semestre, con todos los conceptos remunerativos.</small>
+    </label>
+    <label>Fecha de ingreso (si fue dentro del semestre)<input type="date" id="ing"></label>
+    <label>Fecha de egreso (si te fuiste dentro del semestre)<input type="date" id="egr"></label>
+    <label class="chk"><input type="checkbox" id="neto" checked> Mostrar neto estimado (descuentos del 17%)</label>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>Aguinaldo bruto</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Que un contador revise mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Prototipo: acá va el formulario de contacto del estudio.</p>
+    <p class="note">Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Cómo se calcula el aguinaldo</h2>
+  <div class="rl"><div><b>Cuánto es</b><p>El 50% de la mejor remuneración mensual devengada en el semestre.</p></div><div><b>Cuándo se paga</b><p>La primera cuota vence el 30 de junio y la segunda el 18 de diciembre, con hasta 4 días hábiles de plazo.</p></div><div><b>Proporcional</b><p>Si no trabajaste el semestre completo, cobrás la parte proporcional a los días trabajados.</p></div><div><b>Descuentos</b><p>Lleva los aportes habituales: 11% jubilación, 3% PAMI y 3% obra social. Puede tener retención de Ganancias.</p></div></div>
+</div></section>
+<footer><div class="wrap">Portal Contable AR · Calculadoras revisadas por contador público.</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+function calc(){
+  const s=+$('sem').value,y=+$('anio').value||2026,S=num($('sue').value),ing=pd($('ing').value),egr=pd($('egr').value),neto=$('neto').checked;
+  const a=new Date(y,s===1?0:6,1),b=new Date(y,s===1?5:11,s===1?30:31);
+  const tot=(b-a)/DAY+1;
+  const from=ing&&ing>a?ing:a,to=egr&&egr<b?egr:b;
+  const msg=$('msg');msg.innerHTML='';
+  if(!S||to<from){$('tot').textContent='$ 0';$('sum').textContent='Revisá el sueldo y las fechas.';$('rows').innerHTML='';return}
+  const dias=Math.round((to-from)/DAY)+1,full=dias>=tot;
+  const sac=S/2*(full?1:dias/tot),desc=sac*.17;
+  $('tot').textContent=fmt(sac);
+  $('sum').textContent=full?'Semestre completo.':`Proporcional: ${dias} de ${tot} días del semestre.`;
+  const pago=s===1?'30 de junio':'18 de diciembre';
+  let r=row('Aguinaldo bruto',fmt(sac),`50% de ${fmt(S)}${full?'':` × ${dias}/${tot} días`}.`);
+  if(neto)r+=row('Descuentos (17%)','− '+fmt(desc),'Jubilación 11%, PAMI 3%, obra social 3%. No incluye Ganancias.')+row('Neto estimado',fmt(sac-desc),'Lo que te llegaría a la cuenta, aproximadamente.');
+  r+=row('Fecha límite de pago',pago,'Con hasta 4 días hábiles de plazo para el empleador.');
+  $('rows').innerHTML=r;
+  if(egr&&egr<=b)msg.innerHTML='<div class="warn">Si te fuiste, el aguinaldo proporcional se cobra con la liquidación final.</div>';
+  last=`Aguinaldo ${s}.º semestre ${y}\nBruto: ${fmt(sac)}`+(neto?`\nNeto estimado: ${fmt(sac-desc)}`:'')+'\nResultado orientativo.';
+}
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+</body>
+</html>
