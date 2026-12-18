@@ -31,7 +31,7 @@ def sitio():
 
 
 def gc(path, params):
-    site, token = os.environ.get('GOATCOUNTER_SITE'), os.environ.get('GOATCOUNTER_TOKEN')
+    site, token = os.environ.get('GOATCOUNTER_SITE') or 'estudiodmg', os.environ.get('GOATCOUNTER_TOKEN')
     url = f'https://{site}.goatcounter.com/api/v0/{path}?' + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -39,7 +39,7 @@ def gc(path, params):
 
 
 def visitas():
-    if not (os.environ.get('GOATCOUNTER_SITE') and os.environ.get('GOATCOUNTER_TOKEN')):
+    if not os.environ.get('GOATCOUNTER_TOKEN'):
         return
     hoy = datetime.date.today()
     rango = {'start': (hoy - datetime.timedelta(days=60)).isoformat(), 'end': hoy.isoformat()}

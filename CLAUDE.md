@@ -45,3 +45,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Colores: azul #1A4BA8, azul noche #0B2545, naranja #FF6B1A, dorado #B59A76, blanco.
 - Logo: "DMG" en Playfair Display + "ESTUDIO" en Montserrat 600 + "cálculos claros" en Great Vibes. Texto convertido a trazos.
 - `assets/logo-oscuro.svg` (el del sitio), `assets/logo-claro.svg`, `assets/logo-azul.svg`, `assets/isotipo.svg` (favicon y tarjeta de contacto), `assets/isotipo-noche.svg`.
+
+## Panel y visitas
+- `dashboard/` es el panel privado (noindex, fuera del menú y del sitemap): calculadoras publicadas, visitas, origen, páginas más vistas, ingresos estimados y estado de los agentes. Lee `data/sitio.json`, `data/visitas.json` y `data/estado.json`.
+- Visitas: GoatCounter, cuenta `estudiodmg` (https://estudiodmg.goatcounter.com). El script de conteo está en todas las páginas públicas (plantilla y páginas a mano). `tools/sitio_y_visitas.py` lee la API de GoatCounter con el secreto de GitHub `GOATCOUNTER_TOKEN` (permiso "Read statistics").
