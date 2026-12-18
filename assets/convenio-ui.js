@@ -11,7 +11,7 @@ window.initConvenio = function (o) {
   document.head.appendChild(st);
   box.innerHTML = '<h3>¿Estás en convenio? Calculá el sueldo con la escala</h3>' +
     '<label>Convenio<select id="cv"><option value="">Sin convenio / cargo mi sueldo</option>' +
-    CONVENIOS.map(c => `<option value="${c.id}">${esc(c.nombre)} (CCT ${c.cct})</option>`).join('') + '</select></label>' +
+    CONVENIOS.map(c => `<option value="${c.id}">${esc(c.nombre)} (${/^\d/.test(c.cct) ? 'CCT ' : ''}${esc(c.cct)})</option>`).join('') + '</select></label>' +
     '<div id="cvrest" hidden><div class="two"><label>Categoría<select id="cvcat"></select></label>' +
     '<label>Años de antigüedad<input id="cvant" type="number" min="0" max="60" value="0"></label></div>' +
     '<div class="cvbox" id="cvbox"></div></div>';

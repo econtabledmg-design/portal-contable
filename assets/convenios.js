@@ -46,6 +46,38 @@ window.CONVENIOS = [
     verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.']
   },
   {
+    id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'octubre 2026',
+    fuente: 'https://www.perfil.com/noticias/economia/paritaria-telecomunicaciones-cuanto-salario-empleados-claro-telecom-y-telefonica-octubre-a35.phtml',
+    antPct: 0, presPct: 0,
+    noRemNota: 'Monto = total conformado (básico + suma a cuenta + ajuste convencional). En octubre y noviembre hubo sumas extraordinarias del 3,6% que desde diciembre 2026 se incorporan a la escala.',
+    cats: [['A',1530679],['B',1548866],['C',1575235],['D',1653904],['E',1706271],['F',1781327],['TO',1857763],['T1',2093702],['T2',2296376],['T3',2500958],['T4',2636170],['T5',2861597],['T6',3048665],['T7',3271141],['T8',3504195],['T9',3713700],['T10',3895627]],
+    verificar: ['Adicional por antigüedad y otros adicionales del convenio: no se cargan.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.']
+  },
+  {
+    id: 'tel-telefonica-movil', nombre: 'Telefónicos: Telefónica (Movistar) móvil', cct: 'FOETRA', mes: 'octubre 2026',
+    fuente: 'https://www.perfil.com/noticias/economia/paritaria-telecomunicaciones-cuanto-salario-empleados-claro-telecom-y-telefonica-octubre-a35.phtml',
+    antPct: 0, presPct: 0,
+    noRemNota: 'Monto = total (básico + suma a cuenta + ajuste convencional). Desde diciembre 2026 se incorpora a la escala el 3,6% que en octubre y noviembre se pagó como suma extraordinaria.',
+    cats: [['A',1530734],['B',1548809],['C',1575329],['D',1589484],['E',1641800],['F',1716767],['TO',1857744],['T1',2093736],['T2',2296376],['T3',2500928],['T4',2636252],['T5',2861717],['T6',3048620],['T7',3271115],['T8',3504222],['T9',3713661],['T10',3895644]],
+    verificar: ['Adicional por antigüedad y otros adicionales del convenio: no se cargan.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.']
+  },
+  {
+    id: 'tel-telecom-noc', nombre: 'Telefónicos: Telecom NOC', cct: 'FOETRA', mes: 'octubre 2026',
+    fuente: 'https://www.perfil.com/noticias/economia/paritaria-telecomunicaciones-cuanto-salario-empleados-claro-telecom-y-telefonica-octubre-a35.phtml',
+    antPct: 0, presPct: 0,
+    noRemNota: 'Monto = subtotal remunerativo (básico + adicional especial). Aparte se pagan viáticos no remunerativos (NOC 3 $335.027, NOC 2 $361.352, NOC 1 $386.865) y un adicional NOC A mensual.',
+    cats: [['NOC 3',2378409],['NOC 2',2566146],['NOC 1',2748059]],
+    verificar: ['Adicional por antigüedad y adicional NOC A: no se cargan.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.']
+  },
+  {
+    id: 'tel-claro', nombre: 'Telefónicos: Claro', cct: 'FOETRA', mes: 'octubre 2026',
+    fuente: 'https://www.perfil.com/noticias/economia/paritaria-telecomunicaciones-cuanto-salario-empleados-claro-telecom-y-telefonica-octubre-a35.phtml',
+    antPct: 0, presPct: 0,
+    noRemNota: 'Monto = total conformado (básico + adicional especial), AMBA e interior.',
+    cats: [['Asesor 6 horas',1288681],['Técnico 6 horas',1527417],['Asesor 8 horas',1916039],['Técnico 8 horas',2036560]],
+    verificar: ['Adicional por antigüedad: no se carga.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.', 'Falta la escala de telefonía fija (CCT 201/92).']
+  },
+  {
     id: 'sanidad', nombre: 'Sanidad: clínicas y sanatorios FATSA', cct: '122/75', mes: 'noviembre 2026',
     fuente: 'https://hacecuentas.com/trabajo/escalas/sanidad-clinicas-122-75',
     antPct: 0, presPct: 0,
