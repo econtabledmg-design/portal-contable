@@ -32,7 +32,10 @@ def titulo(s):
     s = (s or '').strip()
     for a, b in [(' S.A.U.', ''), (' S.A.', ''), (' SOCIEDAD ANONIMA', ''), (' SOCIEDAD ANÓNIMA', '')]:
         s = s.replace(a, b)
-    return s.title().replace('De La ', 'de la ').replace('De ', 'de ').replace('Y ', 'y ')
+    t = s.title()
+    for a, b in [(' De La ', ' de la '), (' Del ', ' del '), (' De ', ' de '), (' Y ', ' y ')]:
+        t = t.replace(a, b)
+    return t
 
 
 def guardar(nombre, datos):
@@ -46,7 +49,7 @@ def prestamos(tipo, archivo):
         vistos, filas = set(), []
         for p in res:
             tea, cft = p.get('tasaEfectivaAnualMaxima'), p.get('costoFinancieroEfectivoTotalMaximo')
-            if not tea or tea <= 0:
+            if not tea or tea <= 0 or 'BANCO' not in (p.get('descripcionEntidad') or '').upper():
                 continue
             f = {
                 'banco': titulo(p.get('descripcionEntidad')), 'cod': p.get('codigoEntidad'),
@@ -57,6 +60,10 @@ def prestamos(tipo, archivo):
                 'rci': p.get('relacionCuotaIngreso'), 'ben': p.get('beneficiario'),
                 'tasa': p.get('tipoTasa'), 'fecha': p.get('fechaInformacion'),
             }
+            if 'UVA' in f['linea'].upper() or 'UVI' in f['linea'].upper():
+                f['mon'] = 'UVA'
+            if f['mon'] == 'Pesos' and tea < 10:   # tasas mal informadas (mensuales cargadas como anuales)
+                continue
             k = (f['cod'], f['linea'], f['mon'], f['tea'], f['cft'], f['plazo'], f['ben'])
             if k in vistos:
                 continue
@@ -72,21 +79,22 @@ def prestamos(tipo, archivo):
 def plazos_fijos():
     try:
         res = get('/transparencia/v1.0/PlazosFijos')['results']
-        vistos, filas = set(), []
+        mejores = {}
         for p in res:
             tea = p.get('tasaEfectivaAnualMinima')
-            if not tea or tea <= 0:
+            nom = (p.get('nombreCompleto') or '').upper()
+            if not tea or tea <= 0 or 'BANCO' not in (p.get('descripcionEntidad') or '').upper():
+                continue
+            if any(x in nom for x in ('UVA', 'UVI', 'PRECANCEL', 'DOLAR', 'DÓLAR', 'U$S', 'USD')):
                 continue
             f = {'banco': titulo(p.get('descripcionEntidad')), 'cod': p.get('codigoEntidad'),
                  'linea': (p.get('nombreCompleto') or '').strip(), 'mon': p.get('denominacion'),
                  'canal': p.get('canalConstitucion'), 'tea': tea, 'dias': p.get('plazoMinimoInvertirDias'),
                  'min': p.get('montoMinimoInvertir'), 'fecha': p.get('fechaInformacion')}
-            k = (f['cod'], f['linea'], f['mon'], f['canal'], f['tea'], f['dias'])
-            if k in vistos:
-                continue
-            vistos.add(k)
-            filas.append(f)
-        filas.sort(key=lambda x: -x['tea'])
+            k = (f['cod'], f['canal'])
+            if k not in mejores or f['tea'] > mejores[k]['tea']:
+                mejores[k] = f
+        filas = sorted(mejores.values(), key=lambda x: -x['tea'])
         guardar('plazos-fijos.json', filas)
         estado['fuentes']['plazos-fijos.json'] = {'ok': True, 'registros': len(filas)}
     except Exception as e:
