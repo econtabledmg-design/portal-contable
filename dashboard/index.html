@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Estudio DMG</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3;--gold:#B59A76}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;font-weight:300}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+header img{height:52px;display:block}
+.upd{font-size:13px;color:var(--mute)}
+.hero{padding:26px 0 8px}
+.hero h1{font-size:clamp(30px,6vw,48px)}
+.hero p{color:var(--mute);margin:8px 0 0}
+</style>
+<header><div class="wrap"><a href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG"></a><span class="upd" id="upd">Cargando…</span></div></header>
+<section class="hero"><div class="wrap"><h1 id="titulo">Tu web, de un vistazo</h1><p>Visitas, calculadoras, agentes e ingresos estimados. Se actualiza solo todos los días.</p></div></section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;padding:16px 0}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.k span{font-size:13px;color:var(--mute)}
+.k b{display:block;font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.k small{color:var(--mute);font-size:13px}
+.k.hl{background:var(--pink);border-color:var(--pink)}.k.hl span,.k.hl small{color:#fff}
+</style>
+<section class="wrap kpis" id="kpis"></section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding-bottom:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:22px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--line);padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column-reverse;min-width:4px}
+.col i{display:block;width:100%}
+.ax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.bar em{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden;font-style:normal}
+.bar em i{display:block;height:100%;background:var(--sky)}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);font-size:15px;border:1px dashed var(--line);border-radius:12px;padding:16px}
+</style>
+<main class="wrap">
+  <div class="grid">
+    <section class="card"><h2>Visitas por día</h2><div id="vdia"></div></section>
+    <section class="card"><h2>De dónde llegan</h2><div id="vorig"></div></section>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>Calculadoras publicadas</h2><div id="calcs"></div></section>
+    <section class="card"><h2>Páginas más visitadas</h2><div id="vpag"></div></section>
+  </div>
+</main>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-bottom:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.fl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:520px){.fl{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
+input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border:0}.row b{font-variant-numeric:tabular-nums}.row>b{flex:none}
+.ok{color:#7be0a0}.bad{color:#ffb27a}
+.note{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color:var(--mute)}
+</style>
+<section class="wrap two">
+  <section class="card"><h2>Ingresos estimados</h2>
+    <div class="fl">
+      <label>Anuncios: US$ cada 1.000 visitas<input id="rpm" inputmode="decimal" value="1.5"></label>
+      <label>Afiliados: % que hace clic<input id="ctr" inputmode="decimal" value="1"></label>
+      <label>Afiliados: US$ por clic<input id="cpc" inputmode="decimal" value="0.10"></label>
+    </div>
+    <div id="ing"></div>
+    <p class="note">Mismo cálculo que el video: visitas × tarifa de anuncios + clics a afiliados. En Argentina los anuncios suelen pagar menos que en España, por eso arranca en US$ 1,5.</p>
+  </section>
+  <section class="card"><h2>Agentes</h2><div id="ag"></div></section>
+</section>
+<footer><div class="wrap">Panel privado de Estudio DMG. No aparece en Google.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const N=n=>Math.round(n).toLocaleString('es-AR');
+const U=n=>'US$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=f=>{if(!f)return'';const[y,m,d]=String(f).slice(0,10).split('-');return`${d}/${m}`};
+const load=n=>fetch('../data/'+n,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const num=s=>parseFloat(String(s).replace(',','.'))||0;
+let V=null;
+const isG=o=>/google/i.test(o||'');
+
+function bars(el,list,key,val){
+  const max=Math.max(1,...list.map(x=>x[val]));
+  el.innerHTML='<div class="bars">'+list.map(x=>`<div class="bar"><span>${esc(x[key])}</span><b>${N(x[val])}</b><em><i style="width:${x[val]/max*100}%"></i></em></div>`).join('')+'</div>';
+}
+function cols(el,days,series,labels){
+  const max=Math.max(1,...days.map((d,i)=>series.reduce((a,s)=>a+s.v[i],0)));
+  el.innerHTML='<div class="chart">'+days.map((d,i)=>`<div class="col" title="${F(d)}">`+series.map(s=>`<i style="height:${s.v[i]/max*172}px;background:${s.c}"></i>`).join('')+'</div>').join('')+`</div><div class="ax"><span>${F(days[0])}</span><span>${F(days[days.length-1])}</span></div>`+(labels?'<div class="leg">'+series.map(s=>`<span style="--c:${s.c}">${s.n}</span>`).join('')+'</div>':'');
+}
+function ingresos(){
+  const tot=V&&V.ok?V.total||0:0,dias=V&&V.por_dia?V.por_dia.length||1:1,prom=tot/dias;
+  const rpm=num($('rpm').value),ctr=num($('ctr').value)/100,cpc=num($('cpc').value);
+  const dia=prom/1000*rpm+prom*ctr*cpc;
+  $('ing').innerHTML=[['Por día',dia],['Por mes',dia*30],['Por año',dia*365]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${U(b)}</b></div>`).join('')+`<p class="note">Con un promedio de ${N(prom)} visitas por día.</p>`;
+  $('kI').textContent=U(dia*30);
+}
+['rpm','ctr','cpc'].forEach(i=>$(i).addEventListener('input',ingresos));
+
+(async()=>{
+  const [S,E,Vi]=await Promise.all([load('sitio.json'),load('estado.json'),load('visitas.json')]);
+  V=Vi;
+  const calcs=S?S.calculadoras:[];
+  const hoy=V&&V.por_dia&&V.por_dia.length?V.por_dia[V.por_dia.length-1].v:null;
+  const gTot=V&&V.por_origen?V.por_origen.filter(o=>isG(o.o)).reduce((a,o)=>a+o.v,0):0;
+  const oTot=V&&V.por_origen?V.por_origen.reduce((a,o)=>a+o.v,0):0;
+  $('kpis').innerHTML=`<div class="k"><span>Calculadoras publicadas</span><b>${calcs.length}</b><small>en la web</small></div>
+  <div class="k"><span>Visitas de ayer/hoy</span><b>${hoy==null?'—':N(hoy)}</b><small>${hoy==null?'falta conectar estadísticas':'último día'}</small></div>
+  <div class="k"><span>Llegan desde Google</span><b>${oTot?Math.round(gTot/oTot*100)+'%':'—'}</b><small>${oTot?N(gTot)+' visitas en 60 días':'falta conectar estadísticas'}</small></div>
+  <div class="k hl"><span>Ingresos estimados por mes</span><b id="kI">—</b><small>según las tarifas de abajo</small></div>`;
+  $('upd').textContent='Actualizado '+(S?F(S.actualizado)+' '+S.actualizado.slice(11,16)+' UTC':'—');
+
+  if(V&&V.ok&&V.por_dia&&V.por_dia.length){
+    const d=V.por_dia.slice(-30);cols($('vdia'),d.map(x=>x.f),[{n:'Visitas',c:'#A9C8FF',v:d.map(x=>x.v)}],false);
+    bars($('vorig'),(V.por_origen||[]).slice(0,8),'o','v');
+    bars($('vpag'),(V.por_pagina||[]).slice(0,10),'p','v');
+  }else{
+    const msg=`<div class="empty">${V&&V.error?'Error al leer las estadísticas: '+esc(V.error):'Todavía no hay estadísticas de visitas conectadas. Cuando se conecten, acá vas a ver las visitas de cada día, cuántas llegan desde Google y qué calculadoras se usan más.'}</div>`;
+    $('vdia').innerHTML=msg;$('vorig').innerHTML='<div class="empty">Google, redes, directo…</div>';$('vpag').innerHTML='<div class="empty">Ranking de calculadoras por visitas.</div>';
+  }
+  // calculadoras acumuladas por día
+  const byDay={};calcs.forEach(c=>byDay[c.fecha]=(byDay[c.fecha]||0)+1);
+  const days=Object.keys(byDay).sort();let acc=0;const cum=days.map(d=>acc+=byDay[d]);
+  $('calcs').innerHTML=(days.length>1?'':'')+`<div class="bars">${days.map((d,i)=>`<div class="bar"><span>${F(d)} · +${byDay[d]} nuevas</span><b>${cum[i]} en total</b><em><i style="width:${cum[i]/Math.max(1,acc)*100}%"></i></em></div>`).join('')}</div><p class="note">${calcs.map(c=>esc(c.titulo.split(':')[0])).join(' · ')}</p>`;
+  // agentes
+  const fu=E?E.fuentes:{};
+  const ag=[['Agente de datos (BCRA)','Todos los días 8:17',E?Object.values(fu).every(x=>x.ok):false,E?'Última corrida '+F(E.actualizado)+': '+Object.entries(fu).map(([k,v])=>`${k.replace('.json','')} ${v.ok?(v.registros??''):'✕'}`).join(', '):'Sin datos'],
+    ['Revisión de leyes y convenios','Lunes 8:56',null,'Revisa cada calculadora y las escalas de los convenios. Te avisa al celu.'],
+    ['Agente impositivo','Miércoles 7:42',null,'Ganancias, monotributo, Ingresos Brutos ARBA y alquileres por IPC.']];
+  $('ag').innerHTML=ag.map(([n,h,ok,d])=>`<div class="row"><span><b>${n}</b><br><small class="note">${h} · ${esc(d)}</small></span><b class="${ok===false?'bad':'ok'}">${ok===null?'Programado':ok?'OK':'Revisar'}</b></div>`).join('');
+  ingresos();
+})();
+}
+</script>
+</body>
+</html>

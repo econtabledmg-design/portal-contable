@@ -9,6 +9,7 @@ on:
     paths:
       - 'tools/actualizar_datos.py'
       - '.github/workflows/datos.yml'
+      - 'tools/sitio_y_visitas.py'
 
 permissions:
   contents: write
@@ -22,11 +23,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Bajar datos oficiales
         run: python tools/actualizar_datos.py
+      - name: Panel (calculadoras y visitas)
+        env:
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python tools/sitio_y_visitas.py
       - name: Publicar si hay cambios
         run: |
           git config user.name "agente-datos"

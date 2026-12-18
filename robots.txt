@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /portal-contable/dashboard/
 Allow: /
 Sitemap: https://econtabledmg-design.github.io/portal-contable/sitemap.xml
