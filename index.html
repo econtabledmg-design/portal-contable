@@ -48,32 +48,29 @@ a.item:hover span,a.item:focus-visible span{color:var(--bg)}
 .item i{font-style:normal;font-size:12px;color:var(--pink);font-weight:600}
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
 </style>
-<main class="wrap cats" id="cats"></main>
+<main class="wrap cats" id="cats">
+<section class="cat"><h2>Laborales</h2><div class="list">
+<a class="item" href="indemnizacion/"><b>Indemnización por despido</b><span>Despido sin causa con la ley nueva</span></a>
+<div class="item"><b>Liquidación final por renuncia</b><span>Días, aguinaldo y vacaciones</span><i>Próximamente</i></div>
+<div class="item"><b>Aguinaldo (SAC)</b><span>Primera o segunda cuota, completo o proporcional</span><i>Próximamente</i></div>
+<div class="item"><b>Vacaciones</b><span>Días que corresponden y su valor</span><i>Próximamente</i></div>
+<div class="item"><b>Horas extra</b><span>Al 50% y al 100%</span><i>Próximamente</i></div>
+</div></section>
+<section class="cat"><h2>Impuestos</h2><div class="list">
+<div class="item"><b>Ganancias cuarta categoría</b><span>Retención mensual sobre el sueldo</span><i>Próximamente</i></div>
+<div class="item"><b>Categoría de monotributo</b><span>Qué categoría te corresponde y cuánto pagás</span><i>Próximamente</i></div>
+<div class="item"><b>IVA</b><span>Agregar o quitar IVA a un precio</span><i>Próximamente</i></div>
+<div class="item"><b>Ingresos Brutos ARBA</b><span>Anticipo según actividad</span><i>Próximamente</i></div>
+</div></section>
+<section class="cat"><h2>Finanzas</h2><div class="list">
+<div class="item"><b>Préstamos personales</b><span>Cuota y costo total con tasas del BCRA</span><i>Próximamente</i></div>
+<div class="item"><b>Crédito hipotecario UVA</b><span>Cuota inicial y evolución</span><i>Próximamente</i></div>
+<div class="item"><b>Plazo fijo</b><span>Interés según tasa vigente</span><i>Próximamente</i></div>
+<div class="item"><b>Interés compuesto</b><span>Cuánto crece tu ahorro</span><i>Próximamente</i></div>
+<div class="item"><b>Actualización de alquiler</b><span>Ajuste por IPC</span><i>Próximamente</i></div>
+</div></section>
+</main>
 <footer><div class="wrap">Los resultados son orientativos y no reemplazan el asesoramiento profesional.</div></footer>
 
-<script>
-{
-const C=[
- ["Laborales",[
-  ["Indemnización por despido","Despido sin causa con la ley nueva","indemnizacion/"],
-  ["Liquidación final por renuncia","Días, aguinaldo y vacaciones"],
-  ["Aguinaldo (SAC)","Primera o segunda cuota, completo o proporcional"],
-  ["Vacaciones","Días que corresponden y su valor"],
-  ["Horas extra","Al 50% y al 100%"]]],
- ["Impuestos",[
-  ["Ganancias cuarta categoría","Retención mensual sobre el sueldo"],
-  ["Categoría de monotributo","Qué categoría te corresponde y cuánto pagás"],
-  ["IVA","Agregar o quitar IVA a un precio"],
-  ["Ingresos Brutos ARBA","Anticipo según actividad"]]],
- ["Finanzas",[
-  ["Préstamos personales","Cuota y costo total con tasas del BCRA"],
-  ["Crédito hipotecario UVA","Cuota inicial y evolución"],
-  ["Plazo fijo","Interés según tasa vigente"],
-  ["Interés compuesto","Cuánto crece tu ahorro"],
-  ["Actualización de alquiler","Ajuste por IPC"]]]
-];
-document.getElementById('cats').innerHTML=C.map(([t,l])=>`<section class="cat"><h2>${t}</h2><div class="list">${l.map(([n,d,u])=>u?`<a class="item" href="${u}"><b>${n}</b><span>${d}</span></a>`:`<div class="item"><b>${n}</b><span>${d}</span><i>Próximamente</i></div>`).join('')}</div></section>`).join('');
-}
-</script>
 </body>
 </html>
