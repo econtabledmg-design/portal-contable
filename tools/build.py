@@ -51,7 +51,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{{outline:3px solid
 button{{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}}
 .pri{{background:var(--pink);color:#fff}}.sec{{background:transparent;color:var(--ink);border:1px solid var(--line)}}
 .note{{font-size:13px;color:var(--mute)}}
-.pro{{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}}.pro img{{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid #1A4BA8;flex:none}}.pro b{{display:block;font-size:16px}}.pro span{{font-size:13px;color:var(--mute)}}
+.pro{{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}}.pro img{{width:64px;height:64px;border-radius:14px;flex:none}}.pro b{{display:block;font-size:16px}}.pro span{{font-size:13px;color:var(--mute)}}
 .warn{{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}}
 .ad{{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}}
 .rules{{border-top:1px solid var(--line);padding:30px 0 40px}}
@@ -65,7 +65,7 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="GD Contador Público - Diego Martín Gasalla" height="56" style="display:block;height:56px;width:auto"></a>
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
   <nav aria-label="Calculadoras">{nav}</nav>
 </div></header>
 <section class="hero"><div class="wrap">
@@ -83,12 +83,12 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
     <div class="total"><span>{totlabel}</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
     <div class="rows" id="rows"></div>
     <div id="msg"></div>
-    <div class="pro"><img src="../assets/avatar.png" alt="Diego Martín Gasalla, contador público" width="72" height="72"><div><b>¿Querés que lo revise un contador?</b><span>Diego Martín Gasalla · Contador Público</span></div></div>
+    <div class="pro"><img src="../assets/isotipo.svg" alt="" width="72" height="72"><div><b>¿Tenés dudas con tu caso?</b><span>Estudio DMG · Escribinos y lo vemos</span></div></div>
     <div class="acts">
-      <button type="button" class="pri" id="cta">Que un contador revise mi caso</button>
+      <button type="button" class="pri" id="cta">Consultar mi caso</button>
       <button type="button" class="sec" id="cp">Copiar resultado</button>
     </div>
-    <p class="note" id="ctaMsg" hidden>Prototipo: acá va el formulario de contacto del estudio.</p>
+    <p class="note" id="ctaMsg" hidden>Muy pronto vas a poder dejarnos tu consulta desde acá.</p>
     <p class="note">Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.</p>
   </section>
 </main>
@@ -97,7 +97,7 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
   <h2>{rulesh}</h2>
   <div class="rl">{rules}</div>
 </div></section>
-<footer><div class="wrap">Calculadoras revisadas por Diego Martín Gasalla, contador público.</div></footer>
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
 <script src="../assets/convenios.js"></script>
 <script src="../assets/convenio-ui.js"></script>
 <script>

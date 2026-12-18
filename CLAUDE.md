@@ -1,10 +1,10 @@
-# Portal Contable AR
+# Estudio DMG (sitio de calculadoras)
 
-Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El dueño es contador público y revisa cada calculadora antes de publicarla. No programa: explicarle todo en lenguaje simple y en español rioplatense.
+Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El dueño es contador, todavía sin matrícula: NO poner en el sitio su nombre, su avatar ni frases como "contador público" o "revisado por un contador". La marca pública es solo "Estudio DMG". No programa: explicarle todo en lenguaje simple y en español rioplatense.
 
 ## Objetivo
 - Tráfico orgánico desde Google (SEO): una página por calculadora.
-- Ingresos: captar clientes para el estudio contable (botón "Que un contador revise mi caso"), anuncios y afiliados.
+- Ingresos: captar clientes para el estudio contable (botón "Consultar mi caso"), anuncios y afiliados.
 - Más adelante: panel de visitas y agentes que consulten fuentes oficiales (BCRA, Boletín Oficial, ARCA, ARBA, IGJ, CPCE).
 
 ## Estructura
@@ -15,7 +15,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 ## Reglas para cada calculadora
 - Normativa argentina vigente, con la ley o norma citada en la página. Verificar en fuentes oficiales antes de escribir reglas.
 - `<title>` y `<meta name="description">` pensados para búsquedas reales ("calculadora de ... 2026").
-- Aviso de resultado orientativo, botón de contacto con contador y espacio publicitario marcado.
+- Aviso de resultado orientativo, botón "Consultar mi caso" y espacio publicitario marcado.
 - Montos en formato es-AR. Que funcione bien en celular.
 - Nada de generar calculadoras en masa sin revisión: calidad antes que cantidad.
 
@@ -32,6 +32,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - UOCRA: régimen de Fondo de Cese Laboral (Ley 22.250), la indemnización del art. 245 no aplica; se muestra un aviso.
 
 ## Marca
-- Diego Martín Gasalla · GD Contador Público. Colores: azul GD #1A4BA8, azul noche #0B2545, naranja firma #FF6B1A, dorado #B59A76, blanco.
-- Tipografías del logo: Playfair Display (GD), Montserrat 600 (CONTADOR PÚBLICO), Great Vibes (firma). Los SVG tienen el texto convertido a trazos.
-- `assets/logo-claro.svg` (fondo claro), `assets/logo-oscuro.svg` (fondo oscuro, usado en el sitio), `assets/logo-azul.svg`, `assets/isotipo.svg` (favicon), `assets/isotipo-noche.svg`, `assets/avatar.png` (avatar en círculo, junto al botón de contacto).
+- Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).
+- Colores: azul #1A4BA8, azul noche #0B2545, naranja #FF6B1A, dorado #B59A76, blanco.
+- Logo: "DMG" en Playfair Display + "ESTUDIO" en Montserrat 600 + "cálculos claros" en Great Vibes. Texto convertido a trazos.
+- `assets/logo-oscuro.svg` (el del sitio), `assets/logo-claro.svg`, `assets/logo-azul.svg`, `assets/isotipo.svg` (favicon y tarjeta de contacto), `assets/isotipo-noche.svg`.

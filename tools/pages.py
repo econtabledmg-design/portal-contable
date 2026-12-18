@@ -3,8 +3,8 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 from build import build
 
 build('aguinaldo',
-  title='Calculadora de aguinaldo (SAC) 2026: completo o proporcional | Portal Contable AR',
-  desc='Calculá gratis tu aguinaldo de junio o diciembre en Argentina: completo o proporcional por ingreso o egreso en el semestre, bruto y neto estimado. Revisada por contador público.',
+  title='Calculadora de aguinaldo (SAC) 2026: completo o proporcional | Estudio DMG',
+  desc='Calculá gratis tu aguinaldo de junio o diciembre en Argentina: completo o proporcional por ingreso o egreso en el semestre, bruto y neto estimado.',
   h1='¿Cuánto vas a cobrar de aguinaldo?',
   lead='Calculá el sueldo anual complementario del semestre, completo o proporcional si entraste o te fuiste en el medio.',
   law='Ley 23.041 · Art. 121 a 123 LCT',
@@ -49,8 +49,8 @@ build('aguinaldo',
 
 build('vacaciones',
   conv="{sueldo:'sue',ing:'ing'}",
-  title='Calculadora de vacaciones 2026: días y cuánto cobrás | Portal Contable AR',
-  desc='Calculá cuántos días de vacaciones te corresponden según tu antigüedad y cuánto cobrás (sueldo dividido 25), con las reglas vigentes tras la Ley 27.802. Revisada por contador público.',
+  title='Calculadora de vacaciones 2026: días y cuánto cobrás | Estudio DMG',
+  desc='Calculá cuántos días de vacaciones te corresponden según tu antigüedad y cuánto cobrás (sueldo dividido 25), con las reglas vigentes tras la Ley 27.802.',
   h1='¿Cuántos días de vacaciones te tocan y cuánto cobrás?',
   lead='Días según tu antigüedad, valor de cada día y el plus que se cobra frente a un mes normal.',
   law='Art. 150 a 155 LCT · Ley 27.802',
