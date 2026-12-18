@@ -30,3 +30,8 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - `assets/convenio-ui.js`: selector que se muestra arriba de cada calculadora (`<div id="conv">` + `initConvenio({...})`). Calcula básico + antigüedad + presentismo y carga el sueldo; en indemnización también carga el promedio del convenio para el tope (estimado como promedio de los básicos).
 - Cada convenio tiene una lista `verificar` con puntos que el contador todavía no confirmó; se muestran en pantalla como "A confirmar". Al confirmarlos, borrarlos de la lista.
 - UOCRA: régimen de Fondo de Cese Laboral (Ley 22.250), la indemnización del art. 245 no aplica; se muestra un aviso.
+
+## Marca
+- Diego Martín Gasalla · GD Contador Público. Colores: azul GD #1A4BA8, azul noche #0B2545, naranja firma #FF6B1A, dorado #B59A76, blanco.
+- Tipografías del logo: Playfair Display (GD), Montserrat 600 (CONTADOR PÚBLICO), Great Vibes (firma). Los SVG tienen el texto convertido a trazos.
+- `assets/logo-claro.svg` (fondo claro), `assets/logo-oscuro.svg` (fondo oscuro, usado en el sitio), `assets/logo-azul.svg`, `assets/isotipo.svg` (favicon), `assets/isotipo-noche.svg`, `assets/avatar.png` (avatar en círculo, junto al botón de contacto).

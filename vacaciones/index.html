@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calculadora de vacaciones 2026: días y cuánto cobrás | Portal Contable AR</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
 <meta name="description" content="Calculá cuántos días de vacaciones te corresponden según tu antigüedad y cuánto cobrás (sueldo dividido 25), con las reglas vigentes tras la Ley 27.802. Revisada por contador público.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#0a2540;--ink:#fff;--sky:#8fd3ff;--pink:#ff5c8a;--card:#0f3157;--line:#24507e;--mute:#b9cde3}
+:root{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.05;margin:0}
@@ -49,6 +50,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
 .pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .note{font-size:13px;color:var(--mute)}
+.pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid #1A4BA8;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
 .warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
 .ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
 .rules{border-top:1px solid var(--line);padding:30px 0 40px}
@@ -62,7 +64,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 </head>
 <body>
 <header><div class="wrap">
-  <a class="logo" href="../">Portal<b>Contable</b> AR</a>
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="GD Contador Público - Diego Martín Gasalla" height="56" style="display:block;height:56px;width:auto"></a>
   <nav aria-label="Calculadoras"><a href="../">Inicio</a>
     <a href="../indemnizacion/">Indemnización</a>
     <a href="../aguinaldo/">Aguinaldo</a>
@@ -88,6 +90,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
     <div class="total"><span>Cobrás por tus vacaciones</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
     <div class="rows" id="rows"></div>
     <div id="msg"></div>
+    <div class="pro"><img src="../assets/avatar.png" alt="Diego Martín Gasalla, contador público" width="72" height="72"><div><b>¿Querés que lo revise un contador?</b><span>Diego Martín Gasalla · Contador Público</span></div></div>
     <div class="acts">
       <button type="button" class="pri" id="cta">Que un contador revise mi caso</button>
       <button type="button" class="sec" id="cp">Copiar resultado</button>
@@ -101,7 +104,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
   <h2>Cómo se calculan las vacaciones</h2>
   <div class="rl"><div><b>Días por antigüedad</b><p>14 días hasta 5 años, 21 hasta 10, 28 hasta 20 y 35 con más de 20. La antigüedad se cuenta al 31 de diciembre.</p></div><div><b>Cuánto vale cada día</b><p>Para mensualizados, el sueldo se divide por 25 y se multiplica por los días de vacaciones.</p></div><div><b>Si entraste en el año</b><p>Si no trabajaste al menos la mitad de los días hábiles del año, corresponde 1 día cada 20 trabajados.</p></div><div><b>Lo nuevo de la Ley 27.802</b><p>Se pueden fraccionar por acuerdo en tramos de 7 días o más, y el aviso previo bajó de 45 a 30 días.</p></div><div><b>Cuándo se cobran</b><p>Por adelantado, antes de empezar las vacaciones.</p></div></div>
 </div></section>
-<footer><div class="wrap">Portal Contable AR · Calculadoras revisadas por contador público.</div></footer>
+<footer><div class="wrap">Calculadoras revisadas por Diego Martín Gasalla, contador público.</div></footer>
 <script src="../assets/convenios.js"></script>
 <script src="../assets/convenio-ui.js"></script>
 <script>
