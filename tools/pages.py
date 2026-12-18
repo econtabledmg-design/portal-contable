@@ -258,8 +258,8 @@ function calc(){
   %s
   if(I&&f&&f.rci&&c>I*f.rci/100)msg.innerHTML+=`<div class="warn">La cuota supera el ${f.rci}%% de tu ingreso que acepta el banco.</div>`;
   $('rows').innerHTML=r;
-  if(D){const top=D.filter(x=>(!x.plazo||x.plazo>=n)&&x.mon===%s).slice(0,8);
-    msg.innerHTML+='<div class="rows"><div class="row"><b>Las más baratas para '+n+' cuotas (por CFT)</b><span></span></div>'+top.map(x=>`<div class="row"><b>${FIN.esc(x.banco)}</b><span class="v">${fmt(FIN.cuota(M,FIN.mensual(x.tea),n))}</span><em>CFT ${FIN.pct(x.cft)} · ${FIN.esc(x.ben||'')}</em></div>`).join('')+'</div>'}
+  if(D){const vis=new Set(),top=D.filter(x=>(!x.plazo||x.plazo>=n)&&x.mon===%s&&!vis.has(x.banco)&&vis.add(x.banco)).slice(0,8);
+    msg.innerHTML+='<div class="rows"><div class="row"><b>El banco más barato de cada uno para '+n+' cuotas (por CFT)</b><span></span></div>'+top.map(x=>`<div class="row"><b>${FIN.esc(x.banco)}</b><span class="v">${fmt(FIN.cuota(M,FIN.mensual(x.tea),n))}</span><em>CFT ${FIN.pct(x.cft)} · ${FIN.esc(x.ben||'')}</em></div>`).join('')+'</div>'}
   last=`Préstamo ${fmt(M)} en ${n} cuotas\\nCuota: ${fmt(c)}\\nTEA: ${FIN.pct(tea)}`+(f?`\\n${f.banco} · CFT ${FIN.pct(f.cft)}`:'');
 }
 (async()=>{D=await FIN.load('%s');if(D){refill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA: ${D.length} líneas.`}else{$('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.'}calc()})();''' % (mon, extra_rows, mon, archivo)

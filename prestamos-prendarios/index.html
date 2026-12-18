@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
@@ -133,8 +134,8 @@ function calc(){
   
   if(I&&f&&f.rci&&c>I*f.rci/100)msg.innerHTML+=`<div class="warn">La cuota supera el ${f.rci}% de tu ingreso que acepta el banco.</div>`;
   $('rows').innerHTML=r;
-  if(D){const top=D.filter(x=>(!x.plazo||x.plazo>=n)&&x.mon==='Pesos').slice(0,8);
-    msg.innerHTML+='<div class="rows"><div class="row"><b>Las más baratas para '+n+' cuotas (por CFT)</b><span></span></div>'+top.map(x=>`<div class="row"><b>${FIN.esc(x.banco)}</b><span class="v">${fmt(FIN.cuota(M,FIN.mensual(x.tea),n))}</span><em>CFT ${FIN.pct(x.cft)} · ${FIN.esc(x.ben||'')}</em></div>`).join('')+'</div>'}
+  if(D){const vis=new Set(),top=D.filter(x=>(!x.plazo||x.plazo>=n)&&x.mon==='Pesos'&&!vis.has(x.banco)&&vis.add(x.banco)).slice(0,8);
+    msg.innerHTML+='<div class="rows"><div class="row"><b>El banco más barato de cada uno para '+n+' cuotas (por CFT)</b><span></span></div>'+top.map(x=>`<div class="row"><b>${FIN.esc(x.banco)}</b><span class="v">${fmt(FIN.cuota(M,FIN.mensual(x.tea),n))}</span><em>CFT ${FIN.pct(x.cft)} · ${FIN.esc(x.ben||'')}</em></div>`).join('')+'</div>'}
   last=`Préstamo ${fmt(M)} en ${n} cuotas\nCuota: ${fmt(c)}\nTEA: ${FIN.pct(tea)}`+(f?`\n${f.banco} · CFT ${FIN.pct(f.cft)}`:'');
 }
 (async()=>{D=await FIN.load('prestamos-prendarios.json');if(D){refill();$('dat').textContent=`Tasas del Régimen de Transparencia del BCRA: ${D.length} líneas.`}else{$('dat').textContent='Los datos de los bancos todavía no están disponibles: usá tu propia tasa.'}calc()})();

@@ -18,7 +18,8 @@ window.FIN = {
   fillLineas(sel, filas, { plazo = 0, mon = null, max = 60 } = {}) {
     if (!sel.dataset.w) { sel.dataset.w = 1; sel.addEventListener('change', () => sel.dataset.touched = 1); }
     const prev = sel.value;
-    const ok = filas.filter(f => (!plazo || !f.plazo || f.plazo >= plazo) && (!mon || f.mon === mon)).slice(0, max);
+    const vis = new Set();
+    const ok = filas.filter(f => (!plazo || !f.plazo || f.plazo >= plazo) && (!mon || f.mon === mon)).filter(f => { const k = f.banco + f.tea + f.cft + f.ben; return !vis.has(k) && vis.add(k); }).slice(0, max);
     sel.innerHTML = '<option value="">Usar mi propia tasa</option>' + ok.map((f, i) =>
       `<option value="${filas.indexOf(f)}">${this.esc(f.banco)} · TEA ${this.pct(f.tea)} · CFT ${this.pct(f.cft)}</option>`).join('');
     if ((prev !== '' || sel.dataset.touched) && [...sel.options].some(o => o.value === prev)) sel.value = prev;
