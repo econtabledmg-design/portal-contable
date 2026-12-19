@@ -651,5 +651,184 @@
     "K": 365870
    }
   }
+ },
+ "seguridad_social": {
+  "norma": "Ley 24.241 art. 9 · Res. ANSES 327/2026 (movilidad diciembre 2026)",
+  "vigencia": "2026-12",
+  "fuente": "https://web.cpcecba.org.ar/contribuciones-patronales-limites-de-remuneracion-imponible-para-diciembre-2026/",
+  "base_min": 152838.61,
+  "base_max": 4967183.95,
+  "aportes": {
+   "jubilacion": 11,
+   "pami": 3,
+   "obra_social": 3
+  },
+  "contribuciones": {
+   "norma": "Ley 27.541 art. 19 (18% / 20,4%) · Ley 27.802 Título XX (RIFL 5% por 48 meses)",
+   "general_grandes": 20.4,
+   "general_pymes": 18,
+   "rifl": 5,
+   "obra_social": 6,
+   "detraccion": 7003.68,
+   "detraccion_norma": "Ley 27.541 art. 22",
+   "fal_pyme": 2.5,
+   "fal_resto": 1,
+   "fal_norma": "Ley 27.802 Título II · Dto. 408/2026 · RG ARCA 5907/2026 (se resta de las contribuciones)"
+  }
+ },
+ "bienes_personales": {
+  "norma": "Ley 23.966 arts. 24 y 25 (texto Ley 27.743) · valores ARCA período fiscal 2026",
+  "periodo": "2026",
+  "fuente": "https://blogdelcontador.com.ar/bienes-personales-2026-minimo-no-imponible-y-escala/",
+  "mni": 512200873.06,
+  "casa_habitacion": 1792703055.71,
+  "escala": [
+   [
+    0,
+    70113662.07,
+    0,
+    0.5
+   ],
+   [
+    70113662.07,
+    null,
+    350568.31,
+    0.75
+   ]
+  ]
+ },
+ "autonomos": {
+  "norma": "Ley 24.241 · valores ARCA desde el 15/12/2026 (Res. ANSES 327/2026)",
+  "vigencia": "2026-12-15",
+  "fuente": "https://arca.gob.ar/autonomos/documentos/Valores-autonomos-desde-diciembre-2026.pdf",
+  "categorias": {
+   "I": 81513.48,
+   "II": 114117.12,
+   "III": 163025.52,
+   "IV": 260840.72,
+   "V": 358654.58
+  },
+  "prima": {
+   "I": 89155.37,
+   "II": 124815.6,
+   "III": 178309.17,
+   "IV": 285294.54,
+   "V": 392278.45
+  }
+ },
+ "sellos_arba": {
+  "norma": "Ley 15.558 (Impositiva 2026) art. 39 · Código Fiscal de la Provincia de Buenos Aires",
+  "periodo": "2026",
+  "fuente": "https://normas.gba.gob.ar/documentos/Bd5moXfD.html",
+  "plazo": "15 días hábiles desde la firma",
+  "operaciones": [
+   {
+    "id": "loc",
+    "n": "Alquiler de local, oficina u otro inmueble",
+    "alic": 1.2,
+    "base": "Total de alquileres del contrato (todos los meses)"
+   },
+   {
+    "id": "locviv",
+    "n": "Alquiler de vivienda única, familiar y permanente",
+    "alic": 0.5,
+    "exento_si": "valuación fiscal hasta $1.731.600",
+    "base": "Total de alquileres del contrato"
+   },
+   {
+    "id": "loctur",
+    "n": "Alquiler temporario en zona turística (hasta 3 meses)",
+    "alic": 2,
+    "base": "Total del alquiler"
+   },
+   {
+    "id": "boleto",
+    "n": "Boleto de compraventa de inmueble",
+    "alic": 1.2,
+    "base": "Precio del boleto"
+   },
+   {
+    "id": "inm",
+    "n": "Escritura de compraventa de inmueble",
+    "alic": 2,
+    "base": "Precio o valuación fiscal, el mayor",
+    "nota": "La vivienda única puede tener exención o tratamiento especial: consultalo."
+   },
+   {
+    "id": "auto",
+    "n": "Compraventa de auto usado entre particulares",
+    "alic": 3,
+    "base": "Precio o valuación fiscal, el mayor"
+   },
+   {
+    "id": "autoag",
+    "n": "Compraventa de auto usado por agencia o concesionaria",
+    "alic": 1,
+    "base": "Precio de la factura"
+   },
+   {
+    "id": "gen",
+    "n": "Otros contratos (servicios, obras, mutuos)",
+    "alic": 1.2,
+    "base": "Monto del contrato"
+   }
+  ]
+ },
+ "cheque": {
+  "norma": "Ley 25.413 · Dto. 409/2018 (cómputo 33%) · Ley 27.264 art. 6 (100% micro y pequeñas)",
+  "fuente": "https://www.arca.gob.ar/creditosyDebitos/casos-especiales/computo-en-ganancias.asp",
+  "alic_credito": 0.6,
+  "alic_debito": 0.6,
+  "computo": {
+   "general": 33,
+   "micro_pequena": 100,
+   "mediana_t1_manufactura": 60
+  }
+ },
+ "casas_particulares": {
+  "norma": "Ley 26.844 · Comisión Nacional de Trabajo en Casas Particulares (escala diciembre 2026)",
+  "vigencia": "2026-12",
+  "fuente": "https://www.iprofesional.com/actualidad/470305-empleada-domestica-desde-hoy-aumenta-el-valor-de-la-hora",
+  "antiguedad_pct": 1,
+  "zona_pct": 31,
+  "zona_nota": "La Pampa, Río Negro, Chubut, Neuquén, Santa Cruz, Tierra del Fuego y el partido de Patagones",
+  "categorias": [
+   {
+    "n": "Supervisor/a",
+    "hc": 5002.21,
+    "hs": 5424.5,
+    "mc": 624013.75,
+    "ms": 688207.61
+   },
+   {
+    "n": "Tareas específicas (cocina, especial idoneidad)",
+    "hc": 4770.72,
+    "hs": 5175.33,
+    "mc": 584026.01,
+    "ms": 643289.43
+   },
+   {
+    "n": "Caseros",
+    "hc": 4518.27,
+    "hs": 4518.27,
+    "mc": 571280.64,
+    "ms": 571280.64,
+    "solo_sin_retiro": true
+   },
+   {
+    "n": "Asistencia y cuidado de personas",
+    "hc": 4518.27,
+    "hs": 4997.36,
+    "mc": 571280.64,
+    "ms": 629727.77
+   },
+   {
+    "n": "Tareas generales (limpieza, cocina, mantenimiento)",
+    "hc": 4237.25,
+    "hs": 4518.27,
+    "mc": 519825.6,
+    "ms": 571280.64
+   }
+  ]
  }
 }

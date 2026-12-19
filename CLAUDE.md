@@ -31,6 +31,16 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Monotributo: categoría = la más alta que marque cualquier parámetro (ingresos, superficie, energía, alquileres y precio unitario solo en ventas); cuota = impuesto integrado + SIPA + obra social (estos dos se pueden destildar); si supera K, excluido.
 - Actualización de alquiler: encadena las variaciones mensuales del IPC nacional nivel general (INDEC) de los meses elegidos; por defecto, los últimos N meses publicados según la periodicidad.
 - Ingresos Brutos ARBA: monotributista = cuota fija del régimen simplificado por categoría y actividad (art. 227 duodecies CF, se actualiza en febrero y agosto); régimen general = facturación del mes × alícuota de la actividad (Ley 15.558) según el tramo por ingresos del año anterior (7 tramos, general si supera $1.834.326.000), menos retenciones y percepciones. Datos en `iibb_arba` de `data/impuestos.json` (12 actividades comunes).
+- Calculadoras de `tools/pages_new.py` (dic. 2026), con datos en `data/impuestos.json`:
+  - Sueldo neto: aportes 11+3+3 hasta el tope `seguridad_social.base_max` (Res. ANSES mensual), cuota sindical opcional, Ganancias estimada (anual ÷ 12 con SAC).
+  - Costo laboral: contribuciones 18% pyme / 20,4% grandes (Ley 27.541 art. 19) sobre base con tope y menos detracción $7.003,68, o 5% RIFL (Ley 27.802); obra social 6%; ART editable; SAC 1/12. El FAL no suma costo (se resta de contribuciones).
+  - Empleada doméstica: escala `casas_particulares` (CNTCP), por hora (×52/12 semanas) o mensual, antigüedad 1%/año, zona 31%.
+  - Sueldo por convenio: usa `assets/convenios.js` (solo convenios con escala cargada).
+  - Bienes Personales: MNI, casa-habitación y escala 0,5%/0,75% del período 2026 (`bienes_personales`); exentos depósitos y bonos; REIBP no paga. Gancho: la valuación de bienes.
+  - Monotributo o RI: comparación anual aproximada (IVA 21% neto de compras con factura A, costo solo si vende a consumidor final; Ganancias con GNI + especial autónomo; autónomos cat. II; sin IIBB).
+  - Autónomos: categorías I–V y prima (`autonomos`, ARCA mensual desde el día 15). Por defecto II (servicios/comercio) o V (directores).
+  - Sellos ARBA: alícuotas Ley 15.558 art. 39 (`sellos_arba`): alquiler 1,2%, vivienda única 0,5% o exenta si valuación ≤ $1.731.600, temporario turístico 2%, boleto 1,2%, escritura 2% (vivienda única puede tener tratamiento especial), auto usado 3% (1% por agencia), otros 1,2%.
+  - Impuesto al cheque: 0,6% + 0,6% (Ley 25.413); cómputo en Ganancias 33% general, 100% micro/pequeña, 60% mediana tramo 1 industrial.
 - `data/impuestos.json` lo mantiene el agente impositivo (tarea programada de Claude, no GitHub Actions): Ganancias, monotributo e IPC, cada uno con norma, vigencia y enlace a la fuente. Las páginas lo leen con fetch. El código está en `tools/pages_imp.py`. Incluye `iibb_arba`.
 - `tools/build.py` tiene la plantilla común de las calculadoras y `tools/pages.py` sus contenidos. Las calculadoras sin sueldo (IVA, interés compuesto) usan `conv=''` para no mostrar el selector de convenio. Para regenerar: `python3 tools/pages.py` desde la raíz del repo. La de indemnización es anterior y está escrita a mano.
 
