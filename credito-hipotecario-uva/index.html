@@ -80,6 +80,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
   <form id="f" novalidate>
     <label>Monto que pedís (en pesos)<input id="mon" inputmode="decimal" value="80000000"></label>
     <label>Plazo (años)<input id="anios" type="number" min="1" max="40" value="20"></label>
+    <label>Buscar banco<input id="q" type="search" placeholder="Ej.: Santander, Nación, Santa Cruz" autocomplete="off"></label>
     <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>
     <label>Línea del banco<select id="lin"></select></label>
     <label id="tpw">Tasa efectiva anual sobre UVA (TEA %)<input id="tp" inputmode="decimal" value="6"></label>

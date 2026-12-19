@@ -81,6 +81,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
     <label>Monto que pedís<input id="mon" inputmode="decimal" value="10000000"></label>
     <label>Plazo (meses)<input id="pla" type="number" min="1" max="480" value="48"></label>
     <label>Moneda del préstamo<select id="mone"><option value="Pesos">Pesos (tasa fija)</option><option value="UVA">UVA (se ajusta por inflación)</option></select></label>
+    <label>Buscar banco<input id="q" type="search" placeholder="Ej.: Santander, Nación, Santa Cruz" autocomplete="off"></label>
     <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>
     <label>Línea del banco<select id="lin"></select></label>
     <label id="tpw">Tasa efectiva anual (TEA %)<input id="tp" inputmode="decimal" value="45"></label>

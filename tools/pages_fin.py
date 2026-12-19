@@ -35,6 +35,7 @@ def prest_form(monto, plazo, tasa):
         f'    <label>Monto que pedís<input id="mon" inputmode="decimal" value="{monto}"></label>\n'
         f'    <label>Plazo (meses)<input id="pla" type="number" min="1" max="480" value="{plazo}"></label>\n'
         '    <label>Moneda del préstamo<select id="mone"><option value="Pesos">Pesos (tasa fija)</option><option value="UVA">UVA (se ajusta por inflación)</option></select></label>\n'
+        '    <label>Buscar banco<input id="q" type="search" placeholder="Ej.: Santander, Nación, Santa Cruz" autocomplete="off"></label>\n'
         '    <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>\n'
         '    <label>Línea del banco<select id="lin"></select></label>\n'
         f'    <label id="tpw">Tasa efectiva anual (TEA %)<input id="tp" inputmode="decimal" value="{tasa}"></label>\n'
@@ -73,6 +74,7 @@ build('credito-hipotecario-uva', conv='', scripts=FIN_S, nota=NOTA_FIN,
   law='Créditos UVA · Régimen de Transparencia BCRA',
   form=('    <label>Monto que pedís (en pesos)<input id="mon" inputmode="decimal" value="80000000"></label>\n'
         '    <label>Plazo (años)<input id="anios" type="number" min="1" max="40" value="20"></label>\n'
+        '    <label>Buscar banco<input id="q" type="search" placeholder="Ej.: Santander, Nación, Santa Cruz" autocomplete="off"></label>\n'
         '    <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>\n'
         '    <label>Línea del banco<select id="lin"></select></label>\n'
         '    <label id="tpw">Tasa efectiva anual sobre UVA (TEA %)<input id="tp" inputmode="decimal" value="6"></label>\n'
@@ -112,6 +114,7 @@ build('plazo-fijo', conv='', scripts=FIN_S, nota=NOTA_FIN,
   law='Régimen de Transparencia BCRA · actualizado a diario',
   form=('    <label>Monto<input id="mon" inputmode="decimal" value="1000000"></label>\n'
         '    <label>Días<input id="dias" type="number" min="1" max="3650" value="30"></label>\n'
+        '    <label>Buscar banco<input id="q" type="search" placeholder="Ej.: Santander, Nación, Santa Cruz" autocomplete="off"></label>\n'
         '    <label>Banco<select id="bco"><option value="">Usar mi propia tasa</option></select><small id="dat">Cargando bancos...</small></label>\n'
         '    <label>Canal<select id="lin"></select></label>\n'
         '    <label id="tpw">Tasa nominal anual (TNA %)<input id="tp" inputmode="decimal" value="30"></label>'),
@@ -133,7 +136,9 @@ function calc(){
   $('tot').textContent=fmt(int);
   $('sum').textContent=`Al final cobrás ${fmt(M+int)}`+(f?` · ${f.banco}`:'');
   $('rows').innerHTML=row('TNA',FIN.pct(tna),'Tasa nominal anual.')+row('TEA',FIN.pct(tea),'Si renovás capital e intereses cada 30 días.')+row('Monto final',fmt(M+int),`${d} días.`)+(f?row('Condiciones',f.dias?`desde ${f.dias} días`:'',`${FIN.esc(f.canal||'')}${f.min?` · mínimo ${fmt(f.min)}`:''}. Informado el ${FIN.fecha(f.fecha)}.`):'');
-  if(rk.length)msg.innerHTML=`<div class="rows"><div class="row"><b>Todos los bancos para ${d} días, del que más paga al que menos (${rk.length})</b><span></span></div>`+rk.slice(0,10).map(x=>filaPF(x,M,d)).join('')+(rk.length>10?`<details><summary style="cursor:pointer;padding:12px 0;color:var(--sky)">Ver los ${rk.length} bancos</summary>`+rk.slice(10).map(x=>filaPF(x,M,d)).join('')+'</details>':'')+'</div>';
+  const q=FIN.q();if(q)rk=rk.filter(x=>FIN.norm(x.banco).includes(q));
+  if(D&&q&&!rk.length)msg.innerHTML='<div class="warn">Ningún banco coincide con la búsqueda.</div>';
+  if(rk.length)msg.innerHTML=`<div class="rows"><div class="row"><b>Todos los bancos para ${d} días, del que más paga al que menos (${rk.length})</b><span></span></div>`+(q?rk:rk.slice(0,10)).map(x=>filaPF(x,M,d)).join('')+(rk.length>10&&!q?`<details><summary style="cursor:pointer;padding:12px 0;color:var(--sky)">Ver los ${rk.length} bancos</summary>`+rk.slice(10).map(x=>filaPF(x,M,d)).join('')+'</details>':'')+'</div>';
   last=`Plazo fijo ${fmt(M)} a ${d} días\\nIntereses: ${fmt(int)}\\nTNA: ${FIN.pct(tna)}`;
 }
 (async()=>{D=await FIN.load('plazos-fijos.json');if(D)D.forEach(x=>{x.cft=-x.tea;x.linea=x.canal||'';x.ben=''});$('dat').textContent=D?'CARGA':'SIN';calc()})();""".replace('CARGA', CARGA).replace('SIN', SIN))

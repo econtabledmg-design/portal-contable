@@ -29,6 +29,8 @@ window.FIN = {
 };
 
 /* Selector en dos pasos: banco (todos, por orden alfabético) y línea de ese banco. */
+FIN.norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+FIN.q = () => { const e = document.getElementById('q'); return e ? FIN.norm(e.value.trim()) : ''; };
 FIN.ok = (f, plazo, mon) => (!plazo || !f.plazo || f.plazo >= plazo) && (!mon || f.mon === mon);
 FIN.ranking = function (filas, plazo, mon) {
   const best = {};
@@ -38,10 +40,12 @@ FIN.ranking = function (filas, plazo, mon) {
 FIN.bancos = function (bco, lin, filas, plazo, mon) {
   if (!bco.dataset.w) { bco.dataset.w = 1; bco.addEventListener('change', () => { bco.dataset.touched = 1; lin.dataset.touched = ''; }); lin.addEventListener('change', () => lin.dataset.touched = 1); }
   const rk = FIN.ranking(filas, plazo, mon);
-  const nombres = rk.map(f => f.banco).sort((a, b) => a.localeCompare(b, 'es'));
+  const q = FIN.q();
+  const nombres = rk.map(f => f.banco).filter(n => !q || FIN.norm(n).includes(q)).sort((a, b) => a.localeCompare(b, 'es'));
   const prev = bco.value;
   bco.innerHTML = '<option value="">Usar mi propia tasa</option>' + nombres.map(n => `<option>${FIN.esc(n)}</option>`).join('');
   if ((prev !== '' || bco.dataset.touched) && nombres.includes(prev)) bco.value = prev;
+  else if (q && nombres.length) bco.value = (rk.find(f => nombres.includes(f.banco)) || {}).banco;
   else if (!bco.dataset.touched && rk.length) bco.value = rk[0].banco;
   else bco.value = '';
   const lineas = [], vis = new Set();
@@ -54,6 +58,9 @@ FIN.bancos = function (bco, lin, filas, plazo, mon) {
   return { rk, linea: lineas.length ? filas[+lin.value] : null };
 };
 FIN.tabla = function (rk, cuotaDe, etiqueta, abiertos = 10) {
+  const q = FIN.q();
+  if (q) { rk = rk.filter(f => FIN.norm(f.banco).includes(q)); abiertos = rk.length; }
+  if (!rk.length) return '<div class="warn">Ningún banco coincide con la búsqueda.</div>';
   const fila = f => `<div class="row"><b>${FIN.esc(f.banco)}</b><span class="v">${cuotaDe(f)}</span><em>CFT ${FIN.pct(f.cft)} · ${FIN.esc(f.ben || '')}</em></div>`;
   return `<div class="rows"><div class="row"><b>${etiqueta} (${rk.length} bancos)</b><span></span></div>${rk.slice(0, abiertos).map(fila).join('')}${rk.length > abiertos ? `<details><summary style="cursor:pointer;padding:12px 0;color:var(--sky)">Ver los ${rk.length} bancos</summary>${rk.slice(abiertos).map(fila).join('')}</details>` : ''}</div>`;
 };

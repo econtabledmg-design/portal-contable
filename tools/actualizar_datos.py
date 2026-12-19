@@ -33,6 +33,8 @@ def titulo(s):
     for a, b in [(' S.A.U.', ''), (' S.A.', ''), (' SOCIEDAD ANONIMA', ''), (' SOCIEDAD ANÓNIMA', '')]:
         s = s.replace(a, b)
     t = s.title()
+    for sig in ('Bbva', 'Icbc', 'Hsbc', 'Cmf', 'Bica', 'Bacs', 'Bna'):
+        t = re.sub(r'\b' + sig + r'\b', sig.upper(), t)
     for a, b in [(' De La ', ' de la '), (' Del ', ' del '), (' De ', ' de '), (' Y ', ' y ')]:
         t = t.replace(a, b)
     return t
