@@ -426,5 +426,220 @@
     "var": 1.5
    }
   ]
+ },
+ "iibb_arba": {
+  "norma": "Ley 15.558 (Ley Impositiva 2026 de la provincia de Buenos Aires), arts. 20 y siguientes; régimen simplificado: art. 227 duodecies del Código Fiscal (incorporado por art. 101 de la Ley 15.558)",
+  "vigencia": "Período fiscal 2026. Cuotas del régimen simplificado desde agosto 2026.",
+  "fuente": "https://normas.gba.gob.ar/documentos/Bd5moXfD.html",
+  "fuente_simplificado": "https://www.iprofesional.com/impuestos/461356-monotributo-unificado-buenos-aires-cuanto-pagas-con-los-nuevos-importes-de-arba",
+  "tramos_hasta": [
+   1834326000,
+   1222884000,
+   917163000,
+   163364760,
+   47034000,
+   31356000,
+   15286053
+  ],
+  "nota_tramos": "Alícuota general si los ingresos del año anterior (todas las jurisdicciones) superan $1.834.326.000; si no, la del tramo más bajo que corresponda.",
+  "actividades": [
+   {
+    "n": "Comercio minorista (ropa, accesorios y similares)",
+    "cod": "4771",
+    "alic": [
+     5,
+     5,
+     3.5,
+     3.5,
+     3.5,
+     2.5,
+     2.5,
+     2.5
+    ]
+   },
+   {
+    "n": "Comercio mayorista en general",
+    "cod": "4690",
+    "alic": [
+     5,
+     5,
+     3.5,
+     3.5,
+     3.5,
+     2.5,
+     2.5,
+     2.5
+    ]
+   },
+   {
+    "n": "Restaurantes y gastronomía",
+    "cod": "5610",
+    "alic": [
+     4.5,
+     4.5,
+     4.5,
+     4,
+     4,
+     4,
+     4,
+     3.5
+    ]
+   },
+   {
+    "n": "Servicios jurídicos",
+    "cod": "6910",
+    "alic": [
+     4.5,
+     4.5,
+     4.5,
+     4,
+     4,
+     4,
+     4,
+     3.5
+    ]
+   },
+   {
+    "n": "Servicios contables",
+    "cod": "6920",
+    "alic": [
+     4.5,
+     4.5,
+     4.5,
+     4,
+     4,
+     4,
+     4,
+     3.5
+    ]
+   },
+   {
+    "n": "Arquitectura e ingeniería",
+    "cod": "7110",
+    "alic": [
+     5,
+     5,
+     5,
+     4.5,
+     4.5,
+     4.5,
+     4.5,
+     4
+    ]
+   },
+   {
+    "n": "Servicios informáticos (consultoría)",
+    "cod": "6201",
+    "alic": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     3.5
+    ]
+   },
+   {
+    "n": "Construcción de edificios",
+    "cod": "4100",
+    "alic": [
+     2.5,
+     2.5,
+     2.5,
+     2.5,
+     2.5,
+     2.5,
+     2.5,
+     2.5
+    ]
+   },
+   {
+    "n": "Transporte de cargas",
+    "cod": "4922",
+    "alic": [
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5,
+     1.5
+    ]
+   },
+   {
+    "n": "Peluquería y estética",
+    "cod": "9602",
+    "alic": [
+     4.5,
+     4.5,
+     4.5,
+     4,
+     4,
+     4,
+     4,
+     3.5
+    ]
+   },
+   {
+    "n": "Alquiler de inmuebles para vivienda",
+    "cod": "681096",
+    "alic": [
+     4.5,
+     4.5,
+     4.5,
+     4,
+     4,
+     4,
+     4,
+     3.5
+    ]
+   },
+   {
+    "n": "Servicios inmobiliarios por cuenta propia",
+    "cod": "6810",
+    "alic": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ]
+   }
+  ],
+  "simplificado": {
+   "desde": "2026-08",
+   "servicios": {
+    "A": 11505,
+    "B": 18720,
+    "C": 29260,
+    "D": 40685,
+    "E": 53850,
+    "F": 76250,
+    "G": 103490,
+    "H": 179010,
+    "I": 229420,
+    "J": 302140,
+    "K": 420750
+   },
+   "venta": {
+    "A": 10010,
+    "B": 16275,
+    "C": 25450,
+    "D": 35380,
+    "E": 46820,
+    "F": 66300,
+    "G": 90000,
+    "H": 155660,
+    "I": 199505,
+    "J": 262730,
+    "K": 365870
+   }
+  }
  }
 }

@@ -29,7 +29,8 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Ganancias cuarta categoría: estimación anual con las tablas de liquidación anual 2026 de ARCA (deducciones art. 30 y escala art. 94); aportes 17% sin tope; SAC opcional (13 sueldos); deducción especial empleados (art. 30 inc. c ap. 2); hijos al 100% o 50%; retención mensual = impuesto anual ÷ 12.
 - Monotributo: categoría = la más alta que marque cualquier parámetro (ingresos, superficie, energía, alquileres y precio unitario solo en ventas); cuota = impuesto integrado + SIPA + obra social (estos dos se pueden destildar); si supera K, excluido.
 - Actualización de alquiler: encadena las variaciones mensuales del IPC nacional nivel general (INDEC) de los meses elegidos; por defecto, los últimos N meses publicados según la periodicidad.
-- `data/impuestos.json` lo mantiene el agente impositivo (tarea programada de Claude, no GitHub Actions): Ganancias, monotributo e IPC, cada uno con norma, vigencia y enlace a la fuente. Las páginas lo leen con fetch. El código está en `tools/pages_imp.py`. Ingresos Brutos ARBA sigue pendiente.
+- Ingresos Brutos ARBA: monotributista = cuota fija del régimen simplificado por categoría y actividad (art. 227 duodecies CF, se actualiza en febrero y agosto); régimen general = facturación del mes × alícuota de la actividad (Ley 15.558) según el tramo por ingresos del año anterior (7 tramos, general si supera $1.834.326.000), menos retenciones y percepciones. Datos en `iibb_arba` de `data/impuestos.json` (12 actividades comunes).
+- `data/impuestos.json` lo mantiene el agente impositivo (tarea programada de Claude, no GitHub Actions): Ganancias, monotributo e IPC, cada uno con norma, vigencia y enlace a la fuente. Las páginas lo leen con fetch. El código está en `tools/pages_imp.py`. Incluye `iibb_arba`.
 - `tools/build.py` tiene la plantilla común de las calculadoras y `tools/pages.py` sus contenidos. Las calculadoras sin sueldo (IVA, interés compuesto) usan `conv=''` para no mostrar el selector de convenio. Para regenerar: `python3 tools/pages.py` desde la raíz del repo. La de indemnización es anterior y está escrita a mano.
 
 ## Convenios colectivos
@@ -42,7 +43,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - `.github/workflows/datos.yml` corre todos los días 8:17 (hora Argentina) en GitHub Actions y ejecuta `tools/actualizar_datos.py`.
 - Baja de la API oficial del BCRA: Régimen de Transparencia (préstamos personales, hipotecarios, prendarios y plazos fijos de cada banco) y Estadísticas Monetarias v4.0 (UVA, CER, ICL). Guarda en `data/*.json` y el estado de cada fuente en `data/estado.json`. Si una fuente falla, deja el archivo anterior.
 - Calculadoras que usan esos datos: prestamos-personales, prestamos-prendarios, credito-hipotecario-uva, plazo-fijo (con `assets/financiero.js`). Si no hay datos, permiten cargar una tasa propia.
-- Pendiente: Ingresos Brutos ARBA (Ganancias, monotributo y alquileres ya están, con datos del agente impositivo).
+- Ganancias, monotributo, alquileres e Ingresos Brutos ARBA usan datos del agente impositivo.
 
 ## Marca
 - Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).

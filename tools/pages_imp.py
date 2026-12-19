@@ -177,3 +177,79 @@ function calc(){
   if(b-a+1!==+$('per').value)msg.innerHTML='<div class="warn">La cantidad de meses elegida no coincide con la periodicidad del ajuste. Revisá tu contrato.</div>';
   last=`Actualización de alquiler por IPC\\nActual: ${fmt(V)}\\nNuevo: ${fmt(nv)} (+${pc.toFixed(2).replace('.',',')}%)\\nIPC ${mesN(L[a].mes)} a ${mesN(L[b].mes)}`;
 }""")
+
+# ---------------------------------------------------------------- Ingresos Brutos ARBA
+build('ingresos-brutos-arba', conv='', nota=NOTA_IMP,
+  title='Calculadora de Ingresos Brutos ARBA 2026: cuánto pagás por mes | Estudio DMG',
+  desc='Calculá cuánto pagás de Ingresos Brutos en la provincia de Buenos Aires en 2026: cuota fija si sos monotributista o alícuota por actividad y tramo de facturación (Ley 15.558).',
+  h1='¿Cuánto pagás de Ingresos Brutos en ARBA?',
+  lead='Para la provincia de Buenos Aires. Si sos monotributista te mostramos la cuota fija; si estás en el régimen general, la alícuota según tu actividad y lo que facturaste el año pasado.',
+  law='Ley 15.558 (Impositiva 2026) · Código Fiscal art. 227 duodecies',
+  form='''    <label>¿Cómo estás inscripto?<select id="reg"><option value="s">Monotributista (Ingresos Brutos Simplificado)</option><option value="g">Régimen general (Responsable Inscripto, sociedades)</option></select></label>
+    <div id="bs">
+      <label>Actividad<select id="sact"><option value="servicios">Servicios (locaciones y prestaciones)</option><option value="venta">Venta de cosas muebles</option></select></label>
+      <label>Categoría de monotributo<select id="scat"></select><small>La misma que tenés en ARCA. Si no la sabés, usá nuestra calculadora de monotributo.</small></label>
+    </div>
+    <div id="bg" hidden>
+      <label>Actividad principal<select id="gact"></select></label>
+      <label>Facturación total del año pasado
+        <input id="ant" inputmode="decimal" value="40000000">
+        <small>De todas tus actividades y en todas las provincias. Define el tramo de alícuota.</small>
+      </label>
+      <label>Facturación del mes
+        <input id="mes" inputmode="decimal" value="4000000">
+        <small>Sin IVA si sos Responsable Inscripto.</small>
+      </label>
+      <label>Retenciones y percepciones sufridas en el mes (opcional)
+        <input id="ret" inputmode="decimal" placeholder="Las que te hicieron bancos y clientes">
+      </label>
+    </div>''',
+  totlabel='Ingresos Brutos por mes',
+  rulesh='Cómo se calcula Ingresos Brutos en la provincia de Buenos Aires',
+  rules=[
+    ('Monotributistas', 'Pagan una cuota fija mensual según la categoría de monotributo, junto con la cuota de ARCA (Monotributo Unificado). No presentan declaraciones juradas.'),
+    ('Régimen general', 'Se paga un porcentaje (alícuota) sobre lo facturado en el mes. La alícuota depende del código de actividad (NAIIB-18).'),
+    ('Tramos por facturación', 'La Ley 15.558 fija siete tramos con alícuotas reducidas según los ingresos del año anterior. Si superás $1.834.326.000 se aplica la alícuota general.'),
+    ('Retenciones y percepciones', 'Lo que te retuvieron bancos y clientes se descuenta del impuesto del mes. Si sobra, queda saldo a favor.'),
+    ('Si empezaste este año', 'El tramo se mide con lo facturado en los dos primeros meses de actividad.'),
+  ],
+  js=LOAD + """let SC=null;
+function init(){
+  const I=D.iibb_arba;
+  $('scat').innerHTML=Object.keys(I.simplificado.servicios).map(c=>`<option>${c}</option>`).join('');
+  $('gact').innerHTML=I.actividades.map((a,i)=>`<option value="${i}">${a.n} (${a.cod})</option>`).join('');
+  $('gact').value=4;
+}
+function tramoDe(T,v){let t=0;T.forEach((lim,i)=>{if(v<=lim)t=i+1});return t}
+const pc=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2})+'%';
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  const gen=$('reg').value==='g';$('bs').hidden=gen;$('bg').hidden=!gen;
+  if(!D||!D.iibb_arba){tot.textContent='$ 0';sum.textContent='Cargando las tablas de ARBA...';rows.innerHTML='';return}
+  const I=D.iibb_arba;
+  if(!gen){
+    const S=I.simplificado,a=$('sact').value,c=$('scat').value,v=S[a][c];
+    tot.textContent=fmt(v);
+    sum.textContent=`Cuota fija de la categoría ${c}, vigente desde ${mesN(S.desde)}. Se paga junto con el monotributo.`;
+    rows.innerHTML=row('Régimen','Ingresos Brutos Simplificado','Monotributo Unificado: un solo pago mensual con ARCA.')
+     +row('Actividad',a==='venta'?'Venta de cosas muebles':'Servicios','')
+     +row('Cuota mensual',pf(v),'Vence junto con el monotributo, el día 20 de cada mes.')
+     +row('Cuota anual',pf(v*12),'Doce cuotas, si no cambian los valores. ARBA los actualiza en febrero y agosto.')
+     +row('Fuente','ARBA · '+mesN(S.desde),`${I.norma.split(';')[1]||I.norma}. <a href="${I.fuente_simplificado}" target="_blank" rel="noopener" style="color:inherit">Ver tabla</a>.`);
+    last=`Ingresos Brutos ARBA (simplificado)\\nCategoría ${c}\\nCuota mensual: ${pf(v)}\\nResultado orientativo.`;return}
+  const A=I.actividades[+$('gact').value],ant=num($('ant').value),mes=num($('mes').value),ret=num($('ret').value);
+  if(!mes){tot.textContent='$ 0';sum.textContent='Cargá lo facturado en el mes.';rows.innerHTML='';return}
+  const t=tramoDe(I.tramos_hasta,ant),al=A.alic[t],imp=mes*al/100,saldo=imp-ret;
+  const tn=t===0?'Alícuota general':`Tramo ${t} (hasta ${fmt(I.tramos_hasta[t-1])})`;
+  tot.textContent=saldo>=0?fmt(saldo):'Saldo a favor '+fmt(-saldo);
+  sum.textContent=`${A.n}: alícuota del ${pc(al)} sobre lo facturado en el mes.`;
+  let r=row('Tramo por facturación del año pasado',tn,`Facturaste ${fmt(ant)}. Alícuota general de la actividad: ${pc(A.alic[0])}.`)
+   +row('Alícuota que te corresponde',pc(al),'Código NAIIB-18 '+A.cod+'.')
+   +row('Impuesto del mes',pf(imp),`${fmt(mes)} × ${pc(al)}.`);
+  if(ret)r+=row('Menos retenciones y percepciones',pf(ret),'')+row(saldo>=0?'A pagar':'Saldo a favor',pf(Math.abs(saldo)),saldo<0?'Se usa en los meses siguientes o se puede pedir que te bajen la alícuota de recaudación.':'');
+  if(t>0&&A.alic[0]>al)r+=row('Ahorro por el tramo',pf(mes*(A.alic[0]-al)/100),'Lo que pagarías de más con la alícuota general.');
+  r+=row('Fuente','Ley 15.558 · 2026',`Alícuotas del Título II. <a href="${I.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver ley</a>.`);
+  rows.innerHTML=r;
+  msg.innerHTML='<div class="warn">Si tu actividad no está en la lista o tenés varias, la alícuota puede ser otra: revisá tu código de actividad en ARBA.</div>';
+  last=`Ingresos Brutos ARBA\\n${A.n}\\nAlícuota ${pc(al)}\\nA pagar: ${pf(Math.max(saldo,0))}\\nResultado orientativo.`;
+}""")

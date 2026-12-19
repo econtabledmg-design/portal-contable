@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Ingresos Brutos ARBA 2026: cuánto pagás por mes | Estudio DMG</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<meta name="description" content="Calculá cuánto pagás de Ingresos Brutos en la provincia de Buenos Aires en 2026: cuota fija si sos monotributista o alícuota por actividad y tramo de facturación (Ley 15.558).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:inherit;text-decoration:none}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:64px;height:64px;border-radius:14px;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
+  <nav aria-label="Calculadoras"><a href="../">Inicio</a>
+    <a href="../#laborales">Laborales</a>
+    <a class="on" href="../#impuestos">Impuestos</a>
+    <a href="../#finanzas">Finanzas</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>¿Cuánto pagás de Ingresos Brutos en ARBA?</h1>
+  <p>Para la provincia de Buenos Aires. Si sos monotributista te mostramos la cuota fija; si estás en el régimen general, la alícuota según tu actividad y lo que facturaste el año pasado.</p>
+  <span class="law">Ley 15.558 (Impositiva 2026) · Código Fiscal art. 227 duodecies</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <label>¿Cómo estás inscripto?<select id="reg"><option value="s">Monotributista (Ingresos Brutos Simplificado)</option><option value="g">Régimen general (Responsable Inscripto, sociedades)</option></select></label>
+    <div id="bs">
+      <label>Actividad<select id="sact"><option value="servicios">Servicios (locaciones y prestaciones)</option><option value="venta">Venta de cosas muebles</option></select></label>
+      <label>Categoría de monotributo<select id="scat"></select><small>La misma que tenés en ARCA. Si no la sabés, usá nuestra calculadora de monotributo.</small></label>
+    </div>
+    <div id="bg" hidden>
+      <label>Actividad principal<select id="gact"></select></label>
+      <label>Facturación total del año pasado
+        <input id="ant" inputmode="decimal" value="40000000">
+        <small>De todas tus actividades y en todas las provincias. Define el tramo de alícuota.</small>
+      </label>
+      <label>Facturación del mes
+        <input id="mes" inputmode="decimal" value="4000000">
+        <small>Sin IVA si sos Responsable Inscripto.</small>
+      </label>
+      <label>Retenciones y percepciones sufridas en el mes (opcional)
+        <input id="ret" inputmode="decimal" placeholder="Las que te hicieron bancos y clientes">
+      </label>
+    </div>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>Ingresos Brutos por mes</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="pro"><img src="../assets/isotipo.svg" alt="" width="72" height="72"><div><b>¿Tenés dudas con tu caso?</b><span>Estudio DMG · Escribinos y lo vemos</span></div></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Consultar mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Muy pronto vas a poder dejarnos tu consulta desde acá.</p>
+    <p class="note">Resultado orientativo con las tablas oficiales vigentes. No reemplaza el asesoramiento de un profesional sobre tu caso.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Cómo se calcula Ingresos Brutos en la provincia de Buenos Aires</h2>
+  <div class="rl"><div><b>Monotributistas</b><p>Pagan una cuota fija mensual según la categoría de monotributo, junto con la cuota de ARCA (Monotributo Unificado). No presentan declaraciones juradas.</p></div><div><b>Régimen general</b><p>Se paga un porcentaje (alícuota) sobre lo facturado en el mes. La alícuota depende del código de actividad (NAIIB-18).</p></div><div><b>Tramos por facturación</b><p>La Ley 15.558 fija siete tramos con alícuotas reducidas según los ingresos del año anterior. Si superás $1.834.326.000 se aplica la alícuota general.</p></div><div><b>Retenciones y percepciones</b><p>Lo que te retuvieron bancos y clientes se descuenta del impuesto del mes. Si sobra, queda saldo a favor.</p></div><div><b>Si empezaste este año</b><p>El tramo se mide con lo facturado en los dos primeros meses de actividad.</p></div></div>
+</div></section>
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/ticker.js"></script>
+<script src="../assets/convenio-ui.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+let D=null;
+const pf=n=>'$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d?`${d}/${m}/${y}`:`${m}/${y}`};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mesN=s=>{const[y,m]=s.split('-');return MESES[+m-1]+' '+y};
+fetch('../data/impuestos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;if(typeof init==='function')init();calc()}).catch(()=>{$('sum').textContent='No se pudieron cargar las tablas oficiales. Probá recargar la página.'});
+let SC=null;
+function init(){
+  const I=D.iibb_arba;
+  $('scat').innerHTML=Object.keys(I.simplificado.servicios).map(c=>`<option>${c}</option>`).join('');
+  $('gact').innerHTML=I.actividades.map((a,i)=>`<option value="${i}">${a.n} (${a.cod})</option>`).join('');
+  $('gact').value=4;
+}
+function tramoDe(T,v){let t=0;T.forEach((lim,i)=>{if(v<=lim)t=i+1});return t}
+const pc=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2})+'%';
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  const gen=$('reg').value==='g';$('bs').hidden=gen;$('bg').hidden=!gen;
+  if(!D||!D.iibb_arba){tot.textContent='$ 0';sum.textContent='Cargando las tablas de ARBA...';rows.innerHTML='';return}
+  const I=D.iibb_arba;
+  if(!gen){
+    const S=I.simplificado,a=$('sact').value,c=$('scat').value,v=S[a][c];
+    tot.textContent=fmt(v);
+    sum.textContent=`Cuota fija de la categoría ${c}, vigente desde ${mesN(S.desde)}. Se paga junto con el monotributo.`;
+    rows.innerHTML=row('Régimen','Ingresos Brutos Simplificado','Monotributo Unificado: un solo pago mensual con ARCA.')
+     +row('Actividad',a==='venta'?'Venta de cosas muebles':'Servicios','')
+     +row('Cuota mensual',pf(v),'Vence junto con el monotributo, el día 20 de cada mes.')
+     +row('Cuota anual',pf(v*12),'Doce cuotas, si no cambian los valores. ARBA los actualiza en febrero y agosto.')
+     +row('Fuente','ARBA · '+mesN(S.desde),`${I.norma.split(';')[1]||I.norma}. <a href="${I.fuente_simplificado}" target="_blank" rel="noopener" style="color:inherit">Ver tabla</a>.`);
+    last=`Ingresos Brutos ARBA (simplificado)\nCategoría ${c}\nCuota mensual: ${pf(v)}\nResultado orientativo.`;return}
+  const A=I.actividades[+$('gact').value],ant=num($('ant').value),mes=num($('mes').value),ret=num($('ret').value);
+  if(!mes){tot.textContent='$ 0';sum.textContent='Cargá lo facturado en el mes.';rows.innerHTML='';return}
+  const t=tramoDe(I.tramos_hasta,ant),al=A.alic[t],imp=mes*al/100,saldo=imp-ret;
+  const tn=t===0?'Alícuota general':`Tramo ${t} (hasta ${fmt(I.tramos_hasta[t-1])})`;
+  tot.textContent=saldo>=0?fmt(saldo):'Saldo a favor '+fmt(-saldo);
+  sum.textContent=`${A.n}: alícuota del ${pc(al)} sobre lo facturado en el mes.`;
+  let r=row('Tramo por facturación del año pasado',tn,`Facturaste ${fmt(ant)}. Alícuota general de la actividad: ${pc(A.alic[0])}.`)
+   +row('Alícuota que te corresponde',pc(al),'Código NAIIB-18 '+A.cod+'.')
+   +row('Impuesto del mes',pf(imp),`${fmt(mes)} × ${pc(al)}.`);
+  if(ret)r+=row('Menos retenciones y percepciones',pf(ret),'')+row(saldo>=0?'A pagar':'Saldo a favor',pf(Math.abs(saldo)),saldo<0?'Se usa en los meses siguientes o se puede pedir que te bajen la alícuota de recaudación.':'');
+  if(t>0&&A.alic[0]>al)r+=row('Ahorro por el tramo',pf(mes*(A.alic[0]-al)/100),'Lo que pagarías de más con la alícuota general.');
+  r+=row('Fuente','Ley 15.558 · 2026',`Alícuotas del Título II. <a href="${I.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver ley</a>.`);
+  rows.innerHTML=r;
+  msg.innerHTML='<div class="warn">Si tu actividad no está en la lista o tenés varias, la alícuota puede ser otra: revisá tu código de actividad en ARBA.</div>';
+  last=`Ingresos Brutos ARBA\n${A.n}\nAlícuota ${pc(al)}\nA pagar: ${pf(Math.max(saldo,0))}\nResultado orientativo.`;
+}
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+<script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
