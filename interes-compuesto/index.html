@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -61,15 +61,16 @@ button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-rad
 .rl b{display:block;color:var(--sky);margin-bottom:4px}
 .rl p{margin:0;font-size:15px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
   <nav aria-label="Calculadoras"><a href="../">Inicio</a>
-    <a href="../indemnizacion/">Indemnización</a>
-    <a href="../aguinaldo/">Aguinaldo</a>
-    <a href="../vacaciones/">Vacaciones</a></nav>
+    <a href="../#laborales">Laborales</a>
+    <a href="../#impuestos">Impuestos</a>
+    <a class="on" href="../#finanzas">Finanzas</a></nav>
 </div></header>
 <section class="hero"><div class="wrap">
   <h1>¿Cuánto crece tu ahorro?</h1>
@@ -107,6 +108,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 </div></section>
 <footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
 <script src="../assets/convenios.js"></script>
+<script src="../assets/ticker.js"></script>
 <script src="../assets/convenio-ui.js"></script>
 <script>
 {
@@ -126,10 +128,10 @@ function draw(){
   const cero=SER.tot.map(()=>0),line=arr=>'M'+arr.map((v,i)=>x(i)+','+y(v)).join('L');
   const yrs=Math.round(n/12),ticks=[];for(let k=0;k<=yrs;k+=Math.max(1,Math.ceil(yrs/5)))ticks.push(k);
   box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del ahorro">
-    <path d="${area(SER.tot,SER.ap)}" fill="#FF6B1A" opacity=".85"/><path d="${area(SER.ap,cero)}" fill="#A9C8FF" opacity=".9"/>
-    ${SER.real?`<path d="${line(SER.real)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`:''}
-    ${ticks.map(k=>`<text x="${x(k*12)}" y="${H-8}" fill="#b9cde3" font-size="12" text-anchor="${k===0?'start':(x(k*12)>W-30?'end':'middle')}">${k===0?'Hoy':'Año '+k}</text>`).join('')}
-  </svg><div class="leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#A9C8FF;margin-right:6px"></i>Lo que aportaste</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6B1A;margin-right:6px"></i>Intereses ganados</span>${SER.real?'<span><i style="display:inline-block;width:14px;border-top:2px dashed #fff;margin-right:6px;vertical-align:middle"></i>Valor en pesos de hoy</span>':''}</div>`;
+    <path d="${area(SER.tot,SER.ap)}" fill="#FF6B1A" opacity=".85"/><path d="${area(SER.ap,cero)}" fill="#1A4BA8" opacity=".85"/>
+    ${SER.real?`<path d="${line(SER.real)}" fill="none" stroke="#0B2545" stroke-width="2" stroke-dasharray="5 4"/>`:''}
+    ${ticks.map(k=>`<text x="${x(k*12)}" y="${H-8}" fill="#5B6B82" font-size="12" text-anchor="${k===0?'start':(x(k*12)>W-30?'end':'middle')}">${k===0?'Hoy':'Año '+k}</text>`).join('')}
+  </svg><div class="leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#1A4BA8;margin-right:6px"></i>Lo que aportaste</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6B1A;margin-right:6px"></i>Intereses ganados</span>${SER.real?'<span><i style="display:inline-block;width:14px;border-top:2px dashed #0B2545;margin-right:6px;vertical-align:middle"></i>Valor en pesos de hoy</span>':''}</div>`;
 }
 function calc(){
   const C=num($('cap').value),A=num($('apo').value),r=num($('tna').value)/100/12,n=Math.round((+$('ani').value||1)*12),inf=num($('inf').value)/100;

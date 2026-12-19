@@ -53,3 +53,8 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 ## Panel y visitas
 - `dashboard/` es el panel privado (noindex, fuera del menú y del sitemap): calculadoras publicadas, visitas, origen, páginas más vistas, ingresos estimados y estado de los agentes. Lee `data/sitio.json`, `data/visitas.json` y `data/estado.json`.
 - Visitas: GoatCounter, cuenta `estudiodmg` (https://estudiodmg.goatcounter.com). El script de conteo está en todas las páginas públicas (plantilla y páginas a mano). `tools/sitio_y_visitas.py` lee la API de GoatCounter con el secreto de GitHub `GOATCOUNTER_TOKEN` (permiso "Read statistics").
+
+## Diseño y barra de cotizaciones
+- Tema claro: fondo #F4F6FA, tarjetas blancas, encabezado y pie azul noche, acento azul #1A4BA8 y naranja #FF6B1A. Menú: Inicio · Laborales · Impuestos · Finanzas (anclas del inicio, `CAT` en tools/build.py marca la sección activa).
+- Inicio con buscador "¿Qué querés calcular?" que filtra las tarjetas.
+- `assets/ticker.js`: barra que se desplaza debajo del encabezado con dólares, monedas, inflación, riesgo país y UVA. Lee `data/mercado.json`, que genera `tools/mercado.py` (DolarAPI, BCRA Estadísticas Cambiarias, ArgentinaDatos) vía `.github/workflows/mercado.yml` cada 30 min en horario de mercado.

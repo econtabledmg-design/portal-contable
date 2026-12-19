@@ -10,13 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
 </style>
 </head>
 <body>
@@ -26,17 +27,17 @@ header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
 .logo{font-weight:700;font-size:18px}.logo b{color:var(--pink)}
 nav{display:flex;gap:6px;overflow-x:auto}
-nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
-nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+nav a{flex:none;color:#cfdcf0;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:#fff;color:var(--night);font-weight:600}
 nav a small{opacity:.7}
 </style>
 <header><div class="wrap">
   <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
   <nav aria-label="Calculadoras">
     <a href="../">Inicio</a>
-    <a class="on" href="./">Indemnización</a>
-    <a href="../aguinaldo/">Aguinaldo</a>
-    <a href="../vacaciones/">Vacaciones</a>
+    <a class="on" href="../#laborales">Laborales</a>
+    <a href="../#impuestos">Impuestos</a>
+    <a href="../#finanzas">Finanzas</a>
   </nav>
 </div></header>
 
@@ -67,7 +68,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 </style>
 <style>
 .out{display:grid;gap:16px;align-content:start}
-.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total{border-radius:16px;background:var(--sky);color:#fff;padding:22px}
 .total span{font-size:14px;font-weight:600}
 .total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
 .total p{margin:0;font-size:14px}
@@ -199,7 +200,7 @@ function calc(){
    ['Indemnización por antigüedad',ant,'#ff5c8a',prueba?'En período de prueba: no corresponde.':`${per} ${per===1?'período':'períodos'} × ${fmt(base)}. ${topeTxt}.`],
    ['Preaviso omitido',preav*(1+k),'#8fd3ff',pre?'Se otorgó preaviso.':prueba?'En período de prueba: no corresponde.':`${pm} ${pm===1?'sueldo':'sueldos'}${sac?' + aguinaldo':''}.`],
    ['Integración del mes de despido',integ*(1+k),'#5fa8ff',integ?`${DM-d} días hasta fin de mes${sac?' + aguinaldo':''}.`:'No corresponde.'],
-   ['Días trabajados del mes',dias,'#ffffff',`${d} días de ${DM}.`],
+   ['Días trabajados del mes',dias,'#0B2545',`${d} días de ${DM}.`],
    ['Aguinaldo proporcional',sacp,'#ffc2d4','Del semestre en curso.'],
    ['Vacaciones no gozadas',vac*(1+k),'#c7b3ff',`${vdays.toFixed(1)} días (${vd} por año según antigüedad)${sac?' + aguinaldo':''}.`]
   ];
@@ -222,5 +223,6 @@ window.initConvenio&&initConvenio({sueldo:'sue',cct:'cct',ing:'ing'});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../assets/ticker.js"></script>
 </body>
 </html>

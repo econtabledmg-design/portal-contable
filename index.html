@@ -9,13 +9,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.05;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{display:flex;gap:6px;overflow-x:auto}nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+.bus{display:grid;gap:6px;margin-top:20px;max-width:560px}.bus span{font-size:14px;color:var(--mute)}.bus input{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--sky);border-radius:14px;padding:12px 16px;min-height:52px;width:100%}.bus input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.item{box-shadow:0 1px 2px rgba(11,37,69,.06)}a.item{border-color:var(--line)!important}a.item:hover,a.item:focus-visible{background:var(--sky)!important;color:#fff!important}a.item:hover span,a.item:focus-visible span{color:#e5edff!important}
+html{scroll-padding-top:20px}
 </style>
 </head>
 <body>
@@ -30,10 +35,12 @@ header .wrap{padding-block:14px}
 .me{display:flex;gap:12px;align-items:center;margin-top:20px}.me img{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #1A4BA8}.me b{display:block}.me span{font-size:14px;color:var(--mute)}
 .hero .by{display:inline-block;margin-top:16px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
 </style>
-<header><div class="wrap"><a class="logo" href="./"><img src="assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a></div></header>
+<header><div class="wrap"><a class="logo" href="./"><img src="assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
+  <nav aria-label="Secciones"><a href="#laborales">Laborales</a><a href="#impuestos">Impuestos</a><a href="#finanzas">Finanzas</a></nav></div></header>
 <section class="hero"><div class="wrap">
   <h1>Calculadoras argentinas, claras y actualizadas</h1>
   <p>Laborales, impositivas y financieras, con la normativa vigente y datos oficiales. Gratis y sin registrarte.</p>
+  <label class="bus"><span>¿Qué querés calcular?</span><input id="buscar" type="search" placeholder="Ej.: indemnización, aguinaldo, plazo fijo…" autocomplete="off"></label>
   <span class="by">Actualizadas a la Ley 27.802 de Modernización Laboral</span>
 </div></section>
 
@@ -51,20 +58,20 @@ a.item:hover span,a.item:focus-visible span{color:var(--bg)}
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
 </style>
 <main class="wrap cats" id="cats">
-<section class="cat"><h2>Laborales</h2><div class="list">
+<section class="cat" id="laborales"><h2>Laborales</h2><div class="list">
 <a class="item" href="indemnizacion/"><b>Indemnización por despido</b><span>Despido sin causa con la ley nueva</span></a>
 <a class="item" href="liquidacion-final-renuncia/"><b>Liquidación final por renuncia</b><span>Días, aguinaldo y vacaciones</span></a>
 <a class="item" href="aguinaldo/"><b>Aguinaldo (SAC)</b><span>Primera o segunda cuota, completo o proporcional</span></a>
 <a class="item" href="vacaciones/"><b>Vacaciones</b><span>Días que corresponden y su valor</span></a>
 <a class="item" href="horas-extra/"><b>Horas extra</b><span>Al 50% y al 100%</span></a>
 </div></section>
-<section class="cat"><h2>Impuestos</h2><div class="list">
+<section class="cat" id="impuestos"><h2>Impuestos</h2><div class="list">
 <a class="item" href="ganancias-cuarta-categoria/"><b>Ganancias cuarta categoría</b><span>Retención mensual sobre el sueldo</span></a>
 <a class="item" href="monotributo/"><b>Categoría de monotributo</b><span>Qué categoría te corresponde y cuánto pagás</span></a>
 <a class="item" href="iva/"><b>IVA</b><span>Agregar o quitar IVA a un precio</span></a>
 <div class="item"><b>Ingresos Brutos ARBA</b><span>Anticipo según actividad</span><i>Próximamente</i></div>
 </div></section>
-<section class="cat"><h2>Finanzas</h2><div class="list">
+<section class="cat" id="finanzas"><h2>Finanzas</h2><div class="list">
 <a class="item" href="prestamos-personales/"><b>Préstamos personales</b><span>Todos los bancos con tasas del BCRA, al día</span></a>
 <a class="item" href="prestamos-prendarios/"><b>Préstamos prendarios</b><span>Créditos para tu auto, banco por banco</span></a>
 <a class="item" href="credito-hipotecario-uva/"><b>Crédito hipotecario UVA</b><span>Cuota inicial y evolución</span></a>
@@ -76,5 +83,12 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 <footer><div class="wrap">Estudio DMG. Los resultados son orientativos y no reemplazan el asesoramiento profesional.</div></footer>
 
 <script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/ticker.js"></script>
+<script>
+{
+const q=document.getElementById('buscar'),n=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+q.addEventListener('input',()=>{const v=n(q.value.trim());document.querySelectorAll('.cat').forEach(c=>{let vis=0;c.querySelectorAll('.item').forEach(i=>{const ok=!v||n(i.textContent).includes(v);i.hidden=!ok;if(ok)vis++});c.hidden=!vis})});
+}
+</script>
 </body>
 </html>

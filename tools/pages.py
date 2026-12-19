@@ -235,10 +235,10 @@ function draw(){
   const cero=SER.tot.map(()=>0),line=arr=>'M'+arr.map((v,i)=>x(i)+','+y(v)).join('L');
   const yrs=Math.round(n/12),ticks=[];for(let k=0;k<=yrs;k+=Math.max(1,Math.ceil(yrs/5)))ticks.push(k);
   box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del ahorro">
-    <path d="${area(SER.tot,SER.ap)}" fill="#FF6B1A" opacity=".85"/><path d="${area(SER.ap,cero)}" fill="#A9C8FF" opacity=".9"/>
-    ${SER.real?`<path d="${line(SER.real)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`:''}
-    ${ticks.map(k=>`<text x="${x(k*12)}" y="${H-8}" fill="#b9cde3" font-size="12" text-anchor="${k===0?'start':(x(k*12)>W-30?'end':'middle')}">${k===0?'Hoy':'Año '+k}</text>`).join('')}
-  </svg><div class="leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#A9C8FF;margin-right:6px"></i>Lo que aportaste</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6B1A;margin-right:6px"></i>Intereses ganados</span>${SER.real?'<span><i style="display:inline-block;width:14px;border-top:2px dashed #fff;margin-right:6px;vertical-align:middle"></i>Valor en pesos de hoy</span>':''}</div>`;
+    <path d="${area(SER.tot,SER.ap)}" fill="#FF6B1A" opacity=".85"/><path d="${area(SER.ap,cero)}" fill="#1A4BA8" opacity=".85"/>
+    ${SER.real?`<path d="${line(SER.real)}" fill="none" stroke="#0B2545" stroke-width="2" stroke-dasharray="5 4"/>`:''}
+    ${ticks.map(k=>`<text x="${x(k*12)}" y="${H-8}" fill="#5B6B82" font-size="12" text-anchor="${k===0?'start':(x(k*12)>W-30?'end':'middle')}">${k===0?'Hoy':'Año '+k}</text>`).join('')}
+  </svg><div class="leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#1A4BA8;margin-right:6px"></i>Lo que aportaste</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6B1A;margin-right:6px"></i>Intereses ganados</span>${SER.real?'<span><i style="display:inline-block;width:14px;border-top:2px dashed #0B2545;margin-right:6px;vertical-align:middle"></i>Valor en pesos de hoy</span>':''}</div>`;
 }
 function calc(){
   const C=num($('cap').value),A=num($('apo').value),r=num($('tna').value)/100/12,n=Math.round((+$('ani').value||1)*12),inf=num($('inf').value)/100;

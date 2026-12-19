@@ -10,7 +10,7 @@ HEAD='''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}}
+:root{{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}}
 *{{box-sizing:border-box;min-width:0}}
 [hidden]{{display:none!important}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}}
@@ -62,6 +62,7 @@ button{{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-ra
 .rl b{{display:block;color:var(--sky);margin-bottom:4px}}
 .rl p{{margin:0;font-size:15px;color:var(--mute)}}
 footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}}
+header{{background:var(--night);color:#fff;border:0}}header .wrap{{padding-block:10px}}nav a{{color:#cfdcf0}}nav a:hover{{color:#fff}}nav a.on{{background:#fff;color:var(--night)}}.total{{background:var(--sky)!important;color:#fff!important}}input,select{{background:#fff!important}}form,.rows,.rl div,.pro{{box-shadow:0 1px 2px rgba(11,37,69,.06)}}.hero{{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}}footer{{background:var(--night);color:#cfdcf0;border:0}}
 </style>
 </head>
 <body>
@@ -99,6 +100,7 @@ footer{{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var
 </div></section>
 <footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
 {scripts}<script src="../assets/convenios.js"></script>
+<script src="../assets/ticker.js"></script>
 <script src="../assets/convenio-ui.js"></script>
 <script>
 {{
@@ -123,14 +125,15 @@ calc();
 </body>
 </html>
 '''
-NAV=[("Inicio","../"),("Indemnización","../indemnizacion/"),("Aguinaldo","../aguinaldo/"),("Vacaciones","../vacaciones/")]
+NAV=[("Inicio","../"),("Laborales","../#laborales"),("Impuestos","../#impuestos"),("Finanzas","../#finanzas")]
+CAT={"indemnizacion":"Laborales","aguinaldo":"Laborales","vacaciones":"Laborales","liquidacion-final-renuncia":"Laborales","horas-extra":"Laborales","iva":"Impuestos","ganancias-cuarta-categoria":"Impuestos","monotributo":"Impuestos","ingresos-brutos-arba":"Impuestos","actualizacion-alquiler":"Finanzas","prestamos-personales":"Finanzas","prestamos-prendarios":"Finanzas","credito-hipotecario-uva":"Finanzas","plazo-fijo":"Finanzas","interes-compuesto":"Finanzas"}
 def build(slug,**k):
     k.setdefault('scripts','')
     k.setdefault('nota','Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.')
     k.setdefault('conv',"{sueldo:'sue'}")
     k['convdiv']='    <div id="conv"></div>\n' if k['conv'] else ''
     k['convinit']=f"window.initConvenio&&initConvenio({k['conv']});" if k['conv'] else ''
-    k['nav']='\n    '.join(f'<a{" class=\"on\"" if u==f"../{slug}/" else ""} href="{u}">{n}</a>' for n,u in NAV)
+    k['nav']='\n    '.join(f'<a{" class=\"on\"" if n==CAT.get(slug) else ""} href="{u}">{n}</a>' for n,u in NAV)
     k['rules']=''.join(f'<div><b>{a}</b><p>{b}</p></div>' for a,b in k['rules'])
     os.makedirs(slug,exist_ok=True)
     open(f'{slug}/index.html','w',encoding='utf-8').write(HEAD.format(**k))
