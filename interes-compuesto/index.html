@@ -117,16 +117,32 @@ const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new 
 const DAY=864e5;
 let last='';
 const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+let SER=null;
+function draw(){
+  const box=$('graf');if(!box||!SER)return;
+  const W=Math.max(280,box.clientWidth),H=230,P={l:8,r:8,t:12,b:26},n=SER.tot.length-1;
+  const max=Math.max(...SER.tot,1),x=i=>P.l+(W-P.l-P.r)*i/Math.max(1,n),y=v=>H-P.b-(H-P.t-P.b)*v/max;
+  const area=(arr,base)=>'M'+arr.map((v,i)=>x(i)+','+y(v)).join('L')+'L'+base.map((v,i)=>x(base.length-1-i)+','+y(base[base.length-1-i])).join('L')+'Z';
+  const cero=SER.tot.map(()=>0),line=arr=>'M'+arr.map((v,i)=>x(i)+','+y(v)).join('L');
+  const yrs=Math.round(n/12),ticks=[];for(let k=0;k<=yrs;k+=Math.max(1,Math.ceil(yrs/5)))ticks.push(k);
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución del ahorro">
+    <path d="${area(SER.tot,SER.ap)}" fill="#FF6B1A" opacity=".85"/><path d="${area(SER.ap,cero)}" fill="#A9C8FF" opacity=".9"/>
+    ${SER.real?`<path d="${line(SER.real)}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>`:''}
+    ${ticks.map(k=>`<text x="${x(k*12)}" y="${H-8}" fill="#b9cde3" font-size="12" text-anchor="${k===0?'start':(x(k*12)>W-30?'end':'middle')}">${k===0?'Hoy':'Año '+k}</text>`).join('')}
+  </svg><div class="leg" style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#A9C8FF;margin-right:6px"></i>Lo que aportaste</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6B1A;margin-right:6px"></i>Intereses ganados</span>${SER.real?'<span><i style="display:inline-block;width:14px;border-top:2px dashed #fff;margin-right:6px;vertical-align:middle"></i>Valor en pesos de hoy</span>':''}</div>`;
+}
 function calc(){
   const C=num($('cap').value),A=num($('apo').value),r=num($('tna').value)/100/12,n=Math.round((+$('ani').value||1)*12),inf=num($('inf').value)/100;
-  let v=C,rows='',ap=C;
-  for(let i=1;i<=n;i++){v=v*(1+r)+A;ap+=A;if(i%12===0||i===n){const yr=Math.ceil(i/12);rows+=row(`Año ${yr}`,fmt(v),`Aportado ${fmt(ap)} · intereses ${fmt(v-ap)}`)}}
+  let v=C,rows='',ap=C;SER={tot:[C],ap:[C],real:inf?[C]:null};
+  for(let i=1;i<=n;i++){v=v*(1+r)+A;ap+=A;SER.tot.push(v);SER.ap.push(ap);if(inf)SER.real.push(v/Math.pow(1+inf,i/12));if(i%12===0||i===n){const yr=Math.ceil(i/12);rows+=row(`Año ${yr}`,fmt(v),`Aportado ${fmt(ap)} · intereses ${fmt(v-ap)}`)}}
   $('tot').textContent=fmt(v);
   const real=inf?v/Math.pow(1+inf,n/12):0;
   $('sum').textContent=`Aportaste ${fmt(ap)} y ganaste ${fmt(v-ap)} de intereses.`+(inf?` En pesos de hoy: ${fmt(real)}.`:'');
-  $('rows').innerHTML=rows;
+  $('rows').innerHTML='<div class="row" style="display:block"><b>Cómo crece tu ahorro</b><div id="graf" style="margin-top:10px"></div></div>'+rows;
+  draw();
   last=`Interés compuesto\nFinal: ${fmt(v)}\nAportado: ${fmt(ap)}`+(inf?`\nEn pesos de hoy: ${fmt(real)}`:'');
 }
+const roGraf=new ResizeObserver(()=>draw());roGraf.observe(document.querySelector('.out'));
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
