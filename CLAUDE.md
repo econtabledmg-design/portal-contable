@@ -41,7 +41,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
   - Autónomos: categorías I–V y prima (`autonomos`, ARCA mensual desde el día 15). Por defecto II (servicios/comercio) o V (directores).
   - Sellos ARBA: alícuotas Ley 15.558 art. 39 (`sellos_arba`): alquiler 1,2%, vivienda única 0,5% o exenta si valuación ≤ $1.731.600, temporario turístico 2%, boleto 1,2%, escritura 2% (vivienda única puede tener tratamiento especial), auto usado 3% (1% por agencia), otros 1,2%.
   - Impuesto al cheque: 0,6% + 0,6% (Ley 25.413); cómputo en Ganancias 33% general, 100% micro/pequeña, 60% mediana tramo 1 industrial.
-- `data/impuestos.json` lo mantiene el agente impositivo (tarea programada de Claude, no GitHub Actions): Ganancias, monotributo e IPC, cada uno con norma, vigencia y enlace a la fuente. Las páginas lo leen con fetch. El código está en `tools/pages_imp.py`. Incluye `iibb_arba`.
+- `data/impuestos.json` lo mantiene el agente impositivo (tarea programada de Claude, miércoles 7:42, no GitHub Actions): revisa los 10 bloques (ganancias, monotributo, alquileres/IPC, iibb_arba, seguridad_social, autonomos, casas_particulares, bienes_personales, sellos_arba, cheque), cada uno con norma, vigencia y enlace a la fuente. Las páginas lo leen con fetch. El código está en `tools/pages_imp.py`. Incluye `iibb_arba`.
 - `tools/build.py` tiene la plantilla común de las calculadoras y `tools/pages.py` sus contenidos. Las calculadoras sin sueldo (IVA, interés compuesto) usan `conv=''` para no mostrar el selector de convenio. Para regenerar: `python3 tools/pages.py` desde la raíz del repo. La de indemnización es anterior y está escrita a mano.
 
 ## Convenios colectivos
