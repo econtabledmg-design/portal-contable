@@ -142,3 +142,69 @@ function calc(){
   last=`Plazo fijo ${fmt(M)} a ${d} días\\nIntereses: ${fmt(int)}\\nTNA: ${FIN.pct(tna)}`;
 }
 (async()=>{D=await FIN.load('plazos-fijos.json');if(D)D.forEach(x=>{x.cft=-x.tea;x.linea=x.canal||'';x.ben=''});$('dat').textContent=D?'CARGA':'SIN';calc()})();""".replace('CARGA', CARGA).replace('SIN', SIN))
+
+# ---------------------------------------------------------------- Fondos comunes de inversión
+build('fondos-comunes-de-inversion', conv='', scripts=FIN_S,
+  nota='Resultado orientativo: usa el rendimiento reciente de cada fondo, que puede cambiar. Los fondos comunes no tienen rendimiento garantizado. No es una recomendación de inversión.',
+  title='Calculadora de fondos comunes de inversión (FCI) 2026: cuánto rinde cada uno | Estudio DMG',
+  desc='Compará cuánto rinden los fondos comunes de inversión en pesos (money market y renta fija) de Argentina y cuánto ganarías con tu plata, frente al mejor plazo fijo. Datos diarios de CAFCI.',
+  h1='¿Cuánto rinde tu plata en un fondo común?',
+  lead='Rendimiento reciente de los fondos en pesos de Argentina, actualizado todos los días, comparado con el mejor plazo fijo.',
+  law='Valores de cuotaparte informados a CAFCI · actualizado a diario',
+  form=('    <label>Tipo de fondo<select id="tip"><option value="mercadoDinero">Money market (rescate inmediato, como las billeteras)</option><option value="rentaFija">Renta fija (rescate en 24 a 48 h)</option></select></label>\n'
+        '    <label>Monto<input id="mon" inputmode="decimal" value="1000000"></label>\n'
+        '    <label>Días<input id="dias" type="number" min="1" max="3650" value="30"></label>\n'
+        '    <label>Buscar fondo<input id="q" type="search" placeholder="Ej.: Fima, Galicia, 1810, Mercado" autocomplete="off"></label>\n'
+        '    <label>Fondo<select id="fon"></select><small id="dat">Cargando fondos...</small></label>'),
+  totlabel='Ganarías aproximadamente',
+  rulesh='Cómo funcionan los fondos comunes de inversión',
+  rules=[('Cuotapartes', 'Al invertir comprás cuotapartes. Lo que ganás sale de cuánto sube el valor de la cuotaparte entre que entrás y salís.'),
+         ('Rendimiento reciente', 'Calculamos cuánto subió la cuotaparte de cada fondo en los últimos días y lo llevamos a una tasa anual para compararla con un plazo fijo.'),
+         ('Money market', 'Invierten en plazos fijos y cauciones de muy corto plazo. Se rescatan en el momento y rinden parecido a un plazo fijo, todos los días.'),
+         ('Renta fija', 'Invierten en bonos y letras. Suelen rendir algo más, pero su valor puede subir o bajar.'),
+         ('Sin garantía', 'A diferencia del plazo fijo, los fondos no tienen el seguro de depósitos ni un rendimiento asegurado.')],
+  js="""let D=null,PF=null;
+const pc=n=>n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const norm=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+const gan=(M,tea,d)=>M*(Math.pow(1+tea/100,d/365)-1);
+let tipoAnt='';
+function lista(){
+  const T=D.tipos[$('tip').value];if(!T)return [];
+  const q=norm($('q').value.trim());
+  return T.fondos.filter(x=>!q||norm(x.fondo).includes(q));
+}
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  if(!D){tot.textContent='$ 0';sum.textContent='Cargando los fondos...';rows.innerHTML='';return}
+  const t=$('tip').value,T=D.tipos[t],L=lista(),sel=$('fon');
+  const prev=sel.value;
+  sel.innerHTML=L.map(x=>`<option value="${FIN.esc(x.fondo)}">${FIN.esc(x.fondo)} · ${pc(x.tna)}</option>`).join('');
+  if(L.some(x=>x.fondo===prev)&&tipoAnt===t)sel.value=prev;
+  tipoAnt=t;
+  const f=L.find(x=>x.fondo===sel.value)||L[0];
+  const M=num($('mon').value),d=Math.max(1,+$('dias').value||30);
+  if(!T||!T.fondos.length){tot.textContent='$ 0';sum.textContent='Todavía no hay datos de este tipo de fondo.';rows.innerHTML='';return}
+  if(!f){tot.textContent='$ 0';sum.textContent='Ningún fondo coincide con la búsqueda.';rows.innerHTML='';return}
+  if(!M){tot.textContent='$ 0';sum.textContent='Cargá el monto.';rows.innerHTML='';return}
+  const g=gan(M,f.tea,d);
+  tot.textContent=fmt(g);
+  sum.textContent=`En ${d} días tendrías ${fmt(M+g)} en ${f.fondo}, si mantiene el rendimiento de los últimos ${T.dias} día${T.dias>1?'s':''}.`;
+  let r=row('Rendimiento anual (TNA)',pc(f.tna),`Según la suba de la cuotaparte del ${FIN.fecha(T.desde)} al ${FIN.fecha(T.fecha)}.`)
+   +row('Rendimiento efectivo anual (TEA)',pc(f.tea),'Reinvirtiendo lo que ganás.')
+   +row('Tamaño del fondo',fmt(f.patrimonio),'Patrimonio administrado.');
+  let best=null;
+  if(PF){for(const x of PF){if(x.min&&x.min>M)continue;if(!best||x.tea>best.tea)best=x}}
+  if(best){const gp=gan(M,best.tea,d),dif=g-gp;
+    r+=row('Mejor plazo fijo para ese monto',fmt(gp),`${FIN.esc(best.banco)} · TEA ${pc(best.tea)} (${FIN.esc(best.canal||'')}). Tiene seguro de depósitos y tasa fija.`)
+     +row(dif>=0?'El fondo te daría':'El plazo fijo te daría',fmt(Math.abs(dif))+' más','En el mismo plazo, con los rendimientos de hoy.');}
+  r+=row('Fuente','CAFCI · '+FIN.fecha(T.fecha),`Valores de cuotaparte vía <a href="${D.url}" target="_blank" rel="noopener" style="color:inherit">ArgentinaDatos</a>. Se actualiza todos los días hábiles.`);
+  rows.innerHTML=r;
+  const fila=x=>`<div class="row"><b>${FIN.esc(x.fondo)}</b><span class="v">${fmt(gan(M,x.tea,d))}</span><em>TNA ${pc(x.tna)}</em></div>`;
+  msg.innerHTML=`<div class="rows"><div class="row"><b>Fondos ${T.nombre.toLowerCase()} para ${d} días, del que más rinde al que menos (${L.length})</b><span></span></div>`+L.slice(0,10).map(fila).join('')
+   +(L.length>10?`<details><summary style="cursor:pointer;padding:12px 0;color:var(--sky)">Ver los ${L.length} fondos</summary>`+L.slice(10).map(fila).join('')+'</details>':'')+'</div>'
+   +'<div class="topes"><h3>¿No sabés dónde poner tu plata?</h3><p>Fondo, plazo fijo, dólar o bonos: depende de cuándo la vas a necesitar y cuánto riesgo querés correr. Lo vemos con vos.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero asesoramiento financiero</button></div>'
+   +'<div class="warn">Rendimientos pasados no aseguran rendimientos futuros. Antes de invertir, leé el reglamento del fondo.</div>';
+  last=`Fondo común: ${f.fondo}\\nMonto: ${fmt(M)} a ${d} días\\nGanancia estimada: ${fmt(g)} (TNA ${pc(f.tna)})\\nResultado orientativo.`;
+}
+(async()=>{D=await FIN.load('fci.json');PF=await FIN.load('plazos-fijos.json');
+  $('dat').textContent=D?'Fondos en pesos con más de $1.000 millones. Ordenados por rendimiento.':'No se pudieron cargar los fondos. Probá más tarde.';calc()})();""")

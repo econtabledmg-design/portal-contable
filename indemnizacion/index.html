@@ -123,7 +123,7 @@ button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-rad
       <button type="button" class="pri" id="cta">Consultar mi caso</button>
       <button type="button" class="sec" id="cp">Copiar resultado</button>
     </div>
-    <p class="note" id="ctaMsg" hidden>Muy pronto vas a poder dejarnos tu consulta desde acá.</p>
+    <p class="note" id="ctaMsg" hidden>Se abrió tu aplicación de mail con el cálculo. Si no se abrió, escribinos a <a href="mailto:econtabledmg@gmail.com" style="color:inherit">econtabledmg@gmail.com</a>.</p>
     <p class="note">Resultado orientativo. No reemplaza el asesoramiento de un profesional. No incluye salarios adeudados, horas extra impagas ni fondos de cese que pueda prever tu convenio.</p>
   </section>
 </main>
@@ -215,7 +215,7 @@ function calc(){
 }
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
+$('cta').addEventListener('click',()=>{const t=document.title.split('|')[0].trim();const b='Hola, quiero consultar mi caso.\n\n'+(last||'')+'\n\nMis datos de contacto y mi consulta:\n';try{window.goatcounter&&goatcounter.count({path:'consulta'+location.pathname.replace(/^\/portal-contable/,''),title:'Consulta: '+t,event:true})}catch(e){}location.href='mailto:econtabledmg@gmail.com?subject='+encodeURIComponent('Consulta: '+t)+'&body='+encodeURIComponent(b);$('ctaMsg').hidden=false});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
 calc();
 window.initConvenio&&initConvenio({sueldo:'sue',cct:'cct',ing:'ing'});

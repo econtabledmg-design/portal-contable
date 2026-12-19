@@ -30,14 +30,11 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
       <label>Hijos con discapacidad<input id="hin" type="number" min="0" max="12" value="0"><small>Incapacitados para el trabajo.</small></label>
     </div>
     <label class="chk"><input type="checkbox" id="mit" checked> Deduzco el 100% de los hijos (si lo comparten los dos padres, destildá: 50% cada uno)</label>
-    <label>Otras deducciones por mes (opcional)
-      <input id="otr" inputmode="decimal" placeholder="Ej.: alquiler, prepaga, servicio doméstico">
-      <small>Las que cargás en SiRADIG, con sus topes.</small>
-    </label>''',
+    <p class="sample">Este cálculo no incluye alquiler, prepaga, servicio doméstico ni otras deducciones: abajo te mostramos hasta cuánto podrías restar en cada una.</p>''',
   totlabel='Retención mensual estimada',
   rulesh='Cómo se calcula Ganancias sobre el sueldo',
   rules=[
-    ('Ganancia neta', 'Sueldo bruto del año (con aguinaldo) menos aportes de jubilación, PAMI y obra social (17%) y las deducciones que cargues en SiRADIG.'),
+    ('Ganancia neta', 'Sueldo bruto del año (con aguinaldo) menos aportes de jubilación, PAMI y obra social (17%). Las deducciones de SiRADIG (alquiler, prepaga, etc.) la bajan más.'),
     ('Deducciones personales', 'Se restan la ganancia no imponible, la deducción especial para empleados y las cargas de familia (cónyuge e hijos), con los montos que publica ARCA.'),
     ('Escala del art. 94', 'Lo que queda paga por tramos: del 5% al 35%. Cada tramo tiene un monto fijo más un porcentaje sobre el excedente.'),
     ('Retención mensual', 'El empleador retiene mes a mes sobre los importes acumulados. Acá se estima el impuesto del año y se divide en 12 meses.'),
@@ -46,7 +43,7 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D){tot.textContent='$ 0';sum.textContent='Cargando las tablas de ARCA...';rows.innerHTML='';return}
   const G=D.ganancias,T=G.anual,d=T.deducciones;
-  const S=num($('sue').value),sac=$('sac').checked,c=$('cony').checked,h=Math.max(0,+$('hij').value||0),hi=Math.max(0,+$('hin').value||0),fh=$('mit').checked?1:.5,O=num($('otr').value)*12;
+  const S=num($('sue').value),sac=$('sac').checked,c=$('cony').checked,h=Math.max(0,+$('hij').value||0),hi=Math.max(0,+$('hin').value||0),fh=$('mit').checked?1:.5;const O=0;
   if(!S){tot.textContent='$ 0';sum.textContent='Cargá tu sueldo bruto.';rows.innerHTML='';return}
   const bruto=S*(sac?13:12),ap=bruto*.17,neta=Math.max(0,bruto-ap-O);
   const fam=(c?d.conyuge:0)+h*d.hijo*fh+hi*d.hijo_incapacitado*fh;
@@ -58,7 +55,6 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
   sum.textContent=anual>0?`Impuesto anual estimado ${fmt(anual)} · ${(anual/bruto*100).toLocaleString('es-AR',{maximumFractionDigits:1})}% de tu sueldo bruto.`:'Con estos datos no te corresponde retención de Ganancias.';
   let r=row('Sueldo bruto anual',fmt(bruto),sac?'12 sueldos + aguinaldo.':'12 sueldos, sin aguinaldo.')
    +row('Aportes (17%)','− '+fmt(ap),'Jubilación 11%, PAMI 3% y obra social 3%. No se aplica el tope de la base de aportes.')
-   +(O?row('Otras deducciones','− '+fmt(O),'Lo que cargaste por mes × 12.'):'')
    +row('Ganancia no imponible','− '+fmt(d.gni),'Art. 30 inc. a).')
    +row('Deducción especial empleados','− '+fmt(d.especial_empleado),'Art. 30 inc. c) apartado 2.')
    +(fam?row('Cargas de familia','− '+fmt(fam),`${c?'Cónyuge. ':''}${h?h+' hijo(s). ':''}${hi?hi+' hijo(s) con discapacidad. ':''}${fh<1?'Hijos al 50%.':''}`):'')
@@ -66,7 +62,19 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
   if(anual>0)r+=row('Tramo de la escala',tr[3]+'%',`${fmt(tr[2])} fijos + ${tr[3]}% sobre lo que excede ${fmt(tr[0])}.`)+row('Impuesto anual',fmt(anual),'Dividido en 12 meses: '+fmt(mes)+'.');
   r+=row('Tablas usadas',T.titulo,`${G.norma}. <a href="${T.fuente_deducciones}" target="_blank" rel="noopener" style="color:inherit">Deducciones</a> · <a href="${T.fuente_escala}" target="_blank" rel="noopener" style="color:inherit">Escala</a> (ARCA).`);
   rows.innerHTML=r;
-  msg.innerHTML='<div class="warn">La retención real varía mes a mes: el empleador calcula sobre importes acumulados y en junio y diciembre suma el aguinaldo. Si tu sueldo supera el tope de la base de aportes, los aportes reales son menores y el impuesto un poco mayor.</div>';
+  const tp=G.topes_art85||{},n5=neta*.05,lt=(n,v,e)=>`<li><b>${n}</b><span>${v}</span><em>${e}</em></li>`;
+  msg.innerHTML='<div class="topes"><h3>Deducciones que pueden bajar tu Ganancias</h3><p>No las sumamos en el cálculo: cada una tiene requisitos y comprobantes. Estos son los topes para 2026 con tus números.</p><ul>'
+   +lt('Alquiler de tu vivienda','hasta '+fmt(d.gni),'40% de lo que pagás, si no tenés inmuebles. +10% si el contrato está en RELI.')
+   +lt('Servicio doméstico','hasta '+fmt(d.gni),'Sueldo y aportes de personal de casas particulares registrado.')
+   +lt('Prepaga y obra social adicional','hasta '+fmt(n5),'5% de tu ganancia neta.')
+   +lt('Honorarios médicos','hasta '+fmt(n5),'40% de lo facturado, dentro del 5% de tu ganancia neta.')
+   +lt('Gastos educativos de hijos','hasta '+fmt(d.gni*.4),'40% de la ganancia no imponible.')
+   +(tp.seguro_vida?lt('Seguro de vida','hasta '+fmt(tp.seguro_vida),'Por año. El seguro de retiro tiene otro tope igual.'):'')
+   +(tp.intereses_hipotecarios?lt('Intereses de crédito hipotecario','hasta '+fmt(tp.intereses_hipotecarios),'Por año, para tu vivienda.'):'')
+   +lt('Donaciones','hasta '+fmt(n5),'A entidades reconocidas por ARCA.')
+   +'</ul><p class="cta2"><b>¿Querés saber cuánto te ahorrás?</b> Te ayudamos a cargarlas en SiRADIG. También vemos Ganancias de autónomos, alquileres e inversiones, y Bienes Personales.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero pagar menos Ganancias</button>'
+   +(tp.fuente?`<small>Fuente: <a href="${tp.fuente}" target="_blank" rel="noopener" style="color:inherit">ARCA, deducciones generales</a> · ${tp.norma}.</small>`:'')+'</div>'
+   +'<div class="warn">La retención real varía mes a mes: el empleador calcula sobre importes acumulados y en junio y diciembre suma el aguinaldo. Si tu sueldo supera el tope de la base de aportes, los aportes reales son menores y el impuesto un poco mayor.</div>';
   last=`Ganancias 2026 (estimado)\\nSueldo bruto: ${fmt(S)}\\nRetención mensual: ${fmt(mes)}\\nImpuesto anual: ${fmt(anual)}\\nResultado orientativo.`;
 }""")
 

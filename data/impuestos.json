@@ -157,7 +157,17 @@
    "fuente_deducciones": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/deducciones/documentos/Deducciones-personales-art-30-jul-dic-2026.pdf",
    "fuente_escala": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/declaracion-jurada/documentos/Tabla-Art-94-LIG-per-jul-a-dic-2026.pdf"
   },
-  "nota_escala": "Cada tramo: [más de, hasta (null = en adelante), monto fijo, % sobre el excedente]."
+  "nota_escala": "Cada tramo: [más de, hasta (null = en adelante), monto fijo, % sobre el excedente].",
+  "topes_art85": {
+   "norma": "Ley de Impuesto a las Ganancias art. 85 (t.o. 2019)",
+   "periodo": "2026",
+   "seguro_vida": 753472.14,
+   "seguro_retiro": 753472.14,
+   "sepelio": 996.23,
+   "intereses_hipotecarios": 20000,
+   "fuente": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/deducciones/deducciones-generales.asp",
+   "nota": "Servicio doméstico y alquiler (40%) tienen como tope la ganancia no imponible; gastos educativos el 40% de la ganancia no imponible; prepaga, honorarios médicos (40%) y donaciones el 5% de la ganancia neta. Esos se calculan en la página con los montos de anual.deducciones."
+  }
  },
  "monotributo": {
   "norma": "Ley 24.977 (Anexo), con la reforma de la Ley 27.743 · montos actualizados por IPC cada semestre",

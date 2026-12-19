@@ -55,6 +55,14 @@ a.item{border-color:var(--sky)}
 a.item:hover,a.item:focus-visible{background:var(--sky);color:var(--bg);outline:none}
 a.item:hover span,a.item:focus-visible span{color:var(--bg)}
 .item i{font-style:normal;font-size:12px;color:var(--pink);font-weight:600}
+.serv{background:var(--night,#0B2545);color:#fff;border-radius:18px;padding:22px 18px;margin:0 0 6px}
+.serv h2{font-weight:300;font-size:clamp(24px,4vw,32px);margin:0 0 6px;color:#fff}
+.serv>p{margin:0 0 14px;color:#cfdcf0}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:16px}
+.sl div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:14px}
+.sl b{display:block;font-size:16px}.sl span{display:block;font-size:13.5px;color:#cfdcf0;margin-top:4px}
+.serv a.btn{display:inline-block;background:#FF6B1A;color:#fff;font-weight:600;text-decoration:none;border-radius:99px;padding:12px 22px;min-height:44px}
+.serv small{display:block;margin-top:10px;color:#cfdcf0;font-size:12.5px}
 footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
 </style>
 <main class="wrap cats" id="cats">
@@ -76,9 +84,20 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 <a class="item" href="prestamos-prendarios/"><b>Préstamos prendarios</b><span>Créditos para tu auto, banco por banco</span></a>
 <a class="item" href="credito-hipotecario-uva/"><b>Crédito hipotecario UVA</b><span>Cuota inicial y evolución</span></a>
 <a class="item" href="plazo-fijo/"><b>Plazo fijo</b><span>Tasas de cada banco, actualizadas a diario</span></a>
+<a class="item" href="fondos-comunes-de-inversion/"><b>Fondos comunes de inversión</b><span>Cuánto rinde cada FCI frente al plazo fijo</span></a>
 <a class="item" href="interes-compuesto/"><b>Interés compuesto</b><span>Cuánto crece tu ahorro</span></a>
 <a class="item" href="actualizacion-alquiler/"><b>Actualización de alquiler</b><span>Ajuste por IPC</span></a>
 </div></section>
+<section class="serv" id="servicios"><h2>¿Preferís que lo hagamos por vos?</h2>
+<p>En Estudio DMG te ayudamos con tu caso, a distancia y en lenguaje claro.</p>
+<div class="sl">
+<div><b>Ganancias y Bienes Personales</b><span>Carga de SiRADIG para pagar menos, declaraciones juradas anuales, autónomos e inversiones.</span></div>
+<div><b>Monotributo</b><span>Alta, recategorización, Ingresos Brutos y control para que no te excluyan.</span></div>
+<div><b>Asesoría financiera</b><span>Plazos fijos, fondos comunes, préstamos: qué conviene según tu situación.</span></div>
+</div>
+<a class="btn" href="mailto:econtabledmg@gmail.com?subject=Consulta%20Estudio%20DMG&amp;body=Hola%2C%20quiero%20hacer%20una%20consulta%20sobre%3A%20" onclick="try{goatcounter.count({path:'consulta/inicio',title:'Consulta: inicio',event:true})}catch(e){}">Escribinos</a>
+<small>econtabledmg@gmail.com</small>
+</section>
 </main>
 <footer><div class="wrap">Estudio DMG. Los resultados son orientativos y no reemplazan el asesoramiento profesional.</div></footer>
 
@@ -87,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(
 <script>
 {
 const q=document.getElementById('buscar'),n=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-q.addEventListener('input',()=>{const v=n(q.value.trim());document.querySelectorAll('.cat').forEach(c=>{let vis=0;c.querySelectorAll('.item').forEach(i=>{const ok=!v||n(i.textContent).includes(v);i.hidden=!ok;if(ok)vis++});c.hidden=!vis})});
+q.addEventListener('input',()=>{const v=n(q.value.trim());document.getElementById('servicios').hidden=!!v;document.querySelectorAll('.cat').forEach(c=>{let vis=0;c.querySelectorAll('.item').forEach(i=>{const ok=!v||n(i.textContent).includes(v);i.hidden=!ok;if(ok)vis++});c.hidden=!vis})});
 }
 </script>
 </body>

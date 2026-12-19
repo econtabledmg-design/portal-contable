@@ -10,6 +10,7 @@ on:
       - 'tools/actualizar_datos.py'
       - '.github/workflows/datos.yml'
       - 'tools/sitio_y_visitas.py'
+      - 'tools/fci.py'
 
 permissions:
   contents: write
@@ -30,6 +31,8 @@ jobs:
           python-version: '3.12'
       - name: Bajar datos oficiales
         run: python tools/actualizar_datos.py
+      - name: Fondos comunes de inversión
+        run: python tools/fci.py
       - name: Panel (calculadoras y visitas)
         env:
           GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}

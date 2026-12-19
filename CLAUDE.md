@@ -26,7 +26,8 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Renuncia: liquidación final = días trabajados + SAC proporcional + vacaciones no gozadas (+SAC opcional); sin indemnización; preaviso del trabajador 15 días, solo como aviso (no se descuenta).
 - Horas extra: valor hora = sueldo ÷ (jornada semanal × 200/48); 50% lunes a sábado hasta las 13, 100% resto; aviso si supera 30 h/mes. La Ley 27.802 (banco de horas) no cambió los recargos.
 - IVA: alícuotas 21, 10,5, 27, 5 y 2,5%. Interés compuesto: TNA/12 capitalizada mensual, aporte mensual, inflación opcional para valor real.
-- Ganancias cuarta categoría: estimación anual con las tablas de liquidación anual 2026 de ARCA (deducciones art. 30 y escala art. 94); aportes 17% sin tope; SAC opcional (13 sueldos); deducción especial empleados (art. 30 inc. c ap. 2); hijos al 100% o 50%; retención mensual = impuesto anual ÷ 12.
+- Ganancias cuarta categoría: a pedido del contador, NO calcula las deducciones generales (art. 85): solo muestra sus topes 2026 con los números del usuario (`ganancias.topes_art85` + GNI y 5% de la ganancia neta) y un botón para consultar. Así se capta la consulta de Ganancias.
+- Ganancias cuarta categoría (cálculo): estimación anual con las tablas de liquidación anual 2026 de ARCA (deducciones art. 30 y escala art. 94); aportes 17% sin tope; SAC opcional (13 sueldos); deducción especial empleados (art. 30 inc. c ap. 2); hijos al 100% o 50%; retención mensual = impuesto anual ÷ 12.
 - Monotributo: categoría = la más alta que marque cualquier parámetro (ingresos, superficie, energía, alquileres y precio unitario solo en ventas); cuota = impuesto integrado + SIPA + obra social (estos dos se pueden destildar); si supera K, excluido.
 - Actualización de alquiler: encadena las variaciones mensuales del IPC nacional nivel general (INDEC) de los meses elegidos; por defecto, los últimos N meses publicados según la periodicidad.
 - Ingresos Brutos ARBA: monotributista = cuota fija del régimen simplificado por categoría y actividad (art. 227 duodecies CF, se actualiza en febrero y agosto); régimen general = facturación del mes × alícuota de la actividad (Ley 15.558) según el tramo por ingresos del año anterior (7 tramos, general si supera $1.834.326.000), menos retenciones y percepciones. Datos en `iibb_arba` de `data/impuestos.json` (12 actividades comunes).
@@ -42,8 +43,13 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 ## Agente de datos (automático, sin Claude)
 - `.github/workflows/datos.yml` corre todos los días 8:17 (hora Argentina) en GitHub Actions y ejecuta `tools/actualizar_datos.py`.
 - Baja de la API oficial del BCRA: Régimen de Transparencia (préstamos personales, hipotecarios, prendarios y plazos fijos de cada banco) y Estadísticas Monetarias v4.0 (UVA, CER, ICL). Guarda en `data/*.json` y el estado de cada fuente en `data/estado.json`. Si una fuente falla, deja el archivo anterior.
+- FCI: `tools/fci.py` (mismo workflow) baja de ArgentinaDatos (cuotapartes CAFCI) los fondos money market y renta fija en pesos con patrimonio > $1.000 M, guarda una foto diaria en `data/fci-historia.json` (45 días) y calcula TNA/TEA contra la foto de hace ~30 días (mientras no hay historia, contra el día anterior). Sale en `data/fci.json`; la calculadora `fondos-comunes-de-inversion` lo compara con el mejor plazo fijo.
 - Calculadoras que usan esos datos: prestamos-personales, prestamos-prendarios, credito-hipotecario-uva, plazo-fijo (con `assets/financiero.js`). Si no hay datos, permiten cargar una tasa propia.
 - Ganancias, monotributo, alquileres e Ingresos Brutos ARBA usan datos del agente impositivo.
+
+## Contacto y servicios
+- Botón "Consultar mi caso" (plantilla e indemnización): abre un mail a econtabledmg@gmail.com con el cálculo y registra un evento `consulta/<calculadora>` en GoatCounter.
+- El inicio tiene la sección `#servicios`: Ganancias y Bienes Personales, Monotributo, Asesoría financiera.
 
 ## Marca
 - Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).

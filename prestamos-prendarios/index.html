@@ -52,6 +52,7 @@ button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-rad
 .pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .note{font-size:13px;color:var(--mute)}
 .pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:64px;height:64px;border-radius:14px;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
+.topes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}.topes h3{margin:0 0 4px;font-size:17px}.topes>p{margin:0 0 10px;color:var(--mute);font-size:14px}.topes ul{list-style:none;margin:0;padding:0}.topes li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}.topes li b{font-size:14px}.topes li span{font-weight:700;color:var(--sky);white-space:nowrap}.topes li em{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--mute)}.topes .cta2{margin:12px 0 10px;font-size:14px}.topes .pri{width:100%}.topes small{display:block;margin-top:10px;color:var(--mute);font-size:12px}
 .warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
 .ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
 .rules{border-top:1px solid var(--line);padding:30px 0 40px}
@@ -98,7 +99,7 @@ header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10
       <button type="button" class="pri" id="cta">Consultar mi caso</button>
       <button type="button" class="sec" id="cp">Copiar resultado</button>
     </div>
-    <p class="note" id="ctaMsg" hidden>Muy pronto vas a poder dejarnos tu consulta desde acá.</p>
+    <p class="note" id="ctaMsg" hidden>Se abrió tu aplicación de mail con el cálculo. Si no se abrió, escribinos a <a href="mailto:econtabledmg@gmail.com" style="color:inherit">econtabledmg@gmail.com</a>.</p>
     <p class="note">Simulación orientativa con las tasas que los bancos informan al BCRA. No es una oferta ni una recomendación: la condición final la define cada banco.</p>
   </section>
 </main>
@@ -143,7 +144,7 @@ function calc(){
 (async()=>{D=await FIN.load('prestamos-prendarios.json');$('dat').textContent=D?'Datos del Régimen de Transparencia del BCRA, actualizados todos los días.':'Los datos de los bancos todavía no están disponibles: usá tu propia tasa.';calc()})();
 $('f').addEventListener('input',calc);
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
+$('cta').addEventListener('click',()=>{const t=document.title.split('|')[0].trim();const b='Hola, quiero consultar mi caso.\n\n'+(last||'')+'\n\nMis datos de contacto y mi consulta:\n';try{window.goatcounter&&goatcounter.count({path:'consulta'+location.pathname.replace(/^\/portal-contable/,''),title:'Consulta: '+t,event:true})}catch(e){}location.href='mailto:econtabledmg@gmail.com?subject='+encodeURIComponent('Consulta: '+t)+'&body='+encodeURIComponent(b);$('ctaMsg').hidden=false});
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
 calc();
 
