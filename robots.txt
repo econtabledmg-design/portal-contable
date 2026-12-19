@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /portal-contable/dashboard/
+Disallow: /dashboard/
 Allow: /
-Sitemap: https://econtabledmg-design.github.io/portal-contable/sitemap.xml
+Sitemap: https://calculosclaros.com.ar/sitemap.xml

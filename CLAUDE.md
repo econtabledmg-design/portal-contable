@@ -10,7 +10,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 ## Estructura
 - `index.html`: inicio con el listado de calculadoras en HTML estático (mejor para Google). Al publicar una calculadora nueva, cambiar su `<div class="item">` por un `<a class="item" href="carpeta/">` sin "Próximamente" y sumarla a `sitemap.xml`.
 - Cada calculadora vive en su propia carpeta: `nombre-calculadora/index.html`, autocontenida (HTML + CSS + JS en un archivo).
-- Hosting: GitHub Pages desde la rama `main`.
+- Hosting: GitHub Pages desde la rama `main`, con dominio propio **https://calculosclaros.com.ar** (archivo `CNAME`; registrado en NIC Argentina a nombre del dueño, DNS en Cloudflare cuenta econtabledmg@gmail.com, registros A a GitHub en modo "DNS only"). La dirección vieja econtabledmg-design.github.io/portal-contable redirige al dominio. Todas las URLs absolutas (sitemap, robots) usan el dominio.
 
 ## Reglas para cada calculadora
 - Normativa argentina vigente, con la ley o norma citada en la página. Verificar en fuentes oficiales antes de escribir reglas.
