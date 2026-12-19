@@ -131,12 +131,16 @@ function ingresos(){
   const [S,E,Vi]=await Promise.all([load('sitio.json'),load('estado.json'),load('visitas.json')]);
   V=Vi;
   const calcs=S?S.calculadoras:[];
+  // une /portal-contable/x con /x (dirección vieja) y separa los clics en "Consultar mi caso"
+  let cons=0;
+  if(V&&V.por_pagina){const m={};V.por_pagina.forEach(x=>{let k=String(x.p).replace(/^\/?portal-contable/,'')||'/';if(!k.startsWith('/'))k='/'+k;if(/^\/?consulta/.test(String(x.p))||k.startsWith('/consulta')){cons+=x.v;return}k=k.replace(/\/$/,'')||'/';m[k]=(m[k]||0)+x.v});V.por_pagina=Object.entries(m).map(([p,v])=>({p,v})).sort((a,b)=>b.v-a.v)}
   const hoy=V&&V.por_dia&&V.por_dia.length?V.por_dia[V.por_dia.length-1].v:null;
   const gTot=V&&V.por_origen?V.por_origen.filter(o=>isG(o.o)).reduce((a,o)=>a+o.v,0):0;
   const oTot=V&&V.por_origen?V.por_origen.reduce((a,o)=>a+o.v,0):0;
   $('kpis').innerHTML=`<div class="k"><span>Calculadoras publicadas</span><b>${calcs.length}</b><small>en la web</small></div>
   <div class="k"><span>Visitas de ayer/hoy</span><b>${hoy==null?'—':N(hoy)}</b><small>${hoy==null?'falta conectar estadísticas':'último día'}</small></div>
   <div class="k"><span>Llegan desde Google</span><b>${oTot?Math.round(gTot/oTot*100)+'%':'—'}</b><small>${oTot?N(gTot)+' visitas en 60 días':'falta conectar estadísticas'}</small></div>
+  <div class="k"><span>Consultas recibidas</span><b>${V&&V.ok?N(cons):'—'}</b><small>clics en "Consultar mi caso" (60 días)</small></div>
   <div class="k hl"><span>Ingresos estimados por mes</span><b id="kI">—</b><small>según las tarifas de abajo</small></div>`;
   $('upd').textContent='Actualizado '+(S?F(S.actualizado)+' '+S.actualizado.slice(11,16)+' UTC':'—');
 
@@ -156,7 +160,9 @@ function ingresos(){
   const fu=E?E.fuentes:{};
   const ag=[['Agente de datos (BCRA)','Todos los días 8:17',E?Object.values(fu).every(x=>x.ok):false,E?'Última corrida '+F(E.actualizado)+': '+Object.entries(fu).map(([k,v])=>`${k.replace('.json','')} ${v.ok?(v.registros??''):'✕'}`).join(', '):'Sin datos'],
     ['Revisión de leyes y convenios','Lunes 8:56',null,'Revisa cada calculadora y las escalas de los convenios. Te avisa al celu.'],
-    ['Agente impositivo','Miércoles 7:42',null,'Ganancias, monotributo, Ingresos Brutos ARBA y alquileres por IPC.']];
+    ['Cotizaciones (barra de arriba)','Cada 30 min, días hábiles 9 a 19',null,'Dólares, monedas, inflación, riesgo país y UVA.'],
+    ['Agente impositivo','Miércoles 7:42',null,'Ganancias, monotributo, Ingresos Brutos, autónomos, topes de ANSES, domésticas, Bienes Personales, sellos y cheque.'],
+    ['Agente de temporada (SEO)','Día 1 de cada mes',null,'Refuerza títulos y preguntas de las calculadoras que entran en temporada (aguinaldo, recategorización, Ganancias...).']];
   $('ag').innerHTML=ag.map(([n,h,ok,d])=>`<div class="row"><span><b>${n}</b><br><small class="note">${h} · ${esc(d)}</small></span><b class="${ok===false?'bad':'ok'}">${ok===null?'Programado':ok?'OK':'Revisar'}</b></div>`).join('');
   ingresos();
 })();
