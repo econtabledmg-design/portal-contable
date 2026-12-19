@@ -102,7 +102,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
 .hon .big{font-size:clamp(30px,6vw,44px);font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
 .hon details{margin-top:12px}.hon summary{cursor:pointer;color:var(--sky);padding:6px 0}
 .hon table{width:100%;border-collapse:collapse;font-size:14px}.hon td,.hon th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-.hon td:first-child,.hon th:first-child{text-align:left}.hon th{color:var(--mute);font-weight:600}.hon .gr td{color:var(--gold);font-weight:600;text-align:left;padding-top:14px}
+.hon td:first-child,.hon th:first-child{text-align:left}.hon th{color:var(--mute);font-weight:600}.hon .ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;color:var(--ink)}.hon .ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}.hon .ckg{color:var(--gold);font-weight:600;margin-top:10px}.hon .btn{font:inherit;font-weight:600;background:var(--sky);color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}.hon .sug{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:10px}.hon .gr td{color:var(--gold);font-weight:600;text-align:left;padding-top:14px}
 </style>
 <section class="wrap" style="padding-bottom:16px"><section class="card hon" id="honor"><h2>Calculadora de honorarios (CPCE Provincia de Buenos Aires)</h2>
   <p class="note" id="hmod">Cargando valor del módulo…</p>
@@ -112,6 +112,11 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
     <label id="hcw">Cantidad<input id="hcan" type="number" min="1" value="1"></label>
     <label>Mi recargo sobre el mínimo (%)<input id="hrec" inputmode="decimal" placeholder="0"></label>
   </div>
+  <details id="hasis"><summary>Ayudame a elegir la complejidad</summary>
+    <p class="note" id="hasn"></p><div id="hchk"></div>
+    <label id="hbalw">Solo empresas con balance: activo + deudas con terceros del último balance ($)<input id="hbal" inputmode="decimal" placeholder="Dejalo vacío si no presenta balance"></label>
+    <div id="hsug"></div>
+  </details>
   <div id="hres"></div>
   <details><summary>Ver todo el tarifario actualizado</summary><div id="htab"></div></details>
   <p class="note">Honorarios mínimos sugeridos de la Res. CD 3331 expresados en módulos × valor del módulo vigente. Tu recargo se guarda solo en este celular, no se publica.</p>
@@ -206,12 +211,45 @@ function ingresos(){
     $('hres').innerHTML=`<div class="note">${esc(t.g)} · ${esc(t.u)}</div><div class="big">${P(tot)}</div>`
       +`<div class="row"><span>Módulos</span><b>${m.toLocaleString('es-AR')}</b></div>`
       +`<div class="row"><span>Honorario mínimo sugerido</span><b>${P(min)}</b></div>`
+      +(t.u==='por año'?`<div class="row"><span>Equivale por mes (÷ 12)</span><b>${P(tot/12)}</b></div>`:'')
       +(rec?`<div class="row"><span>Con tu recargo (${$('hrec').value}%)</span><b>${P(tot)}</b></div>`:'')
       +(sinC?`<div class="row"><span>Atención</span><b>Esta tarea no tiene esa complejidad</b></div>`:'')
       +(extra||t.nota?`<p class="note">${esc(extra||'')} ${esc(t.nota||'')}</p>`:'');
   }
+
+  // asistente de complejidad (pautas 2.2.4 y 3.1.1.1 Res. CD 3331)
+  const PM={a:['El rubro requiere autorizaciones o trámites especiales','Hay que ordenarle los datos','No tiene software de gestión','Hay que armarle los subdiarios de compras y ventas','Tiene 2 o más sucursales','Convenio Multilateral con 7 o más jurisdicciones'],
+    m:['Mayorista, industria, taller o rubro con trámites medianos','La información llega incompleta o desordenada','Se atrasa seguido en los pagos','Tiene rubros con alícuotas diferentes','Es gran contribuyente','Convenio Multilateral hasta 6 jurisdicciones','Vende por cuenta de terceros','Tiene 1 sucursal','Trabaja con obras sociales (por ejemplo, farmacias)'],
+    b:['Minorista con alícuota general','Un solo local','La información llega ordenada y clara','Los registros están al día','Convenio Multilateral hasta 4 jurisdicciones']};
+  const PA={a:['Tiene más de una categoría de ganancias (por ejemplo, sueldo más alquileres o actividad independiente)','Tiene bienes en el exterior','Hay impuestos pagados en el exterior para computar','Actividad agropecuaria o industrial','Empresa sin software de gestión'],
+    m:['La documentación llega desordenada o con inconsistencias (si es muy grave, va como alta)','Lleva los registros o la contabilidad atrasados'],
+    b:['Entrega la documentación completa, ordenada y clasificada','Los registros están al día']};
+  const NOM=['Alta','Media','Baja'];let grpAs='';
+  function armarAs(){
+    const t=T[+$('htar').value],men=t.g.includes('mensuales'),L=men?PM:PA,imp=t.g.startsWith('Impuestos');
+    const key=t.g+(men?'m':'a');if(key===grpAs)return;grpAs=key;
+    $('hasn').textContent=(men?'Pautas para liquidaciones mensuales.':t.g.includes('anuales')?'Pautas para liquidaciones anuales.':'La resolución deja este trabajo a tu criterio; te muestro las pautas de liquidaciones anuales como guía.')+' Tildá lo que tenga el cliente. Son orientativas: la decisión final es tuya.';
+    $('hchk').innerHTML=['a','m','b'].map((k,i)=>`<div class="ckg">Indica complejidad ${NOM[i].toLowerCase()}</div>`+L[k].map((x,j)=>`<label class="ck"><input type="checkbox" data-k="${k}">${esc(x)}</label>`).join('')).join('');
+    $('hbalw').style.display=imp?'':'none';if(!imp)$('hbal').value='';
+    $('hchk').querySelectorAll('input').forEach(e=>e.addEventListener('change',sugerir));sugerir();
+  }
+  function sugerir(){
+    const k=[...$('hchk').querySelectorAll('input:checked')].map(e=>e.dataset.k);
+    const bal=num($('hbal').value),bm=bal/H.modulo;let c=k.includes('a')?0:k.includes('m')?1:k.length?2:null,why=[];
+    if(c===0)why.push('tildaste al menos una pauta de alta');else if(c===1)why.push('tildaste pautas de media y ninguna de alta');else if(c===2)why.push('solo tildaste pautas de baja');
+    if(bal>0){
+      if(bm>85770000)why.push('el balance supera '+P(85770000*H.modulo)+': los honorarios mínimos de la tabla no aplican, se cotiza aparte');
+      else if(bm>13590000){c=0;why.push('activo + deudas supera '+P(13590000*H.modulo)+': la resolución fija complejidad alta')}
+      else if(bm>2680000){if(c==null||c===2)c=1;why.push('activo + deudas supera '+P(2680000*H.modulo)+': solo puede ser media o alta')}
+    }
+    if(c==null){$('hsug').innerHTML='<p class="note">Tildá al menos una pauta para ver la sugerencia.</p>';return}
+    $('hsug').innerHTML=`<div class="sug">Sugerencia: <b>complejidad ${NOM[c].toLowerCase()}</b><div class="note">Porque ${why.join('; ')}.</div><button type="button" class="btn" id="haplic" style="margin-top:8px">Usar complejidad ${NOM[c].toLowerCase()}</button></div>`;
+    $('haplic').onclick=()=>{$('hcom').value=c;calc();$('hres').scrollIntoView({behavior:'smooth',block:'center'})};
+  }
+  $('hbal').addEventListener('input',sugerir);$('htar').addEventListener('input',armarAs);
   ['htar','hcom','hcan','hrec'].forEach(i=>$(i).addEventListener('input',calc));
-  calc();
+  {const g=T.findIndex(t=>t.n==='Ganancias personas humanas');if(g>=0)$('htar').value=g}
+  calc();armarAs();
   $('htab').innerHTML='<table><tr><th>Trabajo</th><th>Alta</th><th>Media</th><th>Baja</th></tr>'+grupos.map(g=>`<tr class="gr"><td colspan="4">${esc(g)}</td></tr>`+T.filter(t=>t.g===g).map(t=>`<tr><td>${esc(t.n)}</td>${t.m.map(x=>`<td>${x==null?'—':P(x*H.modulo)}</td>`).join('')}</tr>`).join('')).join('')+'</table>';
 })();
 }
