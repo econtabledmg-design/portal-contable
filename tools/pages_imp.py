@@ -177,3 +177,37 @@ function calc(){
   if(b-a+1!==+$('per').value)msg.innerHTML='<div class="warn">La cantidad de meses elegida no coincide con la periodicidad del ajuste. Revisá tu contrato.</div>';
   last=`Actualización de alquiler por IPC\\nActual: ${fmt(V)}\\nNuevo: ${fmt(nv)} (+${pc.toFixed(2).replace('.',',')}%)\\nIPC ${mesN(L[a].mes)} a ${mesN(L[b].mes)}`;
 }""")
+
+# ---------------------------------------------------------------- ARBA (borrador, en rama: alícuotas a confirmar)
+build('ingresos-brutos-arba', conv='', nota=NOTA_IMP,
+  title='Calculadora de Ingresos Brutos ARBA 2026: régimen simplificado y anticipo | Estudio DMG',
+  desc='Calculá cuánto pagás de Ingresos Brutos en la provincia de Buenos Aires (ARBA) en 2026: cuota del régimen simplificado o anticipo mensual según tu actividad.',
+  h1='¿Cuánto pagás de Ingresos Brutos en ARBA?',
+  lead='Cuota fija si estás en el régimen simplificado, o anticipo mensual estimado según tu actividad si estás en el régimen general.',
+  law='Ley 15.558 (Impositiva 2026) · ARBA',
+  form='''    <label>Régimen<select id="reg"><option value="s">Simplificado (monotributista)</option><option value="g">General (local, sin Convenio Multilateral)</option></select></label>
+    <div id="ws"><label>Categoría de monotributo<select id="cat"></select></label>
+    <label>Actividad<select id="act"><option value="s">Servicios</option><option value="v">Venta de cosas muebles</option></select></label></div>
+    <div id="wg" hidden><label>Actividad<select id="rub"></select></label>
+    <label>Ingresos brutos del mes<input id="ing" inputmode="decimal" value="3000000"></label></div>''',
+  totlabel='Ingresos Brutos por mes',
+  rulesh='Cómo funciona Ingresos Brutos en Buenos Aires',
+  rules=[('Régimen simplificado', 'Los monotributistas con domicilio en la provincia pagan una cuota fija por categoría, junto con el monotributo.'),
+    ('Régimen general', 'Se paga un anticipo mensual: ingresos del mes por la alícuota de la actividad, con un mínimo fijado por la Ley Impositiva.'),
+    ('Alícuotas', 'La Ley Impositiva fija una alícuota por actividad y tasas menores según los ingresos del año anterior.'),
+    ('Ojo', 'Retenciones y percepciones sufridas se restan del anticipo.')],
+  js=LOAD + """function init(){const A=D.arba;$('cat').innerHTML=A.simplificado.categorias.map((c,i)=>`<option value="${i}">${c.cat}</option>`).join('');$('rub').innerHTML=A.actividades.map((a,i)=>`<option value="${i}">${a.act}</option>`).join('')}
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';const g=$('reg').value==='g';$('ws').hidden=g;$('wg').hidden=!g;
+  if(!D||!D.arba){tot.textContent='$ 0';sum.textContent='Cargando las tablas de ARBA...';rows.innerHTML='';return}
+  const A=D.arba;
+  if(!g){const c=A.simplificado.categorias[+$('cat').value||0],v=$('act').value==='v'?c.ventas:c.servicios;
+    tot.textContent=fmt(v);sum.textContent=`Categoría ${c.cat} · valores desde ${fdate(A.simplificado.vigencia)}.`;
+    rows.innerHTML=row('Cuota fija mensual',fmt(v),A.simplificado.nota)+row('Fuente','ARBA',`<a href="${A.simplificado.fuente}" target="_blank" rel="noopener" style="color:inherit">Régimen Simplificado</a>.`);
+    last=`IIBB ARBA simplificado cat. ${c.cat}: ${fmt(v)} por mes`;return}
+  const a=A.actividades[+$('rub').value||0],I=num($('ing').value),x=I*a.gral/100,ant=Math.max(x,A.minimo_anticipo);
+  tot.textContent=fmt(ant);sum.textContent=`Alícuota general ${String(a.gral).replace('.',',')}% (código ${a.cod}).`;
+  rows.innerHTML=row('Impuesto determinado',fmt(x),`${fmt(I)} × ${String(a.gral).replace('.',',')}%.`)+row('Anticipo mínimo',fmt(A.minimo_anticipo),'Art. 25 Ley 15.558.')+row('Fuente',A.norma,`<a href="${A.fuente_ley}" target="_blank" rel="noopener" style="color:inherit">Ley Impositiva 2026</a>.`);
+  msg.innerHTML='<div class="warn">A confirmar: '+A.verificar.join(' ')+' Si tus ingresos del año anterior fueron bajos, tu alícuota puede ser menor.</div>';
+  last=`IIBB ARBA anticipo: ${fmt(ant)}`;
+}""")

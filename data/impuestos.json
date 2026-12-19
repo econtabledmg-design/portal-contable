@@ -426,5 +426,136 @@
     "var": 1.5
    }
   ]
+ },
+ "arba": {
+  "norma": "Ley 15.558 (Ley Impositiva 2026 PBA, B.O. 15/12/2025) · Código Fiscal Ley 10.397",
+  "fuente_ley": "https://www.arba.gov.ar/archivos/Publicaciones/leyimpositiva2026.pdf",
+  "simplificado": {
+   "vigencia": "2026-08-01",
+   "fuente": "https://www.arba.gov.ar/IBSimplificado/IBS/",
+   "nota": "Se paga junto con el monotributo (Monotributo Unificado). La categoría es la misma del monotributo.",
+   "categorias": [
+    {
+     "cat": "A",
+     "servicios": 11505,
+     "ventas": 10010
+    },
+    {
+     "cat": "B",
+     "servicios": 18720,
+     "ventas": 16275
+    },
+    {
+     "cat": "C",
+     "servicios": 29260,
+     "ventas": 25450
+    },
+    {
+     "cat": "D",
+     "servicios": 40685,
+     "ventas": 35380
+    },
+    {
+     "cat": "E",
+     "servicios": 53850,
+     "ventas": 46820
+    },
+    {
+     "cat": "F",
+     "servicios": 76250,
+     "ventas": 66300
+    },
+    {
+     "cat": "G",
+     "servicios": 103490,
+     "ventas": 90000
+    },
+    {
+     "cat": "H",
+     "servicios": 179010,
+     "ventas": 155660
+    },
+    {
+     "cat": "I",
+     "servicios": 229420,
+     "ventas": 199505
+    },
+    {
+     "cat": "J",
+     "servicios": 302140,
+     "ventas": 262730
+    },
+    {
+     "cat": "K",
+     "servicios": 420750,
+     "ventas": 365870
+    }
+   ]
+  },
+  "minimo_anticipo": 10967,
+  "verificar": [
+   "Alícuotas por actividad leídas de la tabla del art. 20 (columna general); falta confirmar la columna de cada tramo de ingresos del año anterior."
+  ],
+  "tramos_art20": [
+   1834326000,
+   1222884000,
+   917163000,
+   163364760,
+   47034000,
+   31356000,
+   15286053
+  ],
+  "actividades": [
+   {
+    "cod": "4711",
+    "act": "Comercio minorista (almacenes, supermercados)",
+    "gral": 5
+   },
+   {
+    "cod": "4690",
+    "act": "Comercio mayorista",
+    "gral": 5
+   },
+   {
+    "cod": "6920",
+    "act": "Servicios profesionales (contabilidad, etc.)",
+    "gral": 4.5
+   },
+   {
+    "cod": "6910",
+    "act": "Servicios jurídicos",
+    "gral": 4.5
+   },
+   {
+    "cod": "5610",
+    "act": "Restaurantes y gastronomía",
+    "gral": 4.5
+   },
+   {
+    "cod": "4100",
+    "act": "Construcción de edificios",
+    "gral": 2.5
+   },
+   {
+    "cod": "2815",
+    "act": "Industria manufacturera (general)",
+    "gral": 1.5
+   },
+   {
+    "cod": "4922",
+    "act": "Transporte de cargas",
+    "gral": 1.5
+   },
+   {
+    "cod": "4610",
+    "act": "Intermediación y comisiones",
+    "gral": 8
+   },
+   {
+    "cod": "6810",
+    "act": "Alquiler de inmuebles propios",
+    "gral": 5
+   }
+  ]
  }
 }
