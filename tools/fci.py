@@ -62,6 +62,9 @@ def tipo_fci(tipo, hist):
                       'tna': round(r * 365 / dias * 100, 2), 'tea': round(((1 + r) ** (365 / dias) - 1) * 100, 2),
                       'patrimonio': round(d['patrimonio']), 'vcp': d['vcp']})
     filas.sort(key=lambda x: -x['tna'])
+    if tipo != 'mercadoDinero' and dias < 7:
+        # un solo día de bonos llevado a tasa anual da números engañosos: esperar a juntar historia
+        return {'nombre': TIPOS[tipo], 'fecha': hoy, 'desde': base_f, 'dias': dias, 'fondos': [], 'pendiente': True}
     return {'nombre': TIPOS[tipo], 'fecha': hoy, 'desde': base_f, 'dias': dias, 'fondos': filas}
 
 

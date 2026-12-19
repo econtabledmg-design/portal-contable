@@ -183,7 +183,7 @@ function calc(){
   tipoAnt=t;
   const f=L.find(x=>x.fondo===sel.value)||L[0];
   const M=num($('mon').value),d=Math.max(1,+$('dias').value||30);
-  if(!T||!T.fondos.length){tot.textContent='$ 0';sum.textContent='Todavía no hay datos de este tipo de fondo.';rows.innerHTML='';return}
+  if(!T||!T.fondos.length){tot.textContent='$ 0';sum.textContent=T&&T.pendiente?'Estamos juntando una semana de datos para medir bien los fondos de renta fija. Mientras, mirá los money market.':'Todavía no hay datos de este tipo de fondo.';rows.innerHTML='';msg.innerHTML='';return}
   if(!f){tot.textContent='$ 0';sum.textContent='Ningún fondo coincide con la búsqueda.';rows.innerHTML='';return}
   if(!M){tot.textContent='$ 0';sum.textContent='Cargá el monto.';rows.innerHTML='';return}
   const g=gan(M,f.tea,d);
