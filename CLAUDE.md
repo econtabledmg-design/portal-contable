@@ -63,6 +63,11 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Botón "Consultar mi caso" (plantilla e indemnización): abre un mail a econtabledmg@gmail.com con el cálculo y registra un evento `consulta/<calculadora>` en GoatCounter.
 - El inicio tiene la sección `#servicios`: Ganancias y Bienes Personales, Monotributo, Asesoría financiera.
 
+## SEO y páginas institucionales
+- `tools/faqs.py`: 3 a 5 preguntas frecuentes por calculadora (respuestas ciertas, sin montos que cambien seguido). `tools/seo.py` las inserta al final de `tools/pages.py` como sección visible + JSON-LD FAQPage, también en las páginas a mano (marcadores `<!--faq-->` y `<!--pie-->`, idempotente). Calculadora nueva = sumarle sus preguntas en faqs.py.
+- `tools/seo.py` genera `/sobre-nosotros/`, `/contacto/` y `/privacidad/` (requisito de AdSense; privacidad menciona GoatCounter sin cookies, AdSense, afiliados y Ley 25.326) y los enlaces del pie en todas las páginas.
+- Agente de temporada (tarea programada mensual de Claude, día 1): refuerza títulos, descripciones y preguntas de las calculadoras cuya temporada se acerca (aguinaldo jun/dic, monotributo ene/jul, Ganancias y Bienes Personales mar–jun, vacaciones oct–dic, etc.).
+
 ## Marca
 - Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).
 - Colores: azul #1A4BA8, azul noche #0B2545, naranja #FF6B1A, dorado #B59A76, blanco.
