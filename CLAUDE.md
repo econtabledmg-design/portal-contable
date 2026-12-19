@@ -68,6 +68,9 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - `tools/seo.py` genera `/sobre-nosotros/`, `/contacto/` y `/privacidad/` (requisito de AdSense; privacidad menciona GoatCounter sin cookies, AdSense, afiliados y Ley 25.326) y los enlaces del pie en todas las páginas.
 - Agente de temporada (tarea programada mensual de Claude, día 1): refuerza títulos, descripciones y preguntas de las calculadoras cuya temporada se acerca (aguinaldo jun/dic, monotributo ene/jul, Ganancias y Bienes Personales mar–jun, vacaciones oct–dic, etc.).
 
+## Publicidad
+- AdSense: cuenta del dueño, editor pub-3126743660018702. `ads.txt` en la raíz (no borrar). Los anuncios todavía no están activos: cuando Google apruebe el sitio, reemplazar los bloques "Espacio publicitario" por el código de AdSense.
+
 ## Marca
 - Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).
 - Colores: azul #1A4BA8, azul noche #0B2545, naranja #FF6B1A, dorado #B59A76, blanco.
