@@ -256,3 +256,7 @@ const roGraf=new ResizeObserver(()=>draw());roGraf.observe(document.querySelecto
 
 # Calculadoras financieras (préstamos, hipotecario UVA, plazo fijo)
 import pages_fin  # noqa: E402,F401
+
+
+# Calculadoras impositivas (Ganancias, monotributo, alquileres)
+import pages_imp  # noqa: E402,F401

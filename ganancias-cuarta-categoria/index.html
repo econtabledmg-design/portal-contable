@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Ganancias 2026 para empleados (cuarta categoría) | Estudio DMG</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<meta name="description" content="Calculá cuánto te retienen de Impuesto a las Ganancias por mes sobre tu sueldo en 2026, con las deducciones personales y la escala del art. 94 publicadas por ARCA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0B2545;--ink:#fff;--sky:#A9C8FF;--pink:#FF6B1A;--card:#123160;--line:#28508A;--mute:#b9cde3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:inherit;text-decoration:none}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:64px;height:64px;border-radius:14px;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
+  <nav aria-label="Calculadoras"><a href="../">Inicio</a>
+    <a href="../indemnizacion/">Indemnización</a>
+    <a href="../aguinaldo/">Aguinaldo</a>
+    <a href="../vacaciones/">Vacaciones</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>¿Cuánto Ganancias te descuentan del sueldo?</h1>
+  <p>Estimación de la retención mensual para empleados en relación de dependencia, con las tablas oficiales de ARCA para 2026.</p>
+  <span class="law">Ley de Ganancias arts. 30 y 94 · tablas ARCA 2026</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <div id="conv"></div>
+    <label>Sueldo bruto mensual
+      <input id="sue" inputmode="decimal" value="4500000">
+      <small>Remunerativo, antes de descuentos. Si varía, usá un promedio.</small>
+    </label>
+    <label class="chk"><input type="checkbox" id="sac" checked> Sumar el aguinaldo (dos medios sueldos por año)</label>
+    <label class="chk"><input type="checkbox" id="cony"> Cónyuge o conviviente a cargo (sin ingresos propios por encima del mínimo)</label>
+    <div class="two">
+      <label>Hijos a cargo<input id="hij" type="number" min="0" max="12" value="0"><small>Menores de 18 años.</small></label>
+      <label>Hijos con discapacidad<input id="hin" type="number" min="0" max="12" value="0"><small>Incapacitados para el trabajo.</small></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="mit" checked> Deduzco el 100% de los hijos (si lo comparten los dos padres, destildá: 50% cada uno)</label>
+    <label>Otras deducciones por mes (opcional)
+      <input id="otr" inputmode="decimal" placeholder="Ej.: alquiler, prepaga, servicio doméstico">
+      <small>Las que cargás en SiRADIG, con sus topes.</small>
+    </label>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>Retención mensual estimada</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="pro"><img src="../assets/isotipo.svg" alt="" width="72" height="72"><div><b>¿Tenés dudas con tu caso?</b><span>Estudio DMG · Escribinos y lo vemos</span></div></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Consultar mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Muy pronto vas a poder dejarnos tu consulta desde acá.</p>
+    <p class="note">Resultado orientativo con las tablas oficiales vigentes. No reemplaza el asesoramiento de un profesional sobre tu caso.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Cómo se calcula Ganancias sobre el sueldo</h2>
+  <div class="rl"><div><b>Ganancia neta</b><p>Sueldo bruto del año (con aguinaldo) menos aportes de jubilación, PAMI y obra social (17%) y las deducciones que cargues en SiRADIG.</p></div><div><b>Deducciones personales</b><p>Se restan la ganancia no imponible, la deducción especial para empleados y las cargas de familia (cónyuge e hijos), con los montos que publica ARCA.</p></div><div><b>Escala del art. 94</b><p>Lo que queda paga por tramos: del 5% al 35%. Cada tramo tiene un monto fijo más un porcentaje sobre el excedente.</p></div><div><b>Retención mensual</b><p>El empleador retiene mes a mes sobre los importes acumulados. Acá se estima el impuesto del año y se divide en 12 meses.</p></div></div>
+</div></section>
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/convenio-ui.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+let D=null;
+const pf=n=>'$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d?`${d}/${m}/${y}`:`${m}/${y}`};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mesN=s=>{const[y,m]=s.split('-');return MESES[+m-1]+' '+y};
+fetch('../data/impuestos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;if(typeof init==='function')init();calc()}).catch(()=>{$('sum').textContent='No se pudieron cargar las tablas oficiales. Probá recargar la página.'});
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  if(!D){tot.textContent='$ 0';sum.textContent='Cargando las tablas de ARCA...';rows.innerHTML='';return}
+  const G=D.ganancias,T=G.anual,d=T.deducciones;
+  const S=num($('sue').value),sac=$('sac').checked,c=$('cony').checked,h=Math.max(0,+$('hij').value||0),hi=Math.max(0,+$('hin').value||0),fh=$('mit').checked?1:.5,O=num($('otr').value)*12;
+  if(!S){tot.textContent='$ 0';sum.textContent='Cargá tu sueldo bruto.';rows.innerHTML='';return}
+  const bruto=S*(sac?13:12),ap=bruto*.17,neta=Math.max(0,bruto-ap-O);
+  const fam=(c?d.conyuge:0)+h*d.hijo*fh+hi*d.hijo_incapacitado*fh;
+  const ded=d.gni+d.especial_empleado+fam;
+  const imp=Math.max(0,neta-ded);
+  let tr=T.escala[0];for(const e of T.escala){if(imp>e[0])tr=e}
+  const anual=imp>0?tr[2]+(imp-tr[0])*tr[3]/100:0,mes=anual/12;
+  tot.textContent=fmt(mes);
+  sum.textContent=anual>0?`Impuesto anual estimado ${fmt(anual)} · ${(anual/bruto*100).toLocaleString('es-AR',{maximumFractionDigits:1})}% de tu sueldo bruto.`:'Con estos datos no te corresponde retención de Ganancias.';
+  let r=row('Sueldo bruto anual',fmt(bruto),sac?'12 sueldos + aguinaldo.':'12 sueldos, sin aguinaldo.')
+   +row('Aportes (17%)','− '+fmt(ap),'Jubilación 11%, PAMI 3% y obra social 3%. No se aplica el tope de la base de aportes.')
+   +(O?row('Otras deducciones','− '+fmt(O),'Lo que cargaste por mes × 12.'):'')
+   +row('Ganancia no imponible','− '+fmt(d.gni),'Art. 30 inc. a).')
+   +row('Deducción especial empleados','− '+fmt(d.especial_empleado),'Art. 30 inc. c) apartado 2.')
+   +(fam?row('Cargas de familia','− '+fmt(fam),`${c?'Cónyuge. ':''}${h?h+' hijo(s). ':''}${hi?hi+' hijo(s) con discapacidad. ':''}${fh<1?'Hijos al 50%.':''}`):'')
+   +row('Ganancia sujeta a impuesto',fmt(imp),'Lo que queda después de restar todo.');
+  if(anual>0)r+=row('Tramo de la escala',tr[3]+'%',`${fmt(tr[2])} fijos + ${tr[3]}% sobre lo que excede ${fmt(tr[0])}.`)+row('Impuesto anual',fmt(anual),'Dividido en 12 meses: '+fmt(mes)+'.');
+  r+=row('Tablas usadas',T.titulo,`${G.norma}. <a href="${T.fuente_deducciones}" target="_blank" rel="noopener" style="color:inherit">Deducciones</a> · <a href="${T.fuente_escala}" target="_blank" rel="noopener" style="color:inherit">Escala</a> (ARCA).`);
+  rows.innerHTML=r;
+  msg.innerHTML='<div class="warn">La retención real varía mes a mes: el empleador calcula sobre importes acumulados y en junio y diciembre suma el aguinaldo. Si tu sueldo supera el tope de la base de aportes, los aportes reales son menores y el impuesto un poco mayor.</div>';
+  last=`Ganancias 2026 (estimado)\nSueldo bruto: ${fmt(S)}\nRetención mensual: ${fmt(mes)}\nImpuesto anual: ${fmt(anual)}\nResultado orientativo.`;
+}
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+window.initConvenio&&initConvenio({sueldo:'sue'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+<script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

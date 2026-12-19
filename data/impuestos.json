@@ -1,0 +1,430 @@
+{
+ "actualizado": "2026-12-18",
+ "nota": "Valores tomados de fuentes oficiales (ARCA, INDEC). Los mantiene el agente impositivo de Estudio DMG.",
+ "ganancias": {
+  "norma": "Ley de Impuesto a las Ganancias (t.o. 2019) arts. 30 y 94, actualizados por IPC (Ley 27.743) · RG ARCA 4003",
+  "periodo": "Año fiscal 2026",
+  "vigencia": "2026-07-01",
+  "anual": {
+   "titulo": "Liquidación anual y final 2026",
+   "deducciones": {
+    "gni": 6019671.36,
+    "conyuge": 5669323.06,
+    "hijo": 2859060.31,
+    "hijo_incapacitado": 5718120.6,
+    "especial_autonomo": 21068849.78,
+    "especial_nuevos": 24078685.46,
+    "especial_empleado": 28894422.56
+   },
+   "escala": [
+    [
+     0,
+     2336953.69,
+     0,
+     5
+    ],
+    [
+     2336953.69,
+     4673907.36,
+     116847.68,
+     9
+    ],
+    [
+     4673907.36,
+     7010861.05,
+     327173.52,
+     12
+    ],
+    [
+     7010861.05,
+     10516291.59,
+     607607.96,
+     15
+    ],
+    [
+     10516291.59,
+     21032583.18,
+     1133422.54,
+     19
+    ],
+    [
+     21032583.18,
+     31548874.77,
+     3131517.94,
+     23
+    ],
+    [
+     31548874.77,
+     47323312.16,
+     5550265.01,
+     27
+    ],
+    [
+     47323312.16,
+     70984968.25,
+     9809363.1,
+     31
+    ],
+    [
+     70984968.25,
+     null,
+     17144476.49,
+     35
+    ]
+   ],
+   "fuente_deducciones": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/deducciones/documentos/Deducciones-personales-art-30-liq-anual-2026.pdf",
+   "fuente_escala": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/declaracion-jurada/documentos/Tabla-Art-94-LIG-liquidacion-anual-y-final-2026.pdf"
+  },
+  "mensual": {
+   "titulo": "Importe mensual del segundo semestre 2026 (diferencia entre los acumulados de diciembre y noviembre)",
+   "deducciones": {
+    "gni": 501639.28,
+    "conyuge": 472443.59,
+    "hijo": 238255.03,
+    "hijo_incapacitado": 476510.05,
+    "especial_autonomo": 1755737.48,
+    "especial_nuevos": 2006557.13,
+    "especial_empleado": 2407868.55
+   }
+  },
+  "acumulado_diciembre": {
+   "titulo": "Retención julio a diciembre 2026: importes acumulados a diciembre",
+   "deducciones": {
+    "gni": 5585736.93,
+    "conyuge": 5260643.86,
+    "hijo": 2652961.9,
+    "hijo_incapacitado": 5305923.78,
+    "especial_autonomo": 19550079.27,
+    "especial_nuevos": 22342947.74,
+    "especial_empleado": 26811537.29
+   },
+   "escala": [
+    [
+     0,
+     2168491.89,
+     0,
+     5
+    ],
+    [
+     2168491.89,
+     4336983.77,
+     108424.59,
+     9
+    ],
+    [
+     4336983.77,
+     6505475.65,
+     303588.86,
+     12
+    ],
+    [
+     6505475.65,
+     9758213.49,
+     563807.89,
+     15
+    ],
+    [
+     9758213.49,
+     19516426.99,
+     1051718.57,
+     19
+    ],
+    [
+     19516426.99,
+     29274640.48,
+     2905779.13,
+     23
+    ],
+    [
+     29274640.48,
+     43911960.73,
+     5150168.23,
+     27
+    ],
+    [
+     43911960.73,
+     65867941.1,
+     9102244.7,
+     31
+    ],
+    [
+     65867941.1,
+     null,
+     15908598.62,
+     35
+    ]
+   ],
+   "fuente_deducciones": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/deducciones/documentos/Deducciones-personales-art-30-jul-dic-2026.pdf",
+   "fuente_escala": "https://www.arca.gob.ar/gananciasYBienes/ganancias/personas-humanas-sucesiones-indivisas/declaracion-jurada/documentos/Tabla-Art-94-LIG-per-jul-a-dic-2026.pdf"
+  },
+  "nota_escala": "Cada tramo: [más de, hasta (null = en adelante), monto fijo, % sobre el excedente]."
+ },
+ "monotributo": {
+  "norma": "Ley 24.977 (Anexo), con la reforma de la Ley 27.743 · montos actualizados por IPC cada semestre",
+  "vigencia": "2026-08-01",
+  "vigencia_hasta": "2027-01-31",
+  "fuente": "https://www.arca.gob.ar/monotributo/categorias.asp",
+  "nota": "Superficie en m², energía en kWh anuales. El parámetro de superficie no rige en localidades de hasta 40.000 habitantes.",
+  "categorias": [
+   {
+    "cat": "A",
+    "ingresos": 12009410.45,
+    "superficie": 30,
+    "energia": 3330,
+    "alquileres": 2792886.15,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 5585.77,
+    "impuesto_ventas": 5585.77,
+    "sipa": 18246.86,
+    "obra_social": 25694.55,
+    "total_servicios": 49527.18,
+    "total_ventas": 49527.18
+   },
+   {
+    "cat": "B",
+    "ingresos": 17595182.74,
+    "superficie": 45,
+    "energia": 5000,
+    "alquileres": 2792886.15,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 10612.98,
+    "impuesto_ventas": 10612.98,
+    "sipa": 20071.55,
+    "obra_social": 25694.55,
+    "total_servicios": 56379.08,
+    "total_ventas": 56379.08
+   },
+   {
+    "cat": "C",
+    "ingresos": 24670494.31,
+    "superficie": 60,
+    "energia": 6700,
+    "alquileres": 3816944.41,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 18246.86,
+    "impuesto_ventas": 16757.32,
+    "sipa": 22078.71,
+    "obra_social": 25694.55,
+    "total_servicios": 66020.12,
+    "total_ventas": 64530.58
+   },
+   {
+    "cat": "D",
+    "ingresos": 30628651.43,
+    "superficie": 85,
+    "energia": 10000,
+    "alquileres": 3816944.41,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 29790.79,
+    "impuesto_ventas": 27742.67,
+    "sipa": 24286.58,
+    "obra_social": 30535.56,
+    "total_servicios": 84612.93,
+    "total_ventas": 82564.81
+   },
+   {
+    "cat": "E",
+    "ingresos": 36028231.33,
+    "superficie": 110,
+    "energia": 13000,
+    "alquileres": 4841002.66,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 55857.73,
+    "impuesto_ventas": 44313.79,
+    "sipa": 26715.24,
+    "obra_social": 37238.48,
+    "total_servicios": 119811.45,
+    "total_ventas": 108267.51
+   },
+   {
+    "cat": "F",
+    "ingresos": 45151659.41,
+    "superficie": 150,
+    "energia": 16500,
+    "alquileres": 4841002.66,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 78573.2,
+    "impuesto_ventas": 57719.64,
+    "sipa": 29386.76,
+    "obra_social": 42824.25,
+    "total_servicios": 150784.21,
+    "total_ventas": 129930.65
+   },
+   {
+    "cat": "G",
+    "ingresos": 53995798.87,
+    "superficie": 200,
+    "energia": 20000,
+    "alquileres": 5771964.69,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 142995.76,
+    "impuesto_ventas": 71497.87,
+    "sipa": 41141.46,
+    "obra_social": 46175.72,
+    "total_servicios": 230312.94,
+    "total_ventas": 158815.05
+   },
+   {
+    "cat": "H",
+    "ingresos": 81924660.37,
+    "superficie": 200,
+    "energia": 20000,
+    "alquileres": 8378658.45,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 409623.31,
+    "impuesto_ventas": 204811.64,
+    "sipa": 57598.04,
+    "obra_social": 55485.33,
+    "total_servicios": 522706.68,
+    "total_ventas": 317895.01
+   },
+   {
+    "cat": "I",
+    "ingresos": 91699761.9,
+    "superficie": 200,
+    "energia": 20000,
+    "alquileres": 8378658.45,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 814591.79,
+    "impuesto_ventas": 325836.71,
+    "sipa": 80637.26,
+    "obra_social": 68518.81,
+    "total_servicios": 963747.86,
+    "total_ventas": 474992.78
+   },
+   {
+    "cat": "J",
+    "ingresos": 105012519.2,
+    "superficie": 200,
+    "energia": 20000,
+    "alquileres": 8378658.45,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 977510.14,
+    "impuesto_ventas": 391004.07,
+    "sipa": 112892.16,
+    "obra_social": 76897.46,
+    "total_servicios": 1167299.76,
+    "total_ventas": 580793.69
+   },
+   {
+    "cat": "K",
+    "ingresos": 126610838.75,
+    "superficie": 200,
+    "energia": 20000,
+    "alquileres": 8378658.45,
+    "precio_unitario": 716840.77,
+    "impuesto_servicios": 1368514.2,
+    "impuesto_ventas": 456171.4,
+    "sipa": 158049.02,
+    "obra_social": 87882.82,
+    "total_servicios": 1614446.04,
+    "total_ventas": 702103.24
+   }
+  ]
+ },
+ "alquileres": {
+  "norma": "IPC nacional, nivel general (INDEC) · contratos según art. 1199 del Código Civil y Comercial (DNU 70/2023)",
+  "fuente": "https://www.indec.gob.ar/indec/web/Nivel3-Tema-3-5",
+  "fuente_ultimo": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_12_26B18011914A.pdf",
+  "publicado": "2026-12-15",
+  "ultimo_mes": "2026-11",
+  "ipc": [
+   {
+    "mes": "2024-12",
+    "var": 2.7
+   },
+   {
+    "mes": "2025-01",
+    "var": 2.2
+   },
+   {
+    "mes": "2025-02",
+    "var": 2.4
+   },
+   {
+    "mes": "2025-03",
+    "var": 3.7
+   },
+   {
+    "mes": "2025-04",
+    "var": 2.8
+   },
+   {
+    "mes": "2025-05",
+    "var": 1.5
+   },
+   {
+    "mes": "2025-06",
+    "var": 1.6
+   },
+   {
+    "mes": "2025-07",
+    "var": 1.9
+   },
+   {
+    "mes": "2025-08",
+    "var": 1.9
+   },
+   {
+    "mes": "2025-09",
+    "var": 2.1
+   },
+   {
+    "mes": "2025-10",
+    "var": 2.3
+   },
+   {
+    "mes": "2025-11",
+    "var": 2.5
+   },
+   {
+    "mes": "2025-12",
+    "var": 2.8
+   },
+   {
+    "mes": "2026-01",
+    "var": 2.9
+   },
+   {
+    "mes": "2026-02",
+    "var": 2.9
+   },
+   {
+    "mes": "2026-03",
+    "var": 3.4
+   },
+   {
+    "mes": "2026-04",
+    "var": 2.6
+   },
+   {
+    "mes": "2026-05",
+    "var": 2.1
+   },
+   {
+    "mes": "2026-06",
+    "var": 1.9
+   },
+   {
+    "mes": "2026-07",
+    "var": 2.1
+   },
+   {
+    "mes": "2026-08",
+    "var": 1.7
+   },
+   {
+    "mes": "2026-09",
+    "var": 1.9
+   },
+   {
+    "mes": "2026-10",
+    "var": 2.2
+   },
+   {
+    "mes": "2026-11",
+    "var": 1.5
+   }
+  ]
+ }
+}
