@@ -96,6 +96,26 @@ footer{border-top:1px solid var(--line);padding:16px 0 28px;font-size:13px;color
   </section>
   <section class="card"><h2>Agentes</h2><div id="ag"></div></section>
 </section>
+<style>
+.hon select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
+.hon .fl{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.hon .big{font-size:clamp(30px,6vw,44px);font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.hon details{margin-top:12px}.hon summary{cursor:pointer;color:var(--sky);padding:6px 0}
+.hon table{width:100%;border-collapse:collapse;font-size:14px}.hon td,.hon th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.hon td:first-child,.hon th:first-child{text-align:left}.hon th{color:var(--mute);font-weight:600}.hon .gr td{color:var(--gold);font-weight:600;text-align:left;padding-top:14px}
+</style>
+<section class="wrap" style="padding-bottom:16px"><section class="card hon" id="honor"><h2>Calculadora de honorarios (CPCE Provincia de Buenos Aires)</h2>
+  <p class="note" id="hmod">Cargando valor del módulo…</p>
+  <div class="fl">
+    <label>Trabajo<select id="htar"></select></label>
+    <label>Complejidad<select id="hcom"><option value="0">Alta</option><option value="1" selected>Media</option><option value="2">Baja</option></select></label>
+    <label id="hcw">Cantidad<input id="hcan" type="number" min="1" value="1"></label>
+    <label>Mi recargo sobre el mínimo (%)<input id="hrec" inputmode="decimal" placeholder="0"></label>
+  </div>
+  <div id="hres"></div>
+  <details><summary>Ver todo el tarifario actualizado</summary><div id="htab"></div></details>
+  <p class="note">Honorarios mínimos sugeridos de la Res. CD 3331 expresados en módulos × valor del módulo vigente. Tu recargo se guarda solo en este celular, no se publica.</p>
+</section></section>
 <footer><div class="wrap">Panel privado de Estudio DMG. No aparece en Google.</div></footer>
 
 <script>
@@ -165,6 +185,34 @@ function ingresos(){
     ['Agente de temporada (SEO)','Día 1 de cada mes',null,'Refuerza títulos y preguntas de las calculadoras que entran en temporada (aguinaldo, recategorización, Ganancias...).']];
   $('ag').innerHTML=ag.map(([n,h,ok,d])=>`<div class="row"><span><b>${n}</b><br><small class="note">${h} · ${esc(d)}</small></span><b class="${ok===false?'bad':'ok'}">${ok===null?'Programado':ok?'OK':'Revisar'}</b></div>`).join('');
   ingresos();
+})();
+
+// ---- calculadora de honorarios CPCE PBA
+(async()=>{
+  const H=await load('honorarios.json');if(!H){$('hmod').textContent='No se pudo cargar el tarifario.';return}
+  const P=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+  const T=H.tareas,grupos=[...new Set(T.map(t=>t.g))];
+  $('hmod').innerHTML=`Valor del módulo: <b>${P(H.modulo)}</b> desde el ${H.vigencia.split('-').reverse().join('/')} · Valor hora profesional: <b>${P(H.modulo*H.hora_modulos)}</b> (${H.hora_modulos} módulos). <a href="${esc(H.fuente_modulo)}" target="_blank" rel="noopener" style="color:var(--sky)">Fuente</a>`;
+  $('htar').innerHTML=grupos.map(g=>`<optgroup label="${esc(g)}">`+T.map((t,i)=>t.g===g?`<option value="${i}">${esc(t.n)}</option>`:'').join('')+'</optgroup>').join('');
+  try{$('hrec').value=localStorage.getItem('dmg_recargo')||''}catch(e){}
+  const mods=(t,c)=>{let m=t.m[c];if(m==null)m=t.m.find(x=>x!=null);return m};
+  function calc(){
+    const t=T[+$('htar').value],c=+$('hcom').value,can=Math.max(1,+$('hcan').value||1),rec=num($('hrec').value)/100;
+    try{localStorage.setItem('dmg_recargo',$('hrec').value)}catch(e){}
+    $('hcw').firstChild.textContent=t.emp?'Cantidad de empleados':'Cantidad';
+    const sinC=t.m[c]==null;let m=mods(t,c)*can,extra='';
+    if(t.emp&&m<t.base){extra=`Se aplica la base mínima del rango: ${t.base} módulos.`;m=t.base}
+    const min=m*H.modulo,tot=min*(1+rec);
+    $('hres').innerHTML=`<div class="note">${esc(t.g)} · ${esc(t.u)}</div><div class="big">${P(tot)}</div>`
+      +`<div class="row"><span>Módulos</span><b>${m.toLocaleString('es-AR')}</b></div>`
+      +`<div class="row"><span>Honorario mínimo sugerido</span><b>${P(min)}</b></div>`
+      +(rec?`<div class="row"><span>Con tu recargo (${$('hrec').value}%)</span><b>${P(tot)}</b></div>`:'')
+      +(sinC?`<div class="row"><span>Atención</span><b>Esta tarea no tiene esa complejidad</b></div>`:'')
+      +(extra||t.nota?`<p class="note">${esc(extra||'')} ${esc(t.nota||'')}</p>`:'');
+  }
+  ['htar','hcom','hcan','hrec'].forEach(i=>$(i).addEventListener('input',calc));
+  calc();
+  $('htab').innerHTML='<table><tr><th>Trabajo</th><th>Alta</th><th>Media</th><th>Baja</th></tr>'+grupos.map(g=>`<tr class="gr"><td colspan="4">${esc(g)}</td></tr>`+T.filter(t=>t.g===g).map(t=>`<tr><td>${esc(t.n)}</td>${t.m.map(x=>`<td>${x==null?'—':P(x*H.modulo)}</td>`).join('')}</tr>`).join('')).join('')+'</table>';
 })();
 }
 </script>

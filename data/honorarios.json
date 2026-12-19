@@ -1,0 +1,640 @@
+{
+ "fuente": "CPCE Provincia de Buenos Aires · Honorarios Mínimos (H.M.) para el Contador Público, Res. CD 3331 (2009)",
+ "modulo": 3993.0,
+ "vigencia": "2026-12-01",
+ "fuente_modulo": "https://www.cpba.com.ar/historia/item/772-valores-actuales",
+ "hora_modulos": 20,
+ "nota": "Honorarios mínimos sugeridos. La complejidad la define el profesional según las pautas de la resolución.",
+ "tareas": [
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "Ingresos Brutos Provincia de Buenos Aires",
+   "m": [
+    50,
+    30,
+    20
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "Ingresos Brutos Convenio Multilateral",
+   "m": [
+    65,
+    35,
+    30
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "IVA",
+   "m": [
+    55,
+    40,
+    25
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "SICORE",
+   "m": [
+    85,
+    50,
+    35
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "Retenciones y percepciones ARBA",
+   "m": [
+    65,
+    40,
+    30
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "CITI",
+   "m": [
+    50,
+    45,
+    25
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones mensuales (asesoramiento permanente)",
+   "n": "Municipalidad: Seguridad e Higiene y otros",
+   "m": [
+    20,
+    12,
+    5
+   ],
+   "u": "por mes"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Ingresos Brutos Provincia de Buenos Aires",
+   "m": [
+    80,
+    60,
+    40
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Ingresos Brutos Convenio Multilateral",
+   "m": [
+    175,
+    90,
+    50
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Ganancias personas jurídicas",
+   "m": [
+    400,
+    225,
+    135
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Ganancia Mínima Presunta",
+   "m": [
+    125,
+    65,
+    35
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Bienes Personales acciones y participaciones",
+   "m": [
+    130,
+    90,
+    55
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Ganancias personas humanas",
+   "m": [
+    335,
+    190,
+    115
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Bienes Personales",
+   "m": [
+    110,
+    65,
+    45
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Impuestos: liquidaciones anuales (asesoramiento permanente)",
+   "n": "Resolución General DGI 4120",
+   "m": [
+    null,
+    null,
+    35
+   ],
+   "u": "por año"
+  },
+  {
+   "g": "Monotributo",
+   "n": "Categorización o recategorización",
+   "m": [
+    20,
+    20,
+    20
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Impuestos: asesoramiento aislado (mínimos)",
+   "n": "DDJJ mensual de un período",
+   "m": [
+    65,
+    65,
+    65
+   ],
+   "u": "por DDJJ",
+   "nota": "Se cobra el mayor entre esto y el honorario de asesoramiento permanente."
+  },
+  {
+   "g": "Impuestos: asesoramiento aislado (mínimos)",
+   "n": "DDJJ mensual del mismo impuesto, varios períodos",
+   "m": [
+    35,
+    35,
+    35
+   ],
+   "u": "por DDJJ",
+   "nota": "Se cobra el mayor entre esto y el honorario de asesoramiento permanente."
+  },
+  {
+   "g": "Impuestos: asesoramiento aislado (mínimos)",
+   "n": "DDJJ anual",
+   "m": [
+    65,
+    65,
+    65
+   ],
+   "u": "por DDJJ",
+   "nota": "Se cobra el mayor entre esto y el honorario de asesoramiento permanente."
+  },
+  {
+   "g": "Impuestos: otros trámites",
+   "n": "Inscripciones (altas o bajas) en organismos y habilitaciones municipales",
+   "m": [
+    90,
+    70,
+    30
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Impuestos: otros trámites",
+   "n": "Moratorias y planes de pago (por impuesto, hasta 5 períodos)",
+   "m": [
+    85,
+    65,
+    40
+   ],
+   "u": "por plan"
+  },
+  {
+   "g": "Impuestos: otros trámites",
+   "n": "Inspecciones (base mínima)",
+   "m": [
+    110,
+    110,
+    110
+   ],
+   "u": "base",
+   "nota": "Más el tiempo según valor hora."
+  },
+  {
+   "g": "Impuestos: otros trámites",
+   "n": "Recursos y Tribunal Fiscal (base mínima)",
+   "m": [
+    100,
+    100,
+    100
+   ],
+   "u": "base",
+   "nota": "Más el tiempo según valor hora."
+  },
+  {
+   "g": "Sueldos y cargas sociales (por empleado, por mes)",
+   "n": "1 a 5 empleados",
+   "m": [
+    22,
+    14,
+    8
+   ],
+   "u": "por empleado",
+   "base": 35,
+   "emp": true
+  },
+  {
+   "g": "Sueldos y cargas sociales (por empleado, por mes)",
+   "n": "6 a 10 empleados",
+   "m": [
+    19,
+    11,
+    7
+   ],
+   "u": "por empleado",
+   "base": 45,
+   "emp": true
+  },
+  {
+   "g": "Sueldos y cargas sociales (por empleado, por mes)",
+   "n": "11 a 20 empleados",
+   "m": [
+    17,
+    10,
+    6
+   ],
+   "u": "por empleado",
+   "base": 85,
+   "emp": true
+  },
+  {
+   "g": "Sueldos y cargas sociales (por empleado, por mes)",
+   "n": "21 a 50 empleados",
+   "m": [
+    15,
+    9,
+    5
+   ],
+   "u": "por empleado",
+   "base": 125,
+   "emp": true
+  },
+  {
+   "g": "Sueldos y cargas sociales (por empleado, por mes)",
+   "n": "51 a 100 empleados",
+   "m": [
+    14,
+    8,
+    3
+   ],
+   "u": "por empleado",
+   "base": 230,
+   "emp": true
+  },
+  {
+   "g": "Sueldos y cargas sociales (por empleado, por mes)",
+   "n": "Más de 100 empleados",
+   "m": [
+    12,
+    6,
+    2
+   ],
+   "u": "por empleado",
+   "base": 345,
+   "emp": true
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Alta como empleador (ARCA, Trabajo, sindicato, obra social)",
+   "m": [
+    70,
+    70,
+    70
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Alta o baja de empleado",
+   "m": [
+    20,
+    20,
+    20
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Reintegro de asignaciones familiares",
+   "m": [
+    30,
+    30,
+    30
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Recategorización anual de autónomos",
+   "m": [
+    25,
+    25,
+    25
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Liquidación de aportes de autónomos",
+   "m": [
+    25,
+    25,
+    25
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Rúbrica de libros (Ministerio de Trabajo PBA)",
+   "m": [
+    25,
+    25,
+    25
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Laboral y previsional: trámites",
+   "n": "Inspecciones y requerimientos laborales (base mínima)",
+   "m": [
+    100,
+    100,
+    100
+   ],
+   "u": "base",
+   "nota": "Más el tiempo según valor hora."
+  },
+  {
+   "g": "Societario",
+   "n": "Constitución: relevamiento y redacción del contrato",
+   "m": [
+    1000,
+    500,
+    250
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Constitución: inscripción",
+   "m": [
+    240,
+    120,
+    60
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Transformación, escisión o fusión: actas, contratos e información contable",
+   "m": [
+    1500,
+    700,
+    null
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Transformación, escisión o fusión: inscripción",
+   "m": [
+    300,
+    150,
+    null
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Disolución y reconducción",
+   "m": [
+    500,
+    250,
+    null
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Disolución y liquidación",
+   "m": [
+    1500,
+    700,
+    null
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Aumento de capital",
+   "m": [
+    700,
+    500,
+    null
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Societario",
+   "n": "Reducción de capital",
+   "m": [
+    1100,
+    700,
+    null
+   ],
+   "u": "por trámite"
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Estados contables mensuales",
+   "m": [
+    300,
+    200,
+    100
+   ],
+   "u": "por presentación",
+   "nota": "No incluye el informe de auditoría."
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Estados contables anuales",
+   "m": [
+    650,
+    400,
+    250
+   ],
+   "u": "por presentación",
+   "nota": "No incluye el informe de auditoría."
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Organización administrativo-contable y financiera",
+   "m": [
+    1100,
+    1100,
+    1100
+   ],
+   "u": "por trabajo"
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Sistemas de información económico-financiera",
+   "m": [
+    900,
+    900,
+    900
+   ],
+   "u": "por trabajo"
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Sistemas de costos",
+   "m": [
+    800,
+    800,
+    800
+   ],
+   "u": "por trabajo"
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Presupuestos e información proyectada",
+   "m": [
+    400,
+    400,
+    400
+   ],
+   "u": "por trabajo"
+  },
+  {
+   "g": "Administrativo y contable",
+   "n": "Implementación de sistemas de procesamiento de datos",
+   "m": [
+    800,
+    800,
+    800
+   ],
+   "u": "por trabajo"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Certificación profesional sin honorario específico",
+   "m": [
+    30,
+    30,
+    30
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Certificación de aportes para capital inicial",
+   "m": [
+    30,
+    30,
+    30
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Certificación de folio y último asiento",
+   "m": [
+    30,
+    30,
+    30
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Informe para fines fiscales",
+   "m": [
+    30,
+    30,
+    30
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Dictamen sobre estado patrimonial especial (transformación, reconducción)",
+   "m": [
+    150,
+    150,
+    150
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Manifestación de bienes / responsabilidad patrimonial",
+   "m": [
+    150,
+    150,
+    150
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Certificación de estados contables",
+   "m": [
+    150,
+    150,
+    150
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Informe técnico para prescindir de formalidades (art. 53 C. Com.)",
+   "m": [
+    150,
+    150,
+    150
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Revisión de estados proyectados",
+   "m": [
+    300,
+    300,
+    300
+   ],
+   "u": "por informe"
+  },
+  {
+   "g": "Certificaciones e informes (Ley 10.620)",
+   "n": "Otros servicios de auditoría",
+   "m": [
+    300,
+    300,
+    300
+   ],
+   "u": "por informe"
+  }
+ ]
+}

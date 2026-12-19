@@ -79,6 +79,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 
 ## Panel y visitas
 - `dashboard/` es el panel privado (noindex, fuera del menú y del sitemap): calculadoras publicadas, visitas, origen, páginas más vistas, ingresos estimados y estado de los agentes. Lee `data/sitio.json`, `data/visitas.json` y `data/estado.json`.
+- Calculadora de honorarios (solo en el panel, no en la web pública): `data/honorarios.json` con las tareas y módulos de la Res. CD 3331 del CPCE Provincia de Buenos Aires (PDF que aportó el dueño) y el valor del módulo vigente (`modulo`, `vigencia`, de https://www.cpba.com.ar/historia/item/772-valores-actuales). Honorario = módulos × valor del módulo; sueldos con base mínima por rango; el recargo propio del dueño se guarda solo en su navegador (localStorage). El valor del módulo lo actualiza el agente impositivo.
 - Visitas: GoatCounter, cuenta `estudiodmg` (https://estudiodmg.goatcounter.com). El script de conteo está en todas las páginas públicas (plantilla y páginas a mano). `tools/sitio_y_visitas.py` lee la API de GoatCounter con el secreto de GitHub `GOATCOUNTER_TOKEN` (permiso "Read statistics").
 
 ## Diseño y barra de cotizaciones
