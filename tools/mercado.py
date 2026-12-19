@@ -31,23 +31,27 @@ items, errores = [], []
 
 
 def add(id_, nombre, valor, var=None, fmt='peso', fecha=None, fuente=''):
+    """var: si viene dada (ej. inflación) se usa tal cual; si no, variación contra el cierre del día anterior."""
     if valor is None:
         if id_ in prev:
             items.append(prev[id_])
         else:
             errores.append(id_)
         return
-    items.append({'id': id_, 'n': nombre, 'v': round(float(valor), 2), 'var': None if var is None else round(var, 2),
-                  'fmt': fmt, 'f': fecha, 'src': fuente})
+    valor = round(float(valor), 2)
+    p = prev.get(id_) or {}
+    dia = (fecha or '')[:10]
+    ayer = p.get('ayer')
+    if p and (p.get('f') or '')[:10] and (p.get('f') or '')[:10] != dia:
+        ayer = p.get('v')          # cambió el día: el último valor previo pasa a ser el cierre de referencia
+    if var is None and ayer:
+        var = (valor / ayer - 1) * 100
+    items.append({'id': id_, 'n': nombre, 'v': valor, 'var': None if var is None else round(var, 2),
+                  'ayer': ayer, 'fmt': fmt, 'f': fecha, 'src': fuente})
 
 
 def variacion(id_, nuevo):
-    p = prev.get(id_)
-    if not p or not p.get('v') or nuevo is None:
-        return p.get('var') if p else None
-    if abs(p['v'] - nuevo) < 1e-9:
-        return p.get('var')
-    return (nuevo / p['v'] - 1) * 100
+    return None
 
 
 # Dólares (venta)
