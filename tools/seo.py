@@ -9,6 +9,7 @@ from faqs import FAQS
 
 SITE = 'https://calculosclaros.com.ar/'
 MAIL = 'econtabledmg@gmail.com'
+ADS = '<!--ads--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3126743660018702" crossorigin="anonymous"></script><!--/ads-->'
 GC = '<script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 
 CSS_FAQ = ('<style>.faq{border-top:1px solid var(--line);padding:30px 0 34px}.faq h2{font-weight:300;font-size:clamp(24px,4vw,34px);margin:0 0 14px}'
@@ -40,6 +41,8 @@ def inject(path, slug, prefix):
     s = open(path, encoding='utf-8').read()
     s = re.sub(r'<!--faq-->.*?<!--/faq-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--pie-->.*?<!--/pie-->', '', s, flags=re.S)
+    s = re.sub(r'<!--ads-->.*?<!--/ads-->', '', s, flags=re.S)
+    s = s.replace('</head>', ADS + '</head>', 1)
     s = s.replace('<footer>', faq_block(slug) + '<footer>', 1)
     s = re.sub(r'(<footer><div class="wrap">)(.*?)(</div></footer>)', lambda m: m.group(1) + m.group(2) + pie(prefix) + m.group(3), s, count=1, flags=re.S)
     if 'class="pie"' in s and '.pie{' not in s:
@@ -50,7 +53,7 @@ def inject(path, slug, prefix):
 PAGINA = '''<!doctype html>
 <html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} | Estudio DMG</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{url}"><link rel="icon" href="../assets/isotipo.svg">
+<link rel="canonical" href="{url}">{ads}<link rel="icon" href="../assets/isotipo.svg">
 <style>
 :root{{--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82}}
 *{{box-sizing:border-box}}body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}}
@@ -109,7 +112,7 @@ def legales():
     for slug, (t, d, c) in LEGALES.items():
         os.makedirs(slug, exist_ok=True)
         open(f'{slug}/index.html', 'w', encoding='utf-8').write(
-            PAGINA.format(titulo=t, desc=d, url=SITE + slug + '/', cuerpo=c, pie=pie('../'), gc=GC))
+            PAGINA.format(ads=ADS, titulo=t, desc=d, url=SITE + slug + '/', cuerpo=c, pie=pie('../'), gc=GC))
 
 
 def inject_all():
