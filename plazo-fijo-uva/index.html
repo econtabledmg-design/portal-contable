@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de plazo fijo UVA 2026: cuánto ganás y si conviene | Estudio DMG</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<meta name="description" content="Simulá un plazo fijo UVA o UVA precancelable con las tasas de cada banco informadas al BCRA y la inflación que esperás. Comparalo con el plazo fijo tradicional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:inherit;text-decoration:none}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:64px;height:64px;border-radius:14px;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
+.topes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}.topes h3{margin:0 0 4px;font-size:17px}.topes>p{margin:0 0 10px;color:var(--mute);font-size:14px}.topes ul{list-style:none;margin:0;padding:0}.topes li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}.topes li b{font-size:14px}.topes li span{font-weight:700;color:var(--sky);white-space:nowrap}.topes li em{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--mute)}.topes .cta2{margin:12px 0 10px;font-size:14px}.topes .pri{width:100%}.topes small{display:block;margin-top:10px;color:var(--mute);font-size:12px}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
+  <nav aria-label="Calculadoras"><a href="../">Inicio</a>
+    <a href="../#laborales">Laborales</a>
+    <a href="../#impuestos">Impuestos</a>
+    <a class="on" href="../#finanzas">Finanzas</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>¿Conviene un plazo fijo UVA?</h1>
+  <p>Te ajusta por inflación (UVA) y además paga una tasa fija. Simulalo con las tasas de los bancos y comparalo con el plazo fijo común.</p>
+  <span class="law">Plazos fijos en UVA · BCRA (mínimo 90 días) · tasas del Régimen de Transparencia</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <label>Monto<input id="mon" inputmode="decimal" value="1000000"></label>
+    <label>Días<input id="dias" type="number" min="90" max="1095" value="180"><small>Mínimo 90 días.</small></label>
+    <label>Inflación mensual que esperás (%)<input id="inf" inputmode="decimal" value="2"><small id="infh">Por defecto, el último dato del INDEC.</small></label>
+    <label>Buscar banco<input id="q" type="search" placeholder="Ej.: Nación, Provincia, Galicia" autocomplete="off"></label>
+    <label>Banco<select id="bco"></select><small id="dat">Cargando bancos...</small></label>
+    <label id="tpw">Tasa fija anual sobre UVA (%)<input id="tp" inputmode="decimal" value="1"></label>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>Ganarías aproximadamente</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="pro"><img src="../assets/isotipo.svg" alt="" width="72" height="72"><div><b>¿Tenés dudas con tu caso?</b><span>Estudio DMG · Escribinos y lo vemos</span></div></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Consultar mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Se abrió tu aplicación de mail con el cálculo. Si no se abrió, escribinos a <a href="mailto:econtabledmg@gmail.com" style="color:inherit">econtabledmg@gmail.com</a>.</p>
+    <p class="note">Simulación orientativa con datos públicos del día. No es una oferta ni una recomendación de inversión: las tasas cambian y la inflación futura es una estimación.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Cómo funciona el plazo fijo UVA</h2>
+  <div class="rl"><div><b>Ajuste por UVA</b><p>Tu plata se convierte en UVA el día que lo hacés y se vuelve a pesos al vencimiento. La UVA sube con la inflación (índice CER).</p></div><div><b>Tasa fija</b><p>Encima del ajuste, el banco paga una tasa anual chica (suele ser de 0% a 1%).</p></div><div><b>Plazo mínimo</b><p>Es de 90 días. En la versión precancelable podés retirar la plata antes (desde el día 30), pero cobrás una tasa fija menor y perdés el ajuste.</p></div><div><b>Rezago</b><p>La UVA refleja la inflación con un atraso de alrededor de un mes y medio. Si la inflación baja, el UVA tarda en reflejarlo; si sube, también.</p></div><div><b>Cuándo conviene</b><p>Si la inflación que viene es mayor que la tasa del plazo fijo tradicional, el UVA rinde más. Abajo te mostramos esa inflación de equilibrio.</p></div></div>
+</div></section>
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales, impositivas y financieras argentinas.</div></footer>
+<script src="../assets/financiero.js"></script>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/ticker.js"></script>
+<script src="../assets/convenio-ui.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+const pc=n=>(+n).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const fin=(M,tea,d)=>M*Math.pow(1+tea/100,d/365);
+const inflDe=m=>{const i=m&&m.items&&m.items.find(x=>x.id==='inflacion');return i?i.v:null};
+const btnAse=(t,b)=>`<div class="topes"><h3>${t}</h3><p>${b}</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero asesoramiento financiero</button></div>`;
+let U=null,PF=null,MK=null,base=null,ini=0;
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  const M=num($('mon').value),d=Math.max(1,+$('dias').value||180),inf=num($('inf').value)/100;
+  const q=FIN.norm($('q').value.trim()),sel=$('bco'),prev=sel.value;
+  if(!U)ini=0;const L=(U||[]).filter(x=>!q||FIN.norm(x.banco).includes(q));
+  sel.innerHTML='<option value="">Usar mi propia tasa</option>'+L.map(x=>`<option value="${U.indexOf(x)}">${FIN.esc(x.banco)} · ${x.pre?'precancelable':'tradicional'} · ${pc(x.tea)}</option>`).join('');
+  const ids=L.map(x=>String(U.indexOf(x)));if(prev===''&&!ini&&L.length){sel.value=ids[0];ini=1}else if(q&&L.length&&!ids.includes(prev))sel.value=ids[0];else if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+  const f=sel.value!==''?U[+sel.value]:null;
+  $('tpw').hidden=!!f;
+  const tea=f?f.tea:num($('tp').value);
+  if(!M){tot.textContent='$ 0';sum.textContent='Cargá el monto.';rows.innerHTML='';return}
+  const fu=Math.pow(1+inf,d/(365/12)),fM=M*fu*Math.pow(1+tea/100,d/365),g=fM-M;
+  tot.textContent=fmt(g);
+  sum.textContent=`Al final cobrarías unos ${fmt(fM)}${f?' en '+f.banco:''}, si la inflación es del ${pc(inf*100)} por mes.`;
+  let r=row('Ajuste por UVA',fmt(M*fu-M),`La UVA subiría un ${pc((fu-1)*100)} en ${d} días.`)
+   +row('Tasa fija',fmt(fM-M*fu),`${pc(tea)} anual sobre el capital ajustado.`)
+   +row('Monto final',fmt(fM),'Antes de cualquier impuesto o comisión.');
+  if(f)r+=row('Condiciones',f.pre?'Precancelable':'No se puede retirar antes',`${FIN.esc(f.linea)}${f.min?' · mínimo '+fmt(f.min):''}. Informado al BCRA el ${FIN.fecha(f.fecha)}.`);
+  if(base){const fP=fin(M,base.tea,d),ieq=Math.pow((1+base.tea/100)/(1+tea/100),(365/12)/365)-1;
+    r+=row('Plazo fijo tradicional (el que más paga)',fmt(fP-M),`${FIN.esc(base.banco)} · TEA ${pc(base.tea)}, renovando cada 30 días.`)
+     +row('Inflación de equilibrio',pc(ieq*100)+' por mes',`Con más inflación que esto, el UVA rinde más que el tradicional; con menos, rinde menos.`);
+    msg.innerHTML=`<div class="warn">${fM>=fP?'Con la inflación que cargaste, el UVA rinde más':'Con la inflación que cargaste, el tradicional rinde más'} (diferencia ${fmt(Math.abs(fM-fP))}).</div>`;}
+  if(MK&&MK.items){const u=MK.items.find(x=>x.id==='uva');if(u)r+=row('Valor de la UVA hoy','$ '+u.v.toLocaleString('es-AR',{minimumFractionDigits:2}),'Fuente: BCRA.')}
+  if(d<90)msg.innerHTML='<div class="warn">El plazo mínimo de un plazo fijo UVA es de 90 días.</div>'+msg.innerHTML;
+  rows.innerHTML=r;
+  msg.innerHTML+=btnAse('¿UVA, tradicional o fondo común?','Depende de cuándo necesitás la plata y qué esperás de la inflación. Lo vemos con vos.');
+  last=`Plazo fijo UVA ${fmt(M)} a ${d} días\nInflación supuesta: ${pc(inf*100)} mensual\nGanancia estimada: ${fmt(g)}\nResultado orientativo.`;
+}
+(async()=>{[U,PF,MK]=await Promise.all([FIN.load('plazos-fijos-uva.json'),FIN.load('plazos-fijos.json'),FIN.load('mercado.json')]);
+  const i=inflDe(MK);if(i){$('inf').value=String(i).replace('.',',');$('infh').textContent='Por defecto, la última inflación mensual del INDEC ('+String(i).replace('.',',')+'%). Cambiala si esperás otra.'}
+  if(PF)base=PF.filter(x=>!x.min||x.min<=num($('mon').value)).sort((a,b)=>b.tea-a.tea)[0]||null;
+  $('dat').textContent=U&&U.length?'Tasas que cada banco informa al BCRA, actualizadas a diario.':'Las tasas de los bancos todavía no están disponibles: usá tu propia tasa.';
+  calc()})();
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{const t=document.title.split('|')[0].trim();const b='Hola, quiero consultar mi caso.\n\n'+(last||'')+'\n\nMis datos de contacto y mi consulta:\n';try{window.goatcounter&&goatcounter.count({path:'consulta'+location.pathname.replace(/^\/portal-contable/,''),title:'Consulta: '+t,event:true})}catch(e){}location.href='mailto:econtabledmg@gmail.com?subject='+encodeURIComponent('Consulta: '+t)+'&body='+encodeURIComponent(b);$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+<script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

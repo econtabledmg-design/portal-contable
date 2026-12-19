@@ -87,7 +87,7 @@ def plazos_fijos_uva(res):
             nom = (p.get('nombreCompleto') or '').upper()
             if tea is None or tea < 0 or tea > 30 or not re.search(r'\bBANCO\b', (p.get('descripcionEntidad') or '').upper()):
                 continue
-            if not any(x in nom for x in ('UVA', 'UVI')) or any(x in nom for x in ('DOLAR', 'DÓLAR', 'U$S', 'USD')):
+            if not any(x in nom for x in ('UVA', 'UVI')) or any(x in nom for x in ('DOLAR', 'DÓLAR', 'U$S', 'USD', 'PROCREAR')):
                 continue
             f = {'banco': titulo(p.get('descripcionEntidad')), 'cod': p.get('codigoEntidad'),
                  'linea': (p.get('nombreCompleto') or '').strip(), 'pre': 'PRECANCEL' in nom or 'CANCELACION ANTICIPADA' in nom,

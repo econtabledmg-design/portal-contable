@@ -260,3 +260,4 @@ import pages_fin  # noqa: E402,F401
 
 # Calculadoras impositivas (Ganancias, monotributo, alquileres)
 import pages_imp  # noqa: E402,F401
+import pages_fin2

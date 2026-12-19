@@ -99,7 +99,7 @@ header{{background:var(--night);color:#fff;border:0}}header .wrap{{padding-block
   <h2>{rulesh}</h2>
   <div class="rl">{rules}</div>
 </div></section>
-<footer><div class="wrap">Estudio DMG · Calculadoras laborales argentinas.</div></footer>
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales, impositivas y financieras argentinas.</div></footer>
 {scripts}<script src="../assets/convenios.js"></script>
 <script src="../assets/ticker.js"></script>
 <script src="../assets/convenio-ui.js"></script>
@@ -127,7 +127,7 @@ calc();
 </html>
 '''
 NAV=[("Inicio","../"),("Laborales","../#laborales"),("Impuestos","../#impuestos"),("Finanzas","../#finanzas")]
-CAT={"indemnizacion":"Laborales","aguinaldo":"Laborales","vacaciones":"Laborales","liquidacion-final-renuncia":"Laborales","horas-extra":"Laborales","iva":"Impuestos","ganancias-cuarta-categoria":"Impuestos","monotributo":"Impuestos","ingresos-brutos-arba":"Impuestos","actualizacion-alquiler":"Finanzas","prestamos-personales":"Finanzas","prestamos-prendarios":"Finanzas","credito-hipotecario-uva":"Finanzas","plazo-fijo":"Finanzas","fondos-comunes-de-inversion":"Finanzas","interes-compuesto":"Finanzas"}
+CAT={"indemnizacion":"Laborales","aguinaldo":"Laborales","vacaciones":"Laborales","liquidacion-final-renuncia":"Laborales","horas-extra":"Laborales","iva":"Impuestos","ganancias-cuarta-categoria":"Impuestos","monotributo":"Impuestos","ingresos-brutos-arba":"Impuestos","actualizacion-alquiler":"Finanzas","prestamos-personales":"Finanzas","prestamos-prendarios":"Finanzas","credito-hipotecario-uva":"Finanzas","plazo-fijo":"Finanzas","fondos-comunes-de-inversion":"Finanzas","plazo-fijo-uva":"Finanzas","compra-de-dolares":"Finanzas","donde-invertir-pesos":"Finanzas","interes-compuesto":"Finanzas"}
 def build(slug,**k):
     k.setdefault('scripts','')
     k.setdefault('nota','Resultado orientativo. No reemplaza el asesoramiento de un profesional. Tu convenio colectivo puede prever condiciones más favorables.')
