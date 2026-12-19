@@ -83,6 +83,17 @@ def main():
         out = {'fuente': 'ArgentinaDatos (CAFCI)', 'url': 'https://argentinadatos.com', 'tipos': {}}
         for t in TIPOS:
             out['tipos'][t] = tipo_fci(t, hist)
+        try:
+            hoy = datetime.date.today()
+            bill = []
+            for e in get('https://api.argentinadatos.com/v1/finanzas/rendimientos'):
+                for r in e.get('rendimientos') or []:
+                    if r.get('moneda') == 'ARS' and r.get('apy') and r.get('fecha') and \
+                            (hoy - datetime.date.fromisoformat(r['fecha'][:10])).days <= 15 and 0 < r['apy'] < 200:
+                        bill.append({'entidad': e['entidad'].capitalize(), 'tea': r['apy'], 'fecha': r['fecha'][:10]})
+            out['billeteras'] = sorted(bill, key=lambda x: -x['tea'])
+        except Exception as e:
+            out['billeteras_error'] = str(e)[:200]
         with open(hp, 'w', encoding='utf-8') as f:
             json.dump(hist, f, ensure_ascii=False, separators=(',', ':'))
         if not any(v['fondos'] for v in out['tipos'].values()):

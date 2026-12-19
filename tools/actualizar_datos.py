@@ -78,9 +78,37 @@ def prestamos(tipo, archivo):
         estado['fuentes'][archivo] = {'ok': False, 'error': str(e)[:300]}
 
 
+def plazos_fijos_uva(res):
+    """Plazos fijos UVA (tradicionales y precancelables) en pesos: tasa fija que se suma al ajuste por UVA."""
+    try:
+        mejores = {}
+        for p in res:
+            tea = p.get('tasaEfectivaAnualMinima')
+            nom = (p.get('nombreCompleto') or '').upper()
+            if tea is None or tea < 0 or tea > 30 or not re.search(r'\bBANCO\b', (p.get('descripcionEntidad') or '').upper()):
+                continue
+            if not any(x in nom for x in ('UVA', 'UVI')) or any(x in nom for x in ('DOLAR', 'DÓLAR', 'U$S', 'USD')):
+                continue
+            f = {'banco': titulo(p.get('descripcionEntidad')), 'cod': p.get('codigoEntidad'),
+                 'linea': (p.get('nombreCompleto') or '').strip(), 'pre': 'PRECANCEL' in nom or 'CANCELACION ANTICIPADA' in nom,
+                 'canal': p.get('canalConstitucion'), 'tea': tea, 'dias': p.get('plazoMinimoInvertirDias'),
+                 'min': p.get('montoMinimoInvertir'), 'fecha': p.get('fechaInformacion')}
+            k = (f['cod'], f['pre'])
+            if k not in mejores or f['tea'] > mejores[k]['tea']:
+                mejores[k] = f
+        filas = sorted(mejores.values(), key=lambda x: -x['tea'])
+        if not filas:
+            raise RuntimeError('sin líneas UVA')
+        guardar('plazos-fijos-uva.json', filas)
+        estado['fuentes']['plazos-fijos-uva.json'] = {'ok': True, 'registros': len(filas)}
+    except Exception as e:
+        estado['fuentes']['plazos-fijos-uva.json'] = {'ok': False, 'error': str(e)[:300]}
+
+
 def plazos_fijos():
     try:
         res = get('/transparencia/v1.0/PlazosFijos')['results']
+        plazos_fijos_uva(res)
         mejores = {}
         for p in res:
             tea = p.get('tasaEfectivaAnualMinima')
