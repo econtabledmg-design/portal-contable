@@ -137,7 +137,7 @@ function calc(){
 }""")
 
 # ---------------------------------------------------------------- Sueldo por convenio
-build('sueldo-por-convenio', conv='', nota='Escalas cargadas por Estudio DMG a partir de fuentes públicas. Tu recibo puede tener adicionales propios de tu empresa o convenio.',
+build('sueldo-por-convenio', conv='', nota='Escalas cargadas por Estudio DMG a partir de fuentes públicas. Si tu recibo tiene otros ítems (horas extra, guardias, zona, premios), cargalos en "Otros conceptos" para acercarte al sueldo real.',
   title='Calculadora de sueldo por convenio 2026: Comercio, UOM, Sanidad, UOCRA y más | Estudio DMG',
   desc='Calculá cuánto cobra un empleado de comercio, metalúrgico, de sanidad, de la construcción o telefónico según su categoría y antigüedad, con la escala vigente y el sueldo neto estimado.',
   h1='¿Cuánto cobrás según tu convenio?',
@@ -146,6 +146,9 @@ build('sueldo-por-convenio', conv='', nota='Escalas cargadas por Estudio DMG a p
   form='''    <label>Convenio<select id="cv"></select></label>
     <label>Categoría<select id="ct"></select></label>
     <label>Años de antigüedad<input id="an" type="number" min="0" max="60" value="0"></label>
+    <div id="adic" style="display:grid;gap:12px"></div>
+    <label>Otros conceptos remunerativos de tu recibo ($)<input id="orem" inputmode="decimal" placeholder="0"><small>Horas extra, guardias, zona, turno, premios: la suma del mes.</small></label>
+    <label>Otros conceptos no remunerativos ($)<input id="onr" inputmode="decimal" placeholder="0"><small>Viáticos, refrigerio u otras sumas sin aportes que no figuren arriba.</small></label>
     <label>Cuota sindical (%)<input id="sin" inputmode="decimal" value="2"><small>Si estás afiliado. Ponelo en 0 si no.</small></label>''',
   totlabel='Sueldo neto estimado',
   rulesh='Cómo se arma el sueldo de convenio',
@@ -154,25 +157,29 @@ build('sueldo-por-convenio', conv='', nota='Escalas cargadas por Estudio DMG a p
          ('Sumas no remunerativas', 'Montos fijos acordados en las paritarias que no tienen aportes jubilatorios.')],
   js=LOAD + GAN + """const CV=(window.CONVENIOS||[]).filter(c=>c.cats&&c.cats.length);
 function init(){$('cv').innerHTML=CV.map((c,i)=>`<option value="${i}">${c.nombre} (${/^\\d/.test(c.cct)?'CCT ':''}${c.cct})</option>`).join('');cats()}
-function cats(){const c=CV[+$('cv').value];$('ct').innerHTML=c.cats.map((k,i)=>`<option value="${i}">${k[0]}</option>`).join('')}
+function cats(){const c=CV[+$('cv').value];$('ct').innerHTML=c.cats.map((k,i)=>`<option value="${i}">${k[0]}</option>`).join('');$('adic').innerHTML=convAdicForm(c,'ad')}
 let cvAnt='0';
 function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.seguridad_social||!CV.length){tot.textContent='$ 0';sum.textContent='Cargando...';rows.innerHTML='';return}
   if($('cv').value!==cvAnt){cvAnt=$('cv').value;cats()}
   const c=CV[+$('cv').value],k=c.cats[+$('ct').value]||c.cats[0],s=convSueldo(c,k[1],Math.max(0,+$('an').value||0)),si=num($('sin').value)/100;
-  const nr=c.noRem||0,a=aportes(s.total),sind=(s.total+nr)*si,g=ganMensual(s.total,true,false,0),neto=s.total+nr-a.jub-a.pami-a.os-sind-g;
+  const ad=convAdic(c,+$('ct').value||0,'ad'),orem=num($('orem').value),onr=num($('onr').value),rem=s.total+ad.rem+orem,nr=ad.noRem+onr;
+  const a=aportes(rem),sind=(rem+nr)*si,g=ganMensual(rem,true,false,0),neto=rem+nr-a.jub-a.pami-a.os-sind-g;
   tot.textContent=fmt(neto);
   sum.textContent=`${k[0]} · ${c.nombre}. Escala de ${c.mes}.`;
   rows.innerHTML=row('Básico',fmt(s.basico),c.porHora?'Valor hora × 176 horas.':'')+(s.ant?row('Antigüedad',fmt(s.ant),''):'')+(s.pres?row('Presentismo',fmt(s.pres),''):'')
-   +row('Sueldo bruto remunerativo',fmt(s.total),'')+(nr?row('No remunerativo','+ '+fmt(nr),c.noRemNota||''):'')
+   +ad.items.map(x=>row(x[0],(x[2]?'':'+ ')+fmt(x[1]),x[2]?'':'No remunerativo: no paga aportes.')).join('')
+   +(orem?row('Otros remunerativos','+ '+fmt(orem),'Lo que cargaste de tu recibo.'):'')
+   +row('Sueldo bruto remunerativo',fmt(rem),'Base de aportes, aguinaldo e indemnización.')
+   +(nr?row('Total no remunerativo','+ '+fmt(nr),c.noRemNota||''):'')+(nr?row('Bruto total del recibo',fmt(rem+nr),''):'')
    +row('Aportes (17%)','− '+fmt(a.jub+a.pami+a.os),'Jubilación, PAMI y obra social.')+(sind?row('Cuota sindical','− '+fmt(sind),''):'')
    +(g?row('Ganancias (estimado)','− '+fmt(g),''):'')+row('Neto en mano',fmt(neto),'')
    +row('Fuente','Escala '+c.mes,`<a href="${c.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver fuente</a>.`);
   const tabla=c.cats.map(x=>{const t=convSueldo(c,x[1],Math.max(0,+$('an').value||0)).total;return `<div class="row"><b>${x[0]}</b><span class="v">${fmt(t)}</span></div>`}).join('');
   msg.innerHTML=(c.aviso?`<div class="warn">${c.aviso}</div>`:'')+`<div class="rows"><div class="row"><b>Todas las categorías de ${c.nombre} (bruto)</b><span></span></div>${tabla}</div>`
    +'<div class="topes"><h3>¿Tu recibo no coincide?</h3><p>Revisamos tu recibo de sueldo y vemos si te están pagando lo que corresponde.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero que revisen mi recibo</button></div>';
-  last=`${c.nombre} · ${k[0]}\\nBruto: ${fmt(s.total)}\\nNeto estimado: ${fmt(neto)}\\nResultado orientativo.`;
+  last=`${c.nombre} · ${k[0]}\\nBruto remunerativo: ${fmt(rem)}\\nNo remunerativo: ${fmt(nr)}\\nNeto estimado: ${fmt(neto)}\\nResultado orientativo.`;
 }""")
 
 # ---------------------------------------------------------------- Bienes Personales

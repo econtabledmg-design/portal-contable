@@ -37,13 +37,19 @@ window.CONVENIOS = [
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'noviembre 2026',
     fuente: 'https://calcularsueldo.com.ar/?p=16441',
     antFijo: 18032.61, presSobreBasico: 10,
-    noRem: null, noRemNota: 'Además se pagan un viático general de $194.147 y una asignación no remunerativa según el grupo. Desde el 1/12/2026 el aumento del 3,6% pasa a ser remunerativo. Títulos: secundario $85.361,05 y terciario $170.722,10.',
+    noRem: null, noRemNota: 'El viático general y la asignación no remunerativa del grupo ya están sumados. Desde el 1/12/2026 el aumento del 3,6% pasa a ser remunerativo.',
+    adic: [
+      { id: 'tit', n: 'Adicional por título', rem: true, ops: [['Sin título', 0], ['Secundario', 85361.05], ['Terciario', 170722.10]] },
+      { id: 'via', n: 'Viático general', rem: false, monto: 194147, def: true }
+    ],
+    noRemCatN: 'Asignación no remunerativa',
+    noRemCat: [64116.61, 61074.05, 57856.11, 55004.37, 52277.13, 49739.11, 47323.95, 45030.04, 42859.85, 40254.71, 38395.78, 36629.12],
     cats: [
       ['Grupo 1', 1803261.38], ['Grupo 2', 1707220.98], ['Grupo 3', 1605644.60], ['Grupo 4', 1515627.61],
       ['Grupo 5', 1429540.47], ['Grupo 6', 1349425.92], ['Grupo 7', 1273190.04], ['Grupo 8', 1200781.28],
       ['Grupo 9', 1132277.67], ['Grupo 10', 1050044.86], ['Grupo 11', 991366.39], ['Grupo 12', 935600.67]
     ],
-    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.']
+    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Si desde diciembre 2026 la asignación no remunerativa pasa a formar parte del básico.']
   },
   {
     id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'octubre 2026',
@@ -111,6 +117,26 @@ window.convSueldo = function (c, basico, anios) {
   const ant = c.antFijo ? c.antFijo * anios : basico * (c.antPct || 0) / 100 * anios;
   const pres = c.presSobreBasico ? basico * c.presSobreBasico / 100 : (basico + ant) * (c.presPct || 0) / 100;
   return { basico, ant, pres, total: basico + ant + pres };
+};
+
+
+/* Adicionales propios de cada convenio (título, viáticos, sumas por categoría). */
+window.convAdicForm = function (c, p) {
+  const e = s => String(s).replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
+  return (c.adic || []).map(a => a.ops
+    ? `<label>${e(a.n)}<select id="${p}${a.id}">${a.ops.map((o, i) => `<option value="${i}">${e(o[0])}${o[1] ? ' ($ ' + Math.round(o[1]).toLocaleString('es-AR') + ')' : ''}</option>`).join('')}</select></label>`
+    : `<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="${p}${a.id}" ${a.def !== false ? 'checked' : ''} style="width:22px;height:22px;min-height:0">${e(a.n)} ($ ${Math.round(a.monto).toLocaleString('es-AR')}${a.rem ? '' : ', no remunerativo'})</label>`).join('');
+};
+window.convAdic = function (c, ci, p) {
+  const items = [], g = id => document.getElementById(p + id);
+  (c.adic || []).forEach(a => {
+    const el = g(a.id);
+    if (a.ops) { const o = a.ops[el ? +el.value : 0] || a.ops[0]; if (o[1]) items.push([a.n + ' (' + o[0].toLowerCase() + ')', o[1], a.rem]); }
+    else if ((el ? el.checked : a.def !== false) && a.monto) items.push([a.n, a.monto, a.rem]);
+  });
+  if (c.noRemCat && c.noRemCat[ci]) items.push([c.noRemCatN || 'Suma no remunerativa', c.noRemCat[ci], false]);
+  if (c.noRem) items.push(['Suma no remunerativa', c.noRem, false]);
+  return { items, rem: items.filter(x => x[2]).reduce((t, x) => t + x[1], 0), noRem: items.filter(x => !x[2]).reduce((t, x) => t + x[1], 0) };
 };
 
 window.convPromedio = function (c) {

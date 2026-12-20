@@ -14,7 +14,7 @@ window.initConvenio = function (o) {
     CONVENIOS.map(c => `<option value="${c.id}">${esc(c.nombre)} (${/^\d/.test(c.cct) ? 'CCT ' : ''}${esc(c.cct)})</option>`).join('') + '</select></label>' +
     '<div id="cvrest" hidden><div class="two"><label>Categoría<select id="cvcat"></select></label>' +
     '<label>Años de antigüedad<input id="cvant" type="number" min="0" max="60" value="0"></label></div>' +
-    '<div class="cvbox" id="cvbox"></div></div>';
+    '<div id="cvadic" style="display:grid;gap:10px"></div><div class="cvbox" id="cvbox"></div></div>';
   let cur = null;
   const years = () => {
     const d = o.ing && $(o.ing) && $(o.ing).value;
@@ -29,11 +29,13 @@ window.initConvenio = function (o) {
     if (c.aviso) h += `<p class="cvw">${esc(c.aviso)}</p>`;
     if (c.cats.length) {
       const k = c.cats[+$('cvcat').value] || c.cats[0];
-      const s = convSueldo(c, k[1], +$('cvant').value || 0);
+      const s = convSueldo(c, k[1], +$('cvant').value || 0), ad = convAdic(c, +$('cvcat').value || 0, 'cva');
       h += `<div class="cvl"><span>Básico${c.porHora ? ' (176 h)' : ''}</span><b>${fmt(s.basico)}</b></div>`;
       if (s.ant) h += `<div class="cvl"><span>Antigüedad</span><b>${fmt(s.ant)}</b></div>`;
       if (s.pres) h += `<div class="cvl"><span>${c.porHora ? 'Asistencia' : 'Presentismo'}</span><b>${fmt(s.pres)}</b></div>`;
-      h += `<div class="cvl"><span>Sueldo remunerativo estimado</span><b>${fmt(s.total)}</b></div>`;
+      ad.items.forEach(x => { h += `<div class="cvl"><span>${esc(x[0])}${x[2] ? '' : ' (no rem.)'}</span><b>${fmt(x[1])}</b></div>`; });
+      h += `<div class="cvl"><span>Sueldo remunerativo estimado</span><b>${fmt(s.total + ad.rem)}</b></div>`;
+      if (ad.noRem) h += `<div class="cvl"><span>Total bruto con no remunerativos</span><b>${fmt(s.total + ad.rem + ad.noRem)}</b></div>`;
       h += '<button type="button" class="sec" id="cvuse">Usar este sueldo en la calculadora</button>';
     }
     h += `<p class="cvn">${esc(c.noRemNota || '')}</p>`;
@@ -43,8 +45,8 @@ window.initConvenio = function (o) {
     const u = $('cvuse');
     if (u) u.addEventListener('click', () => {
       const k = c.cats[+$('cvcat').value] || c.cats[0];
-      const s = convSueldo(c, k[1], +$('cvant').value || 0);
-      $(o.sueldo).value = Math.round(s.total);
+      const s = convSueldo(c, k[1], +$('cvant').value || 0), ad = convAdic(c, +$('cvcat').value || 0, 'cva');
+      $(o.sueldo).value = Math.round(s.total + ad.rem);
       if (o.cct && $(o.cct)) $(o.cct).value = Math.round(convPromedio(c));
       $(o.sueldo).dispatchEvent(new Event('input', { bubbles: true }));
       u.textContent = 'Sueldo cargado';
@@ -57,6 +59,8 @@ window.initConvenio = function (o) {
     if (!cur) return;
     $('cvcat').innerHTML = cur.cats.map((k, i) => `<option value="${i}">${esc(k[0])}</option>`).join('') || '<option>Sin escala cargada</option>';
     const y = years(); if (y !== null) $('cvant').value = y;
+    $('cvadic').innerHTML = convAdicForm(cur, 'cva');
+    $('cvadic').querySelectorAll('input,select').forEach(e => { e.addEventListener('input', ev => { ev.stopPropagation(); draw(); }); e.addEventListener('change', draw); });
     draw();
   });
   $('cvcat').addEventListener('change', draw);
