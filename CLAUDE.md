@@ -90,4 +90,4 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 ## Instagram
 - Cuenta de Instagram del estudio: @estudio_dmg, nombre visible "Estudio DMG" (antes contador.dmg), conectada a Buffer (cuenta econtabledmg@gmail.com, plan gratis: 3 canales, 10 programados).
 - `tools/instagram.py` genera placas 1080×1350 con la marca desde `ig/cola.json` (tipos dato, tip, vencimiento); las imágenes quedan en `/ig/` del sitio y Buffer las toma por URL.
-- Agente de Instagram (tarea programada de Claude, domingos y miércoles 19:13): prepara 2 posteos con datos de `data/*.json` y los deja como BORRADOR en Buffer. Modo actual: el dueño aprueba cada posteo (no publicar directo).
+- Agente de Instagram (tarea programada de Claude, domingos y miércoles 19:13): prepara 2 posteos con datos de `data/*.json` y los programa directamente en Buffer (autorizado por el dueño el 20/12/2026); le avisa al celular qué programó y él puede frenarlos desde Buffer. Si algo falla o el dato no está confirmado, quedan como borrador.
