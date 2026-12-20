@@ -86,3 +86,8 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Tema claro: fondo #F4F6FA, tarjetas blancas, encabezado y pie azul noche, acento azul #1A4BA8 y naranja #FF6B1A. Menú: Inicio · Laborales · Impuestos · Finanzas (anclas del inicio, `CAT` en tools/build.py marca la sección activa).
 - Inicio con buscador "¿Qué querés calcular?" que filtra las tarjetas.
 - `assets/ticker.js`: barra que se desplaza debajo del encabezado con dólares, monedas, inflación, riesgo país y UVA. Lee `data/mercado.json`, que genera `tools/mercado.py` (DolarAPI, BCRA Estadísticas Cambiarias, ArgentinaDatos) vía `.github/workflows/mercado.yml` cada 30 min en horario de mercado.
+
+## Instagram
+- Cuenta de Instagram del estudio (usuario actual contador.dmg, se renombra a Estudio DMG), conectada a Buffer (cuenta econtabledmg@gmail.com, plan gratis: 3 canales, 10 programados).
+- `tools/instagram.py` genera placas 1080×1350 con la marca desde `ig/cola.json` (tipos dato, tip, vencimiento); las imágenes quedan en `/ig/` del sitio y Buffer las toma por URL.
+- Agente de Instagram (tarea programada de Claude, domingos y miércoles 19:13): prepara 2 posteos con datos de `data/*.json` y los deja como BORRADOR en Buffer. Modo actual: el dueño aprueba cada posteo (no publicar directo).
