@@ -1,9 +1,55 @@
-{"nota":"Cola de posteos de Instagram de Estudio DMG. Las imágenes se generan con tools/instagram.py y se publican en https://calculosclaros.com.ar/ig/<id>.png",
- "posteos":[
-  {"id":"2026-12-22-aguinaldo","tipo":"vencimiento","etiqueta":"Vencimiento","titulo":"¿Ya cobraste la segunda cuota del aguinaldo?","grande":"50%","texto":"Es la mitad del mejor sueldo mensual del semestre. Venció el 18/12 y el empleador tiene 4 días hábiles de plazo para pagarla.\nSi entraste en el semestre, cobrás la parte proporcional.","pie":"Calculá tu aguinaldo en calculosclaros.com.ar",
-   "caption":"¿Cuánto te tienen que pagar de aguinaldo? 💰\n\nLa segunda cuota es el 50% de tu mejor sueldo mensual de julio a diciembre. Venció el 18/12 y el plazo máximo para pagarla es de 4 días hábiles.\n\n👉 Calculala gratis y en un minuto en calculosclaros.com.ar (link en la bio).\n\nInformación orientativa. ¿Dudas con tu caso? Escribinos.\n\n#aguinaldo #sac #sueldo #trabajo #argentina #calculadora #estudiodmg"},
-  {"id":"2026-12-24-dolar","tipo":"dato","etiqueta":"Dato de la semana","titulo":"Dólar MEP","grande":"$ 1.661,30","texto":"Oficial: $ 1.650 · Blue: $ 1.690\nInflación de noviembre: 1,5% (INDEC) · Últimos 12 meses: 31,86%.\nSi tenés pesos quietos, compará antes dónde rinden más.","pie":"Compará en calculosclaros.com.ar",
-   "caption":"Así cerró el dólar esta semana 📊\n\nMEP $1.661,30 · Oficial $1.650 · Blue $1.690\nInflación de noviembre: 1,5% (INDEC).\n\n¿Plazo fijo, FCI, billetera o dólares? Compará cuánto rinde tu plata con datos oficiales en calculosclaros.com.ar (link en la bio).\n\nInformación orientativa, no es recomendación de inversión.\n\n#dolar #dolarmep #inflacion #plazofijo #finanzaspersonales #argentina #estudiodmg"},
-  {"id":"2026-12-26-ganancias","tipo":"tip","etiqueta":"Tip Ganancias","titulo":"Si te descuentan Ganancias, podés pagar menos","grande":"SIRADIG","texto":"Cargá ahí lo que pagás durante el año: prepaga, honorarios médicos, alquiler de tu vivienda, empleada doméstica, intereses del crédito hipotecario.\nSi no lo cargás, no se descuenta.","pie":"Estimá tu Ganancias en calculosclaros.com.ar",
-   "caption":"¿Te descuentan Ganancias del sueldo? 🧾\n\nMuchas personas pagan de más porque no cargan sus deducciones en el SIRADIG de ARCA: prepaga, honorarios médicos, alquiler de la vivienda, empleada doméstica, intereses del hipotecario y más.\n\n👉 Estimá cuánto te corresponde en calculosclaros.com.ar (link en la bio).\n\n¿Querés que lo revisemos por vos? Escribinos y consultá tu caso.\n\n#ganancias #siradig #arca #sueldo #impuestos #argentina #estudiodmg"}
- ]}
+{
+ "nota": "Cola de posteos de Instagram de Estudio DMG. Las imágenes se generan con tools/instagram.py y se publican en https://calculosclaros.com.ar/ig/<id>.png",
+ "posteos": [
+  {
+   "id": "2026-12-22-aguinaldo",
+   "tipo": "vencimiento",
+   "etiqueta": "Vencimiento",
+   "titulo": "¿Ya cobraste la segunda cuota del aguinaldo?",
+   "grande": "50%",
+   "texto": "Es la mitad del mejor sueldo mensual del semestre. Venció el 18/12 y el empleador tiene 4 días hábiles de plazo para pagarla.\nSi entraste en el semestre, cobrás la parte proporcional.",
+   "pie": "Calculá tu aguinaldo en calculosclaros.com.ar",
+   "caption": "¿Cuánto te tienen que pagar de aguinaldo? 💰\n\nLa segunda cuota es el 50% de tu mejor sueldo mensual de julio a diciembre. Venció el 18/12 y el plazo máximo para pagarla es de 4 días hábiles.\n\n👉 Calculala gratis y en un minuto en calculosclaros.com.ar (link en la bio).\n\nInformación orientativa. ¿Dudas con tu caso? Escribinos.\n\n#aguinaldo #sac #sueldo #trabajo #argentina #calculadora #estudiodmg"
+  },
+  {
+   "id": "2026-12-24-dolar",
+   "tipo": "dato",
+   "etiqueta": "Dato de la semana",
+   "titulo": "Dólar MEP",
+   "grande": "$ 1.661,30",
+   "texto": "Oficial: $ 1.650 · Blue: $ 1.690\nInflación de noviembre: 1,5% (INDEC) · Últimos 12 meses: 31,86%.\nSi tenés pesos quietos, compará antes dónde rinden más.",
+   "pie": "Compará en calculosclaros.com.ar",
+   "caption": "Así cerró el dólar esta semana 📊\n\nMEP $1.661,30 · Oficial $1.650 · Blue $1.690\nInflación de noviembre: 1,5% (INDEC).\n\n¿Plazo fijo, FCI, billetera o dólares? Compará cuánto rinde tu plata con datos oficiales en calculosclaros.com.ar (link en la bio).\n\nInformación orientativa, no es recomendación de inversión.\n\n#dolar #dolarmep #inflacion #plazofijo #finanzaspersonales #argentina #estudiodmg"
+  },
+  {
+   "id": "2026-12-26-ganancias",
+   "tipo": "tip",
+   "etiqueta": "Tip Ganancias",
+   "titulo": "Si te descuentan Ganancias, podés pagar menos",
+   "grande": "SIRADIG",
+   "texto": "Cargá ahí lo que pagás durante el año: prepaga, honorarios médicos, alquiler de tu vivienda, empleada doméstica, intereses del crédito hipotecario.\nSi no lo cargás, no se descuenta.",
+   "pie": "Estimá tu Ganancias en calculosclaros.com.ar",
+   "caption": "¿Te descuentan Ganancias del sueldo? 🧾\n\nMuchas personas pagan de más porque no cargan sus deducciones en el SIRADIG de ARCA: prepaga, honorarios médicos, alquiler de la vivienda, empleada doméstica, intereses del hipotecario y más.\n\n👉 Estimá cuánto te corresponde en calculosclaros.com.ar (link en la bio).\n\n¿Querés que lo revisemos por vos? Escribinos y consultá tu caso.\n\n#ganancias #siradig #arca #sueldo #impuestos #argentina #estudiodmg"
+  },
+  {
+   "id": "2026-12-28-vacaciones",
+   "tipo": "tip",
+   "etiqueta": "Tip Vacaciones",
+   "titulo": "Tus vacaciones se pagan más que un mes normal",
+   "grande": "Sueldo ÷ 25",
+   "texto": "Cada día vale tu sueldo dividido 25, no por 30. Se cobran antes de salir.",
+   "pie": "Calculá tus vacaciones en calculosclaros.com.ar",
+   "caption": "¿Te vas de vacaciones? Fijate que te paguen bien 🏖️\n\nCada día de vacaciones vale tu sueldo mensual dividido 25 (no por 30), por eso cobrás un poco más que en un mes normal. Y se pagan por adelantado, antes de empezar.\n\nDías que te tocan según tu antigüedad al 31/12:\n• Hasta 5 años: 14 días\n• Hasta 10 años: 21 días\n• Hasta 20 años: 28 días\n• Más de 20 años: 35 días\n\n👉 Calculá cuántos días te corresponden y cuánto cobrás en calculosclaros.com.ar (link en la bio).\n\nInformación orientativa. Tu convenio puede darte condiciones mejores. ¿Dudas con tu caso? Escribinos.\n\n#vacaciones #sueldo #trabajo #derechoslaborales #lct #argentina #estudiodmg"
+  },
+  {
+   "id": "2026-12-30-autonomos",
+   "tipo": "dato",
+   "etiqueta": "Dato del mes",
+   "titulo": "Autónomos: aporte mensual categoría II",
+   "grande": "$ 114.117,12",
+   "texto": "La de la mayoría de profesionales, oficios y comercios. Vigente desde el 15/12/2026 (ARCA).\nI: $ 81.513,48 · III: $ 163.025,52\nIV: $ 260.840,72 · V: $ 358.654,58\nSuben todos los meses, desde el día 15.",
+   "pie": "Calculá tu aporte en calculosclaros.com.ar",
+   "caption": "¿Cuánto se paga de autónomos? 📋\n\nDesde el 15/12/2026, según los valores de ARCA:\n• Categoría I: $81.513,48\n• Categoría II: $114.117,12 (la de la mayoría de profesionales, oficios y comercios)\n• Categoría III: $163.025,52\n• Categoría IV: $260.840,72\n• Categoría V: $358.654,58 (directores y socios)\n\nLos montos se actualizan todos los meses, desde el día 15, y no incluyen obra social.\n\n👉 Calculá tu aporte según tu actividad en calculosclaros.com.ar (link en la bio).\n\nInformación orientativa. ¿No sabés en qué categoría estás? Consultá tu caso.\n\n#autonomos #arca #aportes #jubilacion #profesionales #impuestos #argentina #estudiodmg"
+  }
+ ]
+}
