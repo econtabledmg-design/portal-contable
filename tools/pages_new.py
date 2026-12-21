@@ -73,11 +73,7 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
          ('Detracción', 'Por cada empleado se resta un monto fijo de $7.003,68 de la base de las contribuciones (Ley 27.541).'),
          ('RIFL', 'La Ley 27.802 baja las contribuciones al 5% durante 48 meses para empleados nuevos que entren al régimen, con altas entre el 1/5/2026 y el 30/4/2027 (arts. 156 a 160).'),
          ('Obra social y ART', 'La obra social lleva 6% a cargo del empleador. La ART es un porcentaje más una suma fija que fija cada aseguradora.'),
-<<<<<<< HEAD
-         ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) rige desde los sueldos de diciembre de 2026. En el régimen general se descuenta de las contribuciones y no suma costo; con RIFL no hay esa reducción y se paga aparte (Ley 27.802, arts. 60 y 76).')],
-=======
          ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) rige desde los sueldos de diciembre de 2026. En el régimen general se descuenta de las contribuciones y no suma costo; con RIFL no hay esa reducción y se paga aparte (Ley 27.802, arts. 60 y 76; Decreto 408/2026, art. 24; RG ARCA 5907/2026, arts. 8 y 15).')],
->>>>>>> main
   js=LOAD + GAN + """function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.seguridad_social){tot.textContent='$ 0';sum.textContent='Cargando datos oficiales...';rows.innerHTML='';return}
