@@ -140,12 +140,12 @@ function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.seguridad_social||!CV.length){tot.textContent='$ 0';sum.textContent='Cargando...';rows.innerHTML='';return}
   if($('cv').value!==cvAnt){cvAnt=$('cv').value;cats()}
-  const c=CV[+$('cv').value],k=c.cats[+$('ct').value]||c.cats[0],s=convSueldo(c,k[1],Math.max(0,+$('an').value||0)),si=num($('sin').value)/100;
+  const c=CV[+$('cv').value],k=c.cats[+$('ct').value]||c.cats[0],s=convSueldo(c,k[1],Math.max(0,+$('an').value||0),convHoras(c,'ad')),si=num($('sin').value)/100;
   const ad=convAdic(c,+$('ct').value||0,'ad'),orem=num($('orem').value),onr=num($('onr').value),rem=s.total+ad.rem+orem,nr=ad.noRem+onr;
   const a=aportes(rem),sind=(rem+nr)*si,g=ganMensual(rem,true,false,0),neto=rem+nr-a.jub-a.pami-a.os-sind-g;
   tot.textContent=fmt(neto);
   sum.textContent=`${k[0]} · ${c.nombre}. Escala de ${c.mes}.`;
-  rows.innerHTML=row('Básico',fmt(s.basico),c.porHora?'Valor hora × 176 horas.':'')+(s.ant?row('Antigüedad',fmt(s.ant),''):'')+(s.pres?row('Presentismo',fmt(s.pres),''):'')
+  rows.innerHTML=row('Básico',fmt(s.basico),c.porHora?`Valor hora ($ ${k[1].toLocaleString('es-AR')}) × ${convHoras(c,'ad')} horas.`:'')+(s.ant?row('Antigüedad',fmt(s.ant),''):'')+(s.pres?row('Presentismo',fmt(s.pres),''):'')
    +ad.items.map(x=>row(x[0],(x[2]?'':'+ ')+fmt(x[1]),x[2]?'':'No remunerativo: no paga aportes.')).join('')
    +(orem?row('Otros remunerativos','+ '+fmt(orem),'Lo que cargaste de tu recibo.'):'')
    +row('Sueldo bruto remunerativo',fmt(rem),'Base de aportes, aguinaldo e indemnización.')
@@ -153,7 +153,7 @@ function calc(){
    +row('Aportes (17%)','− '+fmt(a.jub+a.pami+a.os),'Jubilación, PAMI y obra social.')+(sind?row('Cuota sindical','− '+fmt(sind),''):'')
    +(g?row('Ganancias (estimado)','− '+fmt(g),''):'')+row('Neto en mano',fmt(neto),'')
    +row('Fuente','Escala '+c.mes,`<a href="${c.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver fuente</a>.`);
-  const tabla=c.cats.map(x=>{const t=convSueldo(c,x[1],Math.max(0,+$('an').value||0)).total;return `<div class="row"><b>${x[0]}</b><span class="v">${fmt(t)}</span></div>`}).join('');
+  const tabla=c.cats.map(x=>{const t=convSueldo(c,x[1],Math.max(0,+$('an').value||0),convHoras(c,'ad')).total;return `<div class="row"><b>${x[0]}</b><span class="v">${fmt(t)}</span></div>`}).join('');
   msg.innerHTML=(c.aviso?`<div class="warn">${c.aviso}</div>`:'')+`<div class="rows"><div class="row"><b>Todas las categorías de ${c.nombre} (bruto)</b><span></span></div>${tabla}</div>`
    +'<div class="topes"><h3>¿Tu recibo no coincide?</h3><p>Revisamos tu recibo de sueldo y vemos si te están pagando lo que corresponde.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero que revisen mi recibo</button></div>';
   last=`${c.nombre} · ${k[0]}\nBruto remunerativo: ${fmt(rem)}\nNo remunerativo: ${fmt(nr)}\nNeto estimado: ${fmt(neto)}\nResultado orientativo.`;

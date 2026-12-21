@@ -31,7 +31,31 @@ window.CONVENIOS = [
       ['Técnico de 1.ª', 937301.34], ['Técnico de 2.ª', 1040387.53], ['Técnico de 3.ª', 1112005.25], ['Técnico de 4.ª', 1261416.31], ['Técnico de 5.ª', 1311834.80], ['Técnico de 6.ª', 1436317.45],
       ['Auxiliar de 1.ª', 901665.38], ['Auxiliar de 2.ª', 981285.75], ['Auxiliar de 3.ª', 1116714.03]
     ],
-    verificar: ['Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios jornalizados cobran por hora y no están en esta lista.']
+    verificar: ['Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios que cobran por hora están en el otro convenio UOM de la lista.']
+  },
+  {
+    id: 'uom-hora', nombre: 'Metalúrgicos UOM (Rama 17, operarios por hora)', cct: '260/75', mes: 'diciembre 2026',
+    fuente: 'https://jorgevega.com.ar/pdfs/uom/2026-08-14/planillas.pdf',
+    porHora: true, horas: 200, antPct: 1, presPct: 0,
+    noRem: 40000, noRemNota: 'Gratificación extraordinaria de $40.000 en diciembre y enero. La antigüedad es 1% del valor hora por año (art. 27 del convenio). En enero los básicos suben otro 2%. Ingreso mínimo global de referencia: $1.219.153 (dic.) y $1.242.469 (ene.).',
+    cats: [
+      ['Ingresante', 4852.02],
+      ['Operario calificado', 5256.19],
+      ['Medio oficial', 5664.91],
+      ['Operario especializado', 6060.15],
+      ['Operario especializado múltiple', 6406.81],
+      ['Oficial', 6702.88],
+      ['Oficial múltiple', 7220.05],
+      ['Operador CNC: oficial superior', 7220.05],
+      ['Operador CNC: oficial múltiple superior', 7726.04],
+      ['Foguista con patente de 3.ª', 6406.81],
+      ['Foguista con patente de 2.ª', 6702.88],
+      ['Foguista con patente de 1.ª', 7236.25],
+      ['Chofer con registro de carga', 6406.81],
+      ['Chofer con registro profesional', 6702.88],
+      ['Chofer con registro de DNV', 7236.25]
+    ],
+    verificar: ['Horas por mes: se toman 200 (48 semanales); cambialas por las de tu recibo.', 'No están las categorías específicas de cada rama, los menores ni los aprendices.']
   },
   {
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'diciembre 2026',
@@ -144,8 +168,14 @@ window.CONVENIOS = [
   }
 ];
 
-window.convSueldo = function (c, basico, anios) {
-  if (c.porHora) basico = basico * 176;
+/* Convenios por hora: "horas" son las horas mensuales por defecto (176 si no se indica); el usuario las puede cambiar. */
+window.convHorasDef = c => c.horas || 176;
+window.convHoras = function (c, p) {
+  const el = document.getElementById(p + 'hs');
+  return (el && +el.value > 0) ? +el.value : convHorasDef(c);
+};
+window.convSueldo = function (c, basico, anios, horas) {
+  if (c.porHora) basico = basico * (horas || convHorasDef(c));
   const ant = c.antFijo ? c.antFijo * anios : basico * (c.antPct || 0) / 100 * anios;
   const pres = c.presSobreBasico ? basico * c.presSobreBasico / 100 : (basico + ant) * (c.presPct || 0) / 100;
   return { basico, ant, pres, total: basico + ant + pres };
@@ -155,7 +185,7 @@ window.convSueldo = function (c, basico, anios) {
 /* Adicionales propios de cada convenio (título, viáticos, sumas por categoría). */
 window.convAdicForm = function (c, p) {
   const e = s => String(s).replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
-  return (c.adic || []).map(a => a.ops
+  return (c.porHora ? `<label>Horas trabajadas en el mes<input id="${p}hs" type="number" min="1" max="300" value="${convHorasDef(c)}"></label>` : '') + (c.adic || []).map(a => a.ops
     ? `<label>${e(a.n)}<select id="${p}${a.id}">${a.ops.map((o, i) => `<option value="${i}">${e(o[0])}${o[1] ? ' ($ ' + Math.round(o[1]).toLocaleString('es-AR') + ')' : ''}</option>`).join('')}</select></label>`
     : `<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="${p}${a.id}" ${a.def !== false ? 'checked' : ''} style="width:22px;height:22px;min-height:0">${e(a.n)} ($ ${Math.round(a.monto).toLocaleString('es-AR')}${a.rem ? '' : ', no remunerativo'})</label>`).join('');
 };
@@ -173,6 +203,6 @@ window.convAdic = function (c, ci, p) {
 
 window.convPromedio = function (c) {
   if (!c.cats.length) return 0;
-  const b = c.cats.map(x => c.porHora ? x[1] * 176 : x[1]);
+  const b = c.cats.map(x => c.porHora ? x[1] * convHorasDef(c) : x[1]);
   return b.reduce((a, x) => a + x, 0) / b.length;
 };
