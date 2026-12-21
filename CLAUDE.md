@@ -20,10 +20,10 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Nada de generar calculadoras en masa sin revisión: calidad antes que cantidad.
 
 ## Criterios confirmados por el contador
-- Indemnización (Ley 27.802): base = mejor sueldo mensual normal y habitual (sin SAC, vacaciones ni premios no mensuales); tope 3 × promedio CCT con piso del 67%; mínimo un sueldo; sin indemnización ni preaviso en los primeros 6 meses; preaviso 1 mes (hasta 5 años) o 2 meses; integración del mes de despido; SAC sobre preaviso, integración y vacaciones como opción activada por defecto.
+- Indemnización (Ley 27.802): base = mejor sueldo mensual normal y habitual (sin SAC, vacaciones ni premios no mensuales); tope 3 × promedio CCT con piso del 67% (el piso está en el art. 245 LCT según la Ley 27.802, ya no es solo jurisprudencia); mínimo un sueldo; sin indemnización ni preaviso en los primeros 6 meses; preaviso 1 mes (hasta 5 años) o 2 meses; integración del mes de despido; SAC sobre preaviso, integración y vacaciones como opción activada por defecto.
 - Aguinaldo: 50% de la mejor remuneración mensual del semestre; proporcional por días trabajados en el semestre; neto estimado con 17% de aportes (sin Ganancias); vence 30/6 y 18/12 con 4 días hábiles de plazo.
 - Vacaciones: escala art. 150 (14/21/28/35 días, antigüedad al 31/12); valor día = sueldo/25 (art. 155, sin cambios por Ley 27.802); si trabajó menos de la mitad de los días hábiles del año, 1 día cada 20 trabajados (días hábiles aproximados, sin feriados).
-- Renuncia: liquidación final = días trabajados + SAC proporcional + vacaciones no gozadas (+SAC opcional); sin indemnización; preaviso del trabajador 15 días, solo como aviso (no se descuenta).
+- Renuncia: se presenta por telegrama gratuito o ante la autoridad administrativa del trabajo (art. 240 LCT, Ley 27.802). Liquidación final = días trabajados + SAC proporcional + vacaciones no gozadas (+SAC opcional); sin indemnización; preaviso del trabajador 15 días, solo como aviso (no se descuenta).
 - Horas extra: valor hora = sueldo ÷ (jornada semanal × 200/48); 50% lunes a sábado hasta las 13, 100% resto; aviso si supera 30 h/mes. La Ley 27.802 (banco de horas) no cambió los recargos.
 - IVA: alícuotas 21, 10,5, 27, 5 y 2,5%. Interés compuesto: TNA/12 capitalizada mensual, aporte mensual, inflación opcional para valor real.
 - Ganancias cuarta categoría: a pedido del contador, NO calcula las deducciones generales (art. 85): solo muestra sus topes 2026 con los números del usuario (`ganancias.topes_art85` + GNI y 5% de la ganancia neta) y un botón para consultar. Así se capta la consulta de Ganancias.
@@ -33,7 +33,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Ingresos Brutos ARBA: monotributista = cuota fija del régimen simplificado por categoría y actividad (art. 227 duodecies CF, se actualiza en febrero y agosto); régimen general = facturación del mes × alícuota de la actividad (Ley 15.558) según el tramo por ingresos del año anterior (7 tramos, general si supera $1.834.326.000), menos retenciones y percepciones. Datos en `iibb_arba` de `data/impuestos.json` (12 actividades comunes).
 - Calculadoras de `tools/pages_new.py` (dic. 2026), con datos en `data/impuestos.json`:
   - Sueldo neto: aportes 11+3+3 hasta el tope `seguridad_social.base_max` (Res. ANSES mensual), cuota sindical opcional, Ganancias estimada (anual ÷ 12 con SAC).
-  - Costo laboral: contribuciones 18% pyme / 20,4% grandes (Ley 27.541 art. 19) sobre base con tope y menos detracción $7.003,68, o 5% RIFL (Ley 27.802); obra social 6%; ART editable; SAC 1/12. El FAL no suma costo (se resta de contribuciones).
+  - Costo laboral: contribuciones 18% pyme / 20,4% grandes (Ley 27.541 art. 19) sobre base con tope y menos detracción $7.003,68, o 5% RIFL (Ley 27.802); obra social 6%; ART editable; SAC 1/12. El FAL no suma costo (se resta de contribuciones); pendiente de confirmar: con RIFL no habría esa resta y sí sumaría (rama `revision-2026-12-21`). RIFL: solo altas entre 1/5/2026 y 30/4/2027 (Ley 27.802 arts. 156 a 160).
   - Empleada doméstica: escala `casas_particulares` (CNTCP), por hora (×52/12 semanas) o mensual, antigüedad 1%/año, zona 31%.
   - Sueldo por convenio: usa `assets/convenios.js` (solo convenios con escala cargada).
   - Bienes Personales: MNI, casa-habitación y escala 0,5%/0,75% del período 2026 (`bienes_personales`); exentos depósitos y bonos; REIBP no paga. Gancho: la valuación de bienes.
@@ -48,6 +48,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - `assets/convenios.js`: escalas y adicionales de cada convenio (Comercio 130/75, UOM 260/75, SATSAID-ATVC 223/75, telefónicos FOETRA: Telecom móvil, Telefónica móvil, Telecom NOC y Claro, Sanidad 122/75, UOCRA 76/75, Gastronómicos 389/04). Es el único archivo a actualizar cuando cambian las paritarias: cambiar `mes`, `fuente` y los básicos de `cats`.
 - `assets/convenio-ui.js`: selector que se muestra arriba de cada calculadora (`<div id="conv">` + `initConvenio({...})`). Calcula básico + antigüedad + presentismo y carga el sueldo; en indemnización también carga el promedio del convenio para el tope (estimado como promedio de los básicos).
 - Cada convenio tiene una lista `verificar` con puntos que el contador todavía no confirmó; se muestran en pantalla como "A confirmar". Al confirmarlos, borrarlos de la lista.
+- Próximas escalas ya acordadas (dic. 2026): UOCRA +1,8% en enero y en febrero 2027; Sanidad tiene escala de enero en la misma acta; Comercio suma $20.000 al básico y baja $20.000 el no remunerativo cada mes hasta mayo 2027. SATSAID: 3,7% de diciembre sujeto a asambleas del 22/12/2026.
 - UOCRA: régimen de Fondo de Cese Laboral (Ley 22.250), la indemnización del art. 245 no aplica; se muestra un aviso.
 
 ## Agente de datos (automático, sin Claude)

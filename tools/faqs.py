@@ -6,14 +6,14 @@ FAQS = {
 'indemnizacion': [
  ('¿Cómo se calcula la indemnización por despido sin causa?', 'Es un mes de sueldo por cada año trabajado o fracción mayor a tres meses, tomando la mejor remuneración mensual, normal y habitual del último año. La Ley 27.802 aclara que no se cuentan el aguinaldo, las vacaciones ni los premios que no son mensuales.'),
  ('¿Qué conceptos cobro además de la indemnización?', 'El preaviso (si no te avisaron con anticipación), la integración del mes de despido, los días trabajados del mes, el aguinaldo proporcional y las vacaciones no gozadas, cada uno con su aguinaldo cuando corresponde.'),
- ('¿Hay un tope para la indemnización?', 'Sí. La base mensual no puede superar tres veces el promedio de las remuneraciones del convenio colectivo, pero la jurisprudencia admite que no se reduzca por debajo del 67% de tu mejor sueldo.'),
+ ('¿Hay un tope para la indemnización?', 'Sí. La base mensual no puede superar tres veces el promedio de las remuneraciones del convenio colectivo, pero ese tope no puede dejar la base por debajo del 67% de tu mejor sueldo (art. 245 de la Ley de Contrato de Trabajo, según la Ley 27.802).'),
  ('¿Me corresponde indemnización si trabajé menos de 6 meses?', 'No. Durante el período de prueba no hay indemnización por antigüedad ni preaviso, aunque sí cobrás los días trabajados, el aguinaldo y las vacaciones proporcionales.'),
  ('¿Cuánto preaviso me corresponde?', 'Un mes si tenés hasta 5 años de antigüedad y dos meses si tenés más. Si el empleador no te avisa con ese tiempo, te lo tiene que pagar.'),
 ],
 'liquidacion-final-renuncia': [
  ('¿Qué me pagan si renuncio?', 'Los días trabajados del mes, el aguinaldo proporcional del semestre y las vacaciones que no te tomaste, con su parte de aguinaldo. No hay indemnización.'),
  ('¿Tengo que dar preaviso si renuncio?', 'La ley pide avisar con 15 días de anticipación. Si no lo hacés, el empleador podría reclamarlo, pero en la práctica casi nunca se descuenta.'),
- ('¿Cómo se presenta la renuncia?', 'Por telegrama laboral gratuito o en forma digital según el sistema que habilite tu empleador. Conviene que quede una constancia con fecha.'),
+ ('¿Cómo se presenta la renuncia?', 'Por telegrama laboral gratuito o ante la autoridad administrativa del trabajo (art. 240 de la Ley de Contrato de Trabajo). Conviene que quede una constancia con fecha.'),
  ('¿Cuándo me tienen que pagar la liquidación final?', 'Dentro de los 4 días hábiles desde que termina la relación laboral, junto con el certificado de trabajo.'),
 ],
 'aguinaldo': [
@@ -55,7 +55,7 @@ FAQS = {
 ],
 'costo-laboral': [
  ('¿Cuánto le cuesta un empleado al empleador?', 'Además del sueldo, el empleador paga contribuciones a la seguridad social (18% o 20,4%), 6% de obra social, la ART y la parte proporcional del aguinaldo. En total suele ser entre 30% y 40% más que el sueldo bruto.'),
- ('¿Qué es el RIFL?', 'Es el Régimen de Incentivo a la Formalización Laboral de la Ley 27.802: para empleados nuevos que entran al régimen, las contribuciones bajan al 5% durante 48 meses.'),
+ ('¿Qué es el RIFL?', 'Es el Régimen de Incentivo a la Formalización Laboral de la Ley 27.802: para empleados nuevos que entran al régimen, las contribuciones bajan al 5% durante 48 meses. Vale para altas entre el 1/5/2026 y el 30/4/2027 y el trabajador tiene que cumplir alguna de las condiciones de la ley, por ejemplo, llevar 6 meses sin empleo registrado.'),
  ('¿Qué es la detracción?', 'Es un monto fijo por empleado que se resta de la base sobre la que se calculan las contribuciones, según la Ley 27.541.'),
  ('¿Cuánto cuesta la ART?', 'Cada aseguradora fija un porcentaje del sueldo más una suma fija según la actividad y el riesgo. Suele estar entre 2% y 5%.'),
 ],

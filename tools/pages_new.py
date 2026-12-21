@@ -71,7 +71,7 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
   rulesh='Qué paga el empleador además del sueldo',
   rules=[('Contribuciones', 'Jubilación, PAMI, asignaciones familiares y fondo de empleo: 18% para pymes y 20,4% para grandes empresas de comercio y servicios.'),
          ('Detracción', 'Por cada empleado se resta un monto fijo de $7.003,68 de la base de las contribuciones (Ley 27.541).'),
-         ('RIFL', 'La Ley 27.802 baja las contribuciones al 5% durante 48 meses para empleados nuevos que entren al régimen.'),
+         ('RIFL', 'La Ley 27.802 baja las contribuciones al 5% durante 48 meses para empleados nuevos que entren al régimen, con altas entre el 1/5/2026 y el 30/4/2027 (arts. 156 a 160).'),
          ('Obra social y ART', 'La obra social lleva 6% a cargo del empleador. La ART es un porcentaje más una suma fija que fija cada aseguradora.'),
          ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) se descuenta de las contribuciones: no suma costo.')],
   js=LOAD + GAN + """function calc(){
