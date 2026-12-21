@@ -22,32 +22,58 @@ window.CONVENIOS = [
     verificar: []
   },
   {
-    id: 'uom', nombre: 'Metalúrgicos UOM (Rama 17, mensualizados)', cct: '260/75', mes: 'noviembre 2026',
-    fuente: 'https://calcularsueldo.com.ar/?p=16718',
+    id: 'uom', nombre: 'Metalúrgicos UOM (Rama 17, mensualizados)', cct: '260/75', mes: 'diciembre 2026',
+    fuente: 'https://jorgevega.com.ar/pdfs/uom/2026-08-14/planillas.pdf',
     antPct: 1, presPct: 0,
-    noRem: 50000, noRemNota: 'Gratificación extraordinaria de $50.000 de noviembre; en diciembre y enero es de $40.000. En diciembre rige un aumento del 4% sobre los básicos y en enero otro 2%. Ingreso mínimo global de referencia: $1.187.653 (nov.), $1.219.153 (dic.) y $1.242.469 (ene.).',
+    noRem: 40000, noRemNota: 'Gratificación extraordinaria de $40.000 en diciembre y enero. En enero los básicos suben otro 2%. Ingreso mínimo global de referencia: $1.219.153 (dic.) y $1.242.469 (ene.).',
     cats: [
-      ['Administrativo de 1.ª', 901251.29], ['Administrativo de 2.ª', 1000218.13], ['Administrativo de 3.ª', 1154899.99], ['Administrativo de 4.ª', 1261330.39],
-      ['Técnico de 1.ª', 901251.29], ['Técnico de 2.ª', 1000372.62], ['Técnico de 3.ª', 1069235.81], ['Técnico de 4.ª', 1212900.30], ['Técnico de 5.ª', 1261379.61], ['Técnico de 6.ª', 1381074.47],
-      ['Auxiliar de 1.ª', 866985.94], ['Auxiliar de 2.ª', 943543.99], ['Auxiliar de 3.ª', 1073763.49]
+      ['Administrativo de 1.ª', 937301.34], ['Administrativo de 2.ª', 1040226.86], ['Administrativo de 3.ª', 1201095.99], ['Administrativo de 4.ª', 1311783.60],
+      ['Técnico de 1.ª', 937301.34], ['Técnico de 2.ª', 1040387.53], ['Técnico de 3.ª', 1112005.25], ['Técnico de 4.ª', 1261416.31], ['Técnico de 5.ª', 1311834.80], ['Técnico de 6.ª', 1436317.45],
+      ['Auxiliar de 1.ª', 901665.38], ['Auxiliar de 2.ª', 981285.75], ['Auxiliar de 3.ª', 1116714.03]
     ],
-    verificar: ['Falta cargar los básicos de diciembre 2026 (4% más): todavía no encontramos la planilla publicada.', 'Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios jornalizados cobran por hora y no están en esta lista.']
+    verificar: ['Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios que cobran por hora están en el otro convenio UOM de la lista.']
+  },
+  {
+    id: 'uom-hora', nombre: 'Metalúrgicos UOM (Rama 17, operarios por hora)', cct: '260/75', mes: 'diciembre 2026',
+    fuente: 'https://jorgevega.com.ar/pdfs/uom/2026-08-14/planillas.pdf',
+    porHora: true, horas: 200, antPct: 1, presPct: 0,
+    noRem: 40000, noRemNota: 'Se toman 200 horas por mes (48 semanales): cambialas por las de tu recibo. Gratificación extraordinaria de $40.000 en diciembre y enero. La antigüedad es 1% del valor hora por año (art. 27 del convenio). En enero los básicos suben otro 2%. Ingreso mínimo global de referencia: $1.219.153 (dic.) y $1.242.469 (ene.).',
+    cats: [
+      ['Ingresante', 4852.02],
+      ['Operario calificado', 5256.19],
+      ['Medio oficial', 5664.91],
+      ['Operario especializado', 6060.15],
+      ['Operario especializado múltiple', 6406.81],
+      ['Oficial', 6702.88],
+      ['Oficial múltiple', 7220.05],
+      ['Operador CNC: oficial superior', 7220.05],
+      ['Operador CNC: oficial múltiple superior', 7726.04],
+      ['Foguista con patente de 3.ª', 6406.81],
+      ['Foguista con patente de 2.ª', 6702.88],
+      ['Foguista con patente de 1.ª', 7236.25],
+      ['Chofer con registro de carga', 6406.81],
+      ['Chofer con registro profesional', 6702.88],
+      ['Chofer con registro de DNV', 7236.25]
+    ],
+    verificar: ['No están las categorías específicas de cada rama, los menores ni los aprendices.']
   },
   {
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'diciembre 2026',
     fuente: 'https://satsaid.com.ar/wp-content/uploads/2026/10/Acuerdo-Salarial-SATSAID-ATVC-Paritaria-2026-Septiembre-Octubre-2026-19-10-2026-1.pdf',
     antFijo: 18681.79, presSobreBasico: 10,
-    noRem: null, noRemNota: 'El viático general ya está sumado. Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. Hay una propuesta de 3,7% más para diciembre (no remunerativo hasta enero), sujeta a asambleas: no está sumada.',
+    noRem: null, noRemNota: 'El viático general ya está sumado. Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. El aumento del 3,7% de diciembre es no remunerativo hasta el 31/1/2027 y pasa a ser remunerativo el 1/2/2027: está sumado aparte, neto de aportes, con el mismo cálculo de las actas anteriores.',
     adic: [
       { id: 'tit', n: 'Adicional por título', rem: true, ops: [['Sin título', 0], ['Secundario', 88434.05], ['Terciario', 176868.09]] },
       { id: 'via', n: 'Viático general', rem: false, monto: 201136.29, def: true }
     ],
+    noRemCatN: 'Asignación no remunerativa de diciembre (3,7%, estimada)',
+    noRemCat: [68269.94, 65030.29, 61603.90, 58567.44, 55663.53, 52961.09, 50389.49, 47946.99, 45636.21, 42862.32, 40882.97, 39001.87],
     cats: [
       ['Grupo 1', 1868178.79], ['Grupo 2', 1768680.94], ['Grupo 3', 1663447.80], ['Grupo 4', 1570190.21],
       ['Grupo 5', 1481003.92], ['Grupo 6', 1398005.25], ['Grupo 7', 1319024.88], ['Grupo 8', 1244009.41],
       ['Grupo 9', 1173039.67], ['Grupo 10', 1087846.47], ['Grupo 11', 1027055.58], ['Grupo 12', 969282.29]
     ],
-    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Si se aprueba el 3,7% adicional de diciembre 2026.']
+    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Montos exactos del 3,7% de diciembre 2026: son estimados hasta que el sindicato publique la grilla.']
   },
   {
     id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'octubre 2026',
@@ -172,12 +198,18 @@ window.CONVENIOS = [
       ['Nivel 7, establecimiento Especial', 2128704]
     ],
     noRemNota: 'La escala cruza la clase del establecimiento (D a Especial) con la función del trabajador (1 a 7).',
-    verificar: ['Escala provisoria: básicos de septiembre 2026 + 8,03%, con una sola fuente.', 'Faltan los adicionales: antigüedad por tramos (art. 11.3), asistencia y alimentación.']
+    verificar: ['Escala provisoria: básicos de septiembre 2026 + 8,03%. El 16/12/2026 se firmó un acuerdo cuyos básicos de octubre a diciembre dan unos $10 más (nivel 1 D: $1.070.106), con sumas no remunerativas aparte y básicos nuevos en enero y abril de 2027. Falta la planilla completa firmada.', 'Faltan los adicionales: antigüedad por tramos (art. 11.3), asistencia y alimentación.']
   }
 ];
 
-window.convSueldo = function (c, basico, anios) {
-  if (c.porHora) basico = basico * 176;
+/* Convenios por hora: "horas" son las horas mensuales por defecto (176 si no se indica); el usuario las puede cambiar. */
+window.convHorasDef = c => c.horas || 176;
+window.convHoras = function (c, p) {
+  const el = document.getElementById(p + 'hs');
+  return (el && +el.value > 0) ? +el.value : convHorasDef(c);
+};
+window.convSueldo = function (c, basico, anios, horas) {
+  if (c.porHora) basico = basico * (horas || convHorasDef(c));
   const ant = c.antFijo ? c.antFijo * anios : basico * (c.antPct || 0) / 100 * anios;
   const pres = c.presSobreBasico ? basico * c.presSobreBasico / 100 : (basico + ant) * (c.presPct || 0) / 100;
   return { basico, ant, pres, total: basico + ant + pres };
@@ -187,7 +219,7 @@ window.convSueldo = function (c, basico, anios) {
 /* Adicionales propios de cada convenio (título, viáticos, sumas por categoría). */
 window.convAdicForm = function (c, p) {
   const e = s => String(s).replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
-  return (c.adic || []).map(a => a.ops
+  return (c.porHora ? `<label>Horas trabajadas en el mes<input id="${p}hs" type="number" min="1" max="300" value="${convHorasDef(c)}"></label>` : '') + (c.adic || []).map(a => a.ops
     ? `<label>${e(a.n)}<select id="${p}${a.id}">${a.ops.map((o, i) => `<option value="${i}">${e(o[0])}${o[1] ? ' ($ ' + Math.round(o[1]).toLocaleString('es-AR') + ')' : ''}</option>`).join('')}</select></label>`
     : `<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="${p}${a.id}" ${a.def !== false ? 'checked' : ''} style="width:22px;height:22px;min-height:0">${e(a.n)} ($ ${Math.round(a.monto).toLocaleString('es-AR')}${a.rem ? '' : ', no remunerativo'})</label>`).join('');
 };
@@ -205,6 +237,6 @@ window.convAdic = function (c, ci, p) {
 
 window.convPromedio = function (c) {
   if (!c.cats.length) return 0;
-  const b = c.cats.map(x => c.porHora ? x[1] * 176 : x[1]);
+  const b = c.cats.map(x => c.porHora ? x[1] * convHorasDef(c) : x[1]);
   return b.reduce((a, x) => a + x, 0) / b.length;
 };

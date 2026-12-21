@@ -29,8 +29,8 @@ window.initConvenio = function (o) {
     if (c.aviso) h += `<p class="cvw">${esc(c.aviso)}</p>`;
     if (c.cats.length) {
       const k = c.cats[+$('cvcat').value] || c.cats[0];
-      const s = convSueldo(c, k[1], +$('cvant').value || 0), ad = convAdic(c, +$('cvcat').value || 0, 'cva');
-      h += `<div class="cvl"><span>Básico${c.porHora ? ' (176 h)' : ''}</span><b>${fmt(s.basico)}</b></div>`;
+      const s = convSueldo(c, k[1], +$('cvant').value || 0, convHoras(c, 'cva')), ad = convAdic(c, +$('cvcat').value || 0, 'cva');
+      h += `<div class="cvl"><span>Básico${c.porHora ? ' (' + convHoras(c, 'cva') + ' h × ' + k[1].toLocaleString('es-AR') + ')' : ''}</span><b>${fmt(s.basico)}</b></div>`;
       if (s.ant) h += `<div class="cvl"><span>Antigüedad</span><b>${fmt(s.ant)}</b></div>`;
       if (s.pres) h += `<div class="cvl"><span>${c.porHora ? 'Asistencia' : 'Presentismo'}</span><b>${fmt(s.pres)}</b></div>`;
       ad.items.forEach(x => { h += `<div class="cvl"><span>${esc(x[0])}${x[2] ? '' : ' (no rem.)'}</span><b>${fmt(x[1])}</b></div>`; });
@@ -45,7 +45,7 @@ window.initConvenio = function (o) {
     const u = $('cvuse');
     if (u) u.addEventListener('click', () => {
       const k = c.cats[+$('cvcat').value] || c.cats[0];
-      const s = convSueldo(c, k[1], +$('cvant').value || 0), ad = convAdic(c, +$('cvcat').value || 0, 'cva');
+      const s = convSueldo(c, k[1], +$('cvant').value || 0, convHoras(c, 'cva')), ad = convAdic(c, +$('cvcat').value || 0, 'cva');
       $(o.sueldo).value = Math.round(s.total + ad.rem);
       if (o.cct && $(o.cct)) $(o.cct).value = Math.round(convPromedio(c));
       $(o.sueldo).dispatchEvent(new Event('input', { bubbles: true }));
@@ -60,7 +60,7 @@ window.initConvenio = function (o) {
     $('cvcat').innerHTML = cur.cats.map((k, i) => `<option value="${i}">${esc(k[0])}</option>`).join('') || '<option>Sin escala cargada</option>';
     const y = years(); if (y !== null) $('cvant').value = y;
     $('cvadic').innerHTML = convAdicForm(cur, 'cva');
-    $('cvadic').querySelectorAll('input,select').forEach(e => { e.addEventListener('input', ev => { ev.stopPropagation(); draw(); }); e.addEventListener('change', draw); });
+    $('cvadic').querySelectorAll('input,select').forEach(e => { e.addEventListener('input', ev => { ev.stopPropagation(); draw(); }); });
     draw();
   });
   $('cvcat').addEventListener('change', draw);

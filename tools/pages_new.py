@@ -73,7 +73,11 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
          ('Detracción', 'Por cada empleado se resta un monto fijo de $7.003,68 de la base de las contribuciones (Ley 27.541).'),
          ('RIFL', 'La Ley 27.802 baja las contribuciones al 5% durante 48 meses para empleados nuevos que entren al régimen, con altas entre el 1/5/2026 y el 30/4/2027 (arts. 156 a 160).'),
          ('Obra social y ART', 'La obra social lleva 6% a cargo del empleador. La ART es un porcentaje más una suma fija que fija cada aseguradora.'),
+<<<<<<< HEAD
          ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) rige desde los sueldos de diciembre de 2026. En el régimen general se descuenta de las contribuciones y no suma costo; con RIFL no hay esa reducción y se paga aparte (Ley 27.802, arts. 60 y 76).')],
+=======
+         ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) rige desde los sueldos de diciembre de 2026. En el régimen general se descuenta de las contribuciones y no suma costo; con RIFL no hay esa reducción y se paga aparte (Ley 27.802, arts. 60 y 76; Decreto 408/2026, art. 24; RG ARCA 5907/2026, arts. 8 y 15).')],
+>>>>>>> main
   js=LOAD + GAN + """function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.seguridad_social){tot.textContent='$ 0';sum.textContent='Cargando datos oficiales...';rows.innerHTML='';return}
@@ -163,12 +167,12 @@ function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.seguridad_social||!CV.length){tot.textContent='$ 0';sum.textContent='Cargando...';rows.innerHTML='';return}
   if($('cv').value!==cvAnt){cvAnt=$('cv').value;cats()}
-  const c=CV[+$('cv').value],k=c.cats[+$('ct').value]||c.cats[0],s=convSueldo(c,k[1],Math.max(0,+$('an').value||0)),si=num($('sin').value)/100;
+  const c=CV[+$('cv').value],k=c.cats[+$('ct').value]||c.cats[0],s=convSueldo(c,k[1],Math.max(0,+$('an').value||0),convHoras(c,'ad')),si=num($('sin').value)/100;
   const ad=convAdic(c,+$('ct').value||0,'ad'),orem=num($('orem').value),onr=num($('onr').value),rem=s.total+ad.rem+orem,nr=ad.noRem+onr;
   const a=aportes(rem),sind=(rem+nr)*si,g=ganMensual(rem,true,false,0),neto=rem+nr-a.jub-a.pami-a.os-sind-g;
   tot.textContent=fmt(neto);
   sum.textContent=`${k[0]} · ${c.nombre}. Escala de ${c.mes}.`;
-  rows.innerHTML=row('Básico',fmt(s.basico),c.porHora?'Valor hora × 176 horas.':'')+(s.ant?row('Antigüedad',fmt(s.ant),''):'')+(s.pres?row('Presentismo',fmt(s.pres),''):'')
+  rows.innerHTML=row('Básico',fmt(s.basico),c.porHora?`Valor hora ($ ${k[1].toLocaleString('es-AR')}) × ${convHoras(c,'ad')} horas.`:'')+(s.ant?row('Antigüedad',fmt(s.ant),''):'')+(s.pres?row('Presentismo',fmt(s.pres),''):'')
    +ad.items.map(x=>row(x[0],(x[2]?'':'+ ')+fmt(x[1]),x[2]?'':'No remunerativo: no paga aportes.')).join('')
    +(orem?row('Otros remunerativos','+ '+fmt(orem),'Lo que cargaste de tu recibo.'):'')
    +row('Sueldo bruto remunerativo',fmt(rem),'Base de aportes, aguinaldo e indemnización.')
@@ -176,7 +180,7 @@ function calc(){
    +row('Aportes (17%)','− '+fmt(a.jub+a.pami+a.os),'Jubilación, PAMI y obra social.')+(sind?row('Cuota sindical','− '+fmt(sind),''):'')
    +(g?row('Ganancias (estimado)','− '+fmt(g),''):'')+row('Neto en mano',fmt(neto),'')
    +row('Fuente','Escala '+c.mes,`<a href="${c.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver fuente</a>.`);
-  const tabla=c.cats.map(x=>{const t=convSueldo(c,x[1],Math.max(0,+$('an').value||0)).total;return `<div class="row"><b>${x[0]}</b><span class="v">${fmt(t)}</span></div>`}).join('');
+  const tabla=c.cats.map(x=>{const t=convSueldo(c,x[1],Math.max(0,+$('an').value||0),convHoras(c,'ad')).total;return `<div class="row"><b>${x[0]}</b><span class="v">${fmt(t)}</span></div>`}).join('');
   msg.innerHTML=(c.aviso?`<div class="warn">${c.aviso}</div>`:'')+`<div class="rows"><div class="row"><b>Todas las categorías de ${c.nombre} (bruto)</b><span></span></div>${tabla}</div>`
    +'<div class="topes"><h3>¿Tu recibo no coincide?</h3><p>Revisamos tu recibo de sueldo y vemos si te están pagando lo que corresponde.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero que revisen mi recibo</button></div>';
   last=`${c.nombre} · ${k[0]}\\nBruto remunerativo: ${fmt(rem)}\\nNo remunerativo: ${fmt(nr)}\\nNeto estimado: ${fmt(neto)}\\nResultado orientativo.`;

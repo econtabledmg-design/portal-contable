@@ -184,7 +184,7 @@ function calc(){
   let ant=prueba?0:Math.max(base*per,S);
 
   const y=egr.getFullYear(),m=egr.getMonth(),d=egr.getDate(),DM=dim(y,m);
-  const pm=prueba||pre?0:(mo>=60?2:1),preav=S*pm;
+  const pm=prueba||pre?0:(mo>60||(mo===60&&xd>0)?2:1),preav=S*pm;
   const integ=prueba||pre||d===DM?0:S/DM*(DM-d);
   const dias=S/DM*d;
 
@@ -192,7 +192,7 @@ function calc(){
   const sacp=S/2*((egr-from)/DAY+1)/((semF-semI)/DAY);
 
   const dec=new Date(y,11,31),aa=(dec-ing)/DAY/365.25;
-  const vd=aa<5?14:aa<10?21:aa<20?28:35;
+  const vd=aa<=5?14:aa<=10?21:aa<=20?28:35;
   const yI=new Date(y,0,1),fy=ing>yI?ing:yI,wd=(egr-fy)/DAY+1;
   const vdays=Math.max(0,vd*wd/365-vg),vac=S/25*vdays;
 
