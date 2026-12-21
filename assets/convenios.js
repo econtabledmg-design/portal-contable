@@ -37,7 +37,7 @@ window.CONVENIOS = [
     id: 'uom-hora', nombre: 'Metalúrgicos UOM (Rama 17, operarios por hora)', cct: '260/75', mes: 'diciembre 2026',
     fuente: 'https://jorgevega.com.ar/pdfs/uom/2026-08-14/planillas.pdf',
     porHora: true, horas: 200, antPct: 1, presPct: 0,
-    noRem: 40000, noRemNota: 'Gratificación extraordinaria de $40.000 en diciembre y enero. La antigüedad es 1% del valor hora por año (art. 27 del convenio). En enero los básicos suben otro 2%. Ingreso mínimo global de referencia: $1.219.153 (dic.) y $1.242.469 (ene.).',
+    noRem: 40000, noRemNota: 'Se toman 200 horas por mes (48 semanales): cambialas por las de tu recibo. Gratificación extraordinaria de $40.000 en diciembre y enero. La antigüedad es 1% del valor hora por año (art. 27 del convenio). En enero los básicos suben otro 2%. Ingreso mínimo global de referencia: $1.219.153 (dic.) y $1.242.469 (ene.).',
     cats: [
       ['Ingresante', 4852.02],
       ['Operario calificado', 5256.19],
@@ -55,7 +55,7 @@ window.CONVENIOS = [
       ['Chofer con registro profesional', 6702.88],
       ['Chofer con registro de DNV', 7236.25]
     ],
-    verificar: ['Horas por mes: se toman 200 (48 semanales); cambialas por las de tu recibo.', 'No están las categorías específicas de cada rama, los menores ni los aprendices.']
+    verificar: ['No están las categorías específicas de cada rama, los menores ni los aprendices.']
   },
   {
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'diciembre 2026',
