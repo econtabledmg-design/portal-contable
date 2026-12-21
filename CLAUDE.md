@@ -95,10 +95,10 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - Agente de Instagram (tarea programada de Claude, domingos y miércoles 19:13): prepara 2 posteos con datos de `data/*.json` y los programa directamente en Buffer (autorizado por el dueño el 20/12/2026); le avisa al celular qué programó y él puede frenarlos desde Buffer. Si algo falla o el dato no está confirmado, quedan como borrador.
 
 ## Tareas programadas de Claude (agentes)
-Creadas desde un chat suelto (antes de usar Projects). IDs para encontrarlas con list_triggers:
-- Revisión semanal: `trig_01PRhBpHbxsPDa35Y7XHhQwP` (lunes 8:56).
-- Agente impositivo: `trig_01SZBGdsejY76LGrzPme2HQt` (miércoles 7:42, incluye el módulo del CPCE).
-- Agente de temporada SEO: `trig_018Fd2KDTHG2cw8M2UTkmjkN` (día 1 de cada mes, 10:23).
-- Agente de Instagram: `trig_01Xtm3NcCS5BiD59WndTnoBM` (domingos y miércoles 19:13, usa el conector Buffer; muestra los posteos al dueño y los programa solo con su ok).
-Al pasar el trabajo a un Project: recrear cada una desde el proyecto con el mismo prompt y horario, comprobar que quedó creada y recién ahí desactivar la vieja (no borrarla).
+Viven en el Project "Estudio DMG" de Claude (migradas el 21/12/2026; cada corrida abre un hilo nuevo en el proyecto y usa los conectores y el modelo del proyecto). IDs para encontrarlas con list_triggers:
+- Revisión semanal: `trig_015ixjWR582Cn7WXBSP1DgRE` (lunes 8:56).
+- Agente impositivo: `trig_01PVL4xMV7K3TuywPUfh93QB` (miércoles 7:42, incluye el módulo del CPCE).
+- Agente de temporada SEO: `trig_01TNbL31BbCuhSKsBznfWrTz` (día 1 de cada mes, 10:23).
+- Agente de Instagram: `trig_01CAujELR8JTtXurxZtRLn4K` (domingos y miércoles 19:13, usa el conector Buffer; programa directo en @estudio_dmg, autorizado por el dueño el 20/12/2026).
+Las viejas, creadas desde un chat suelto, quedaron desactivadas sin borrar: `trig_01PRhBpHbxsPDa35Y7XHhQwP`, `trig_01SZBGdsejY76LGrzPme2HQt`, `trig_018Fd2KDTHG2cw8M2UTkmjkN`, `trig_01Xtm3NcCS5BiD59WndTnoBM`.
 Pendiente del dueño ("punto 2"): confirmar los criterios marcados "A confirmar" (sellos vivienda única, autónomos por defecto, obra social en monotributo vs RI, tope de contribuciones en costo laboral, listas `verificar` de convenios incluido SATSAID).
