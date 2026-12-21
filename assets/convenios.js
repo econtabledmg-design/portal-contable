@@ -22,32 +22,34 @@ window.CONVENIOS = [
     verificar: []
   },
   {
-    id: 'uom', nombre: 'Metalúrgicos UOM (Rama 17, mensualizados)', cct: '260/75', mes: 'noviembre 2026',
-    fuente: 'https://calcularsueldo.com.ar/?p=16718',
+    id: 'uom', nombre: 'Metalúrgicos UOM (Rama 17, mensualizados)', cct: '260/75', mes: 'diciembre 2026',
+    fuente: 'https://jorgevega.com.ar/pdfs/uom/2026-08-14/planillas.pdf',
     antPct: 1, presPct: 0,
-    noRem: 50000, noRemNota: 'Gratificación extraordinaria de $50.000 de noviembre; en diciembre y enero es de $40.000. En diciembre rige un aumento del 4% sobre los básicos y en enero otro 2%. Ingreso mínimo global de referencia: $1.187.653 (nov.), $1.219.153 (dic.) y $1.242.469 (ene.).',
+    noRem: 40000, noRemNota: 'Gratificación extraordinaria de $40.000 en diciembre y enero. En enero los básicos suben otro 2%. Ingreso mínimo global de referencia: $1.219.153 (dic.) y $1.242.469 (ene.).',
     cats: [
-      ['Administrativo de 1.ª', 901251.29], ['Administrativo de 2.ª', 1000218.13], ['Administrativo de 3.ª', 1154899.99], ['Administrativo de 4.ª', 1261330.39],
-      ['Técnico de 1.ª', 901251.29], ['Técnico de 2.ª', 1000372.62], ['Técnico de 3.ª', 1069235.81], ['Técnico de 4.ª', 1212900.30], ['Técnico de 5.ª', 1261379.61], ['Técnico de 6.ª', 1381074.47],
-      ['Auxiliar de 1.ª', 866985.94], ['Auxiliar de 2.ª', 943543.99], ['Auxiliar de 3.ª', 1073763.49]
+      ['Administrativo de 1.ª', 937301.34], ['Administrativo de 2.ª', 1040226.86], ['Administrativo de 3.ª', 1201095.99], ['Administrativo de 4.ª', 1311783.60],
+      ['Técnico de 1.ª', 937301.34], ['Técnico de 2.ª', 1040387.53], ['Técnico de 3.ª', 1112005.25], ['Técnico de 4.ª', 1261416.31], ['Técnico de 5.ª', 1311834.80], ['Técnico de 6.ª', 1436317.45],
+      ['Auxiliar de 1.ª', 901665.38], ['Auxiliar de 2.ª', 981285.75], ['Auxiliar de 3.ª', 1116714.03]
     ],
-    verificar: ['Falta cargar los básicos de diciembre 2026 (4% más): todavía no encontramos la planilla publicada.', 'Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios jornalizados cobran por hora y no están en esta lista.']
+    verificar: ['Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios jornalizados cobran por hora y no están en esta lista.']
   },
   {
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'diciembre 2026',
     fuente: 'https://satsaid.com.ar/wp-content/uploads/2026/10/Acuerdo-Salarial-SATSAID-ATVC-Paritaria-2026-Septiembre-Octubre-2026-19-10-2026-1.pdf',
     antFijo: 18681.79, presSobreBasico: 10,
-    noRem: null, noRemNota: 'El viático general ya está sumado. Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. Hay una propuesta de 3,7% más para diciembre (no remunerativo hasta enero), sujeta a asambleas: no está sumada.',
+    noRem: null, noRemNota: 'El viático general ya está sumado. Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. El aumento del 3,7% de diciembre es no remunerativo hasta el 31/1/2027 y pasa a ser remunerativo el 1/2/2027: está sumado aparte, neto de aportes, con el mismo cálculo de las actas anteriores.',
     adic: [
       { id: 'tit', n: 'Adicional por título', rem: true, ops: [['Sin título', 0], ['Secundario', 88434.05], ['Terciario', 176868.09]] },
       { id: 'via', n: 'Viático general', rem: false, monto: 201136.29, def: true }
     ],
+    noRemCatN: 'Asignación no remunerativa de diciembre (3,7%, estimada)',
+    noRemCat: [68269.94, 65030.29, 61603.90, 58567.44, 55663.53, 52961.09, 50389.49, 47946.99, 45636.21, 42862.32, 40882.97, 39001.87],
     cats: [
       ['Grupo 1', 1868178.79], ['Grupo 2', 1768680.94], ['Grupo 3', 1663447.80], ['Grupo 4', 1570190.21],
       ['Grupo 5', 1481003.92], ['Grupo 6', 1398005.25], ['Grupo 7', 1319024.88], ['Grupo 8', 1244009.41],
       ['Grupo 9', 1173039.67], ['Grupo 10', 1087846.47], ['Grupo 11', 1027055.58], ['Grupo 12', 969282.29]
     ],
-    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Si se aprueba el 3,7% adicional de diciembre 2026.']
+    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Montos exactos del 3,7% de diciembre 2026: son estimados hasta que el sindicato publique la grilla.']
   },
   {
     id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'octubre 2026',
