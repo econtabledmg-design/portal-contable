@@ -73,7 +73,7 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
          ('Detracción', 'Por cada empleado se resta un monto fijo de $7.003,68 de la base de las contribuciones (Ley 27.541).'),
          ('RIFL', 'La Ley 27.802 baja las contribuciones al 5% durante 48 meses para empleados nuevos que entren al régimen, con altas entre el 1/5/2026 y el 30/4/2027 (arts. 156 a 160).'),
          ('Obra social y ART', 'La obra social lleva 6% a cargo del empleador. La ART es un porcentaje más una suma fija que fija cada aseguradora.'),
-         ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) se descuenta de las contribuciones: no suma costo.')],
+         ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) rige desde los sueldos de diciembre de 2026. En el régimen general se descuenta de las contribuciones y no suma costo; con RIFL no hay esa reducción y se paga aparte (Ley 27.802, arts. 60 y 76).')],
   js=LOAD + GAN + """function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.seguridad_social){tot.textContent='$ 0';sum.textContent='Cargando datos oficiales...';rows.innerHTML='';return}
@@ -81,13 +81,13 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
   if(!S){tot.textContent='$ 0';sum.textContent='Cargá el sueldo bruto.';rows.innerHTML='';return}
   const base=Math.min(Math.max(S,D.seguridad_social.base_min),D.seguridad_social.base_max);
   const al=rf?C.rifl:($('tip').value==='g'?C.general_grandes:C.general_pymes);
-  const contr=rf?base*al/100:Math.max(0,base-C.detraccion)*al/100,os=base*C.obra_social/100,ar=S*art;
-  const mes=S+contr+os+ar,prov=sac?mes/12:0,total=mes+prov;
+  const contr=rf?base*al/100:Math.max(0,base-C.detraccion)*al/100,os=base*C.obra_social/100,ar=S*art,fp=$('tip').value==='g'?C.fal_resto:C.fal_pyme,fal=rf?base*fp/100:0;
+  const mes=S+contr+os+ar+fal,prov=sac?mes/12:0,total=mes+prov;
   tot.textContent=fmt(total);
   sum.textContent=`Por cada $ 100 de sueldo, el empleado le cuesta al empleador unos ${fmt(total/S*100)}.`;
   rows.innerHTML=row('Sueldo bruto',fmt(S),'')
    +row(`Contribuciones (${pc(al)})`,fmt(contr),rf?'RIFL: 2% seguridad social + 3% PAMI, por 48 meses.':`Sobre el sueldo menos la detracción de ${fmt(C.detraccion)}.`)
-   +row('Obra social (6%)',fmt(os),'')+row('ART',fmt(ar),pc(art*100)+' del sueldo (estimado).')
+   +(rf?row(`FAL (${pc(fp)})`,fmt(fal),'Con RIFL no se resta de las contribuciones.'):'')+row('Obra social (6%)',fmt(os),'')+row('ART',fmt(ar),pc(art*100)+' del sueldo (estimado).')
    +(sac?row('Aguinaldo proporcional',fmt(prov),'1/12 del costo mensual, para tenerlo previsto.'):'')
    +row('Costo anual',fmt(total*12),'Doce meses con aguinaldo.')
    +row('Fuente','ARCA · ANSES',`${C.norma}. Topes de base: ${D.seguridad_social.norma}.`);

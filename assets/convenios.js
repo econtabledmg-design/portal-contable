@@ -134,11 +134,45 @@ window.CONVENIOS = [
     verificar: ['Horas mensuales (176) y forma de cálculo del 20% de asistencia.', 'Vigencia de la Ley 22.250 tras la Ley 27.802.']
   },
   {
-    id: 'gastro', nombre: 'Gastronómicos UTHGRA-FEHGRA', cct: '389/04', mes: '',
-    fuente: 'https://mundoempresarial.ar/escala-salarial-gastronomicos-2026/',
-    antPct: 0, presPct: 0, cats: [],
-    noRemNota: 'La escala cruza la clase del establecimiento (D a Especial) con la función del trabajador (1 a 7). Todavía no está cargada: usá el sueldo de tu recibo.',
-    verificar: ['Cargar la escala vigente y los adicionales (antigüedad, presentismo, alimentación).']
+    id: 'gastro', nombre: 'Gastronómicos UTHGRA-FEHGRA', cct: '389/04', mes: 'diciembre 2026 (provisoria)',
+    fuente: 'https://www.asistentelaboralargentino.com/escalas/gastronomicos-uthgra-389-04.html',
+    antPct: 0, presPct: 0, cats: [
+      ['Nivel 1, establecimiento D', 1070097],
+      ['Nivel 1, establecimiento C', 1094718],
+      ['Nivel 1, establecimiento B', 1121481],
+      ['Nivel 1, establecimiento A', 1160574],
+      ['Nivel 1, establecimiento Especial', 1303683],
+      ['Nivel 2, establecimiento D', 1132079],
+      ['Nivel 2, establecimiento C', 1167106],
+      ['Nivel 2, establecimiento B', 1190841],
+      ['Nivel 2, establecimiento A', 1232627],
+      ['Nivel 2, establecimiento Especial', 1384158],
+      ['Nivel 3, establecimiento D', 1187400],
+      ['Nivel 3, establecimiento C', 1240704],
+      ['Nivel 3, establecimiento B', 1275073],
+      ['Nivel 3, establecimiento A', 1318904],
+      ['Nivel 3, establecimiento Especial', 1450123],
+      ['Nivel 4, establecimiento D', 1250862],
+      ['Nivel 4, establecimiento C', 1291048],
+      ['Nivel 4, establecimiento B', 1315419],
+      ['Nivel 4, establecimiento A', 1387233],
+      ['Nivel 4, establecimiento Especial', 1539016],
+      ['Nivel 5, establecimiento D', 1308222],
+      ['Nivel 5, establecimiento C', 1343264],
+      ['Nivel 5, establecimiento B', 1373384],
+      ['Nivel 5, establecimiento A', 1465445],
+      ['Nivel 5, establecimiento Especial', 1602480],
+      ['Nivel 6, establecimiento D', 1395776],
+      ['Nivel 6, establecimiento C', 1444562],
+      ['Nivel 6, establecimiento B', 1495880],
+      ['Nivel 6, establecimiento A', 1544808],
+      ['Nivel 6, establecimiento Especial', 1647248],
+      ['Nivel 7, establecimiento B', 1661822],
+      ['Nivel 7, establecimiento A', 1988788],
+      ['Nivel 7, establecimiento Especial', 2128704]
+    ],
+    noRemNota: 'La escala cruza la clase del establecimiento (D a Especial) con la función del trabajador (1 a 7).',
+    verificar: ['Escala provisoria: básicos de septiembre 2026 + 8,03%, con una sola fuente.', 'Faltan los adicionales: antigüedad por tramos (art. 11.3), asistencia y alimentación.']
   }
 ];
 
