@@ -115,20 +115,20 @@ function calc(){
 # ---------------------------------------------------------------- Comparador
 build('donde-invertir-pesos', conv='', scripts=FIN_S, nota=NOTA_INV,
   title='¿Dónde rinde más tu plata? Comparador de plazo fijo, UVA, FCI y billeteras 2026 | Estudio DMG',
-  desc='Compará en un solo lugar cuánto ganás con un plazo fijo, un plazo fijo UVA, un fondo money market o una billetera virtual, con tasas de hoy y contra la inflación.',
+  desc='Compará cuánto ganás con un plazo fijo, un plazo fijo UVA, un fondo money market o billeteras como Mercado Pago, Ualá, Naranja X y Personal Pay, con tasas de hoy y contra la inflación.',
   h1='¿Dónde rinde más tu plata?',
   lead='Cargá cuánto querés invertir y por cuánto tiempo. Te comparamos las opciones en pesos con las tasas de hoy y te decimos cuáles le ganan a la inflación.',
-  law='Datos del día: BCRA (plazos fijos), CAFCI (fondos) y billeteras que informan su tasa',
+  law='Datos del día: BCRA (plazos fijos), CAFCI (fondos, Mercado Pago y Personal Pay) y tasas que publican Ualá, Naranja X y otras billeteras',
   form=('    <label>Monto<input id="mon" inputmode="decimal" value="1000000"></label>\n'
         '    <label>Días<input id="dias" type="number" min="1" max="1095" value="90"></label>\n'
         '    <label>Inflación mensual que esperás (%)<input id="inf" inputmode="decimal" value="2"><small id="infh">Para saber si le ganás a la inflación.</small></label>\n'
-        '    <label>Tasa de tu billetera o cuenta (TNA %)<input id="bil" inputmode="decimal" placeholder="Ej.: Mercado Pago, Ualá, Naranja X"><small>Opcional. La ves en la app.</small></label>'),
+        '    <label>Tasa de tu billetera o cuenta (TNA %)<input id="bil" inputmode="decimal" placeholder="Ej.: la de tu banco u otra app"><small>Opcional, si usás otra billetera o cuenta. La ves en la app.</small></label>'),
   totlabel='La opción que más rinde',
   rulesh='Cómo comparamos las opciones',
   rules=[('Plazo fijo', 'El banco que más paga hoy según el BCRA, renovando cada 30 días. Tasa fija y seguro de depósitos.'),
          ('Plazo fijo UVA', 'Ajusta por inflación más una tasa fija. Necesita al menos 90 días.'),
          ('Fondo money market', 'El que mejor rindió últimamente. Se rescata en el momento, pero el rendimiento no está garantizado.'),
-         ('Billeteras', 'Las que informan su tasa en forma pública, más la tuya si la cargás. Suelen tener topes de monto.'),
+         ('Billeteras', 'Mercado Pago y Personal Pay invierten tu saldo en un fondo money market: usamos lo que rindió ese fondo según CAFCI. Ualá y Naranja X pagan una tasa fija hasta un tope de monto: la tomamos de su sitio. También sumamos otras que informan su tasa, y la tuya si la cargás.'),
          ('Contra la inflación', 'Ganancia real es lo que te queda después de descontar la inflación que cargaste.')],
   js=COMUN + """let PF=null,U=null,F=null,MK=null;
 function calc(){
@@ -141,6 +141,14 @@ function calc(){
   if(U&&U.length){const b=U.filter(x=>!x.min||x.min<=M).sort((a,c)=>c.tea-a.tea)[0];
     if(b)op.push(d>=90?{n:'Plazo fijo UVA',det:`${b.banco} · inflación + ${pc(b.tea)}`,f:M*fi*Math.pow(1+b.tea/100,d/365)}:{n:'Plazo fijo UVA',det:'Necesita 90 días o más',f:null})}
   if(F&&F.tipos&&F.tipos.mercadoDinero&&F.tipos.mercadoDinero.fondos.length){const b=F.tipos.mercadoDinero.fondos[0];op.push({n:'Fondo money market',det:`${b.fondo} · TEA ${pc(b.tea)}`,f:fin(M,b.tea,d)})}
+  const hoyS=new Date().toISOString().slice(0,10);
+  if(F&&F.billeteras_conocidas)F.billeteras_conocidas.forEach(b=>{
+    if(b.tipo==='fci'){op.push({n:'Billetera '+b.entidad,det:`Invierte en el fondo ${b.fondo} · TNA ${pc(b.tna)} (lo que rindió al ${FIN.fecha(b.fecha)}, puede variar)`,f:fin(M,b.tea,d)});return}
+    const base=b.min&&M<b.min?0:Math.min(M,b.tope||M);
+    let det=b.min&&M<b.min?`Rinde desde ${fmt(b.min)}`:`Cuenta remunerada · TNA ${pc(b.tna)}`+(b.tope?` hasta ${fmt(b.tope)}${M>b.tope?' (el resto no rinde)':''}`:'');
+    if(b.condicion)det+=`. ${b.condicion}`;
+    det+=(b.revisar||(b.hasta&&hoyS>b.hasta))?`. La tasa puede haber cambiado: confirmala en la app`:`. Tasa publicada en su sitio (revisada el ${FIN.fecha(b.control||b.revisado)})`;
+    op.push({n:'Billetera '+b.entidad,det,f:M+base*(Math.pow(1+b.tna/36500,d)-1)})});
   if(F&&F.billeteras)F.billeteras.slice(0,3).forEach(b=>op.push({n:'Billetera '+b.entidad,det:`TEA ${pc(b.tea)} (informada el ${FIN.fecha(b.fecha)})`,f:fin(M,b.tea,d)}));
   if(bil)op.push({n:'Tu billetera o cuenta',det:`TNA ${pc(bil)}, con interés diario`,f:M*Math.pow(1+bil/36500,d)});
   op.push({n:'Dejarla quieta',det:'Caja de ahorro o efectivo',f:M});

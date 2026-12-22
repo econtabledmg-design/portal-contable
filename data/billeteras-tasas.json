@@ -1,0 +1,24 @@
+{
+  "nota": "Billeteras con cuenta remunerada a tasa fija (no son fondos). La tasa la fija cada billetera y la publica en su sitio: revisarla cuando cambie o pase la fecha 'hasta'. El agente de datos (tools/fci.py) entra todos los días a cada 'fuente' y, si ya no encuentra el texto de 'control', marca 'revisar' en data/fci.json y la página avisa que puede haber cambiado.",
+  "revisado": "2026-12-22",
+  "billeteras": [
+    {
+      "entidad": "Ualá",
+      "tna": 19,
+      "min": 10000,
+      "tope": 1000000,
+      "hasta": "2026-12-31",
+      "condicion": "Sube a 20% con $50.000 y a 24% con $500.000 de operaciones en el mes",
+      "fuente": "https://www.uala.com.ar/inversiones/cuenta-remunerada",
+      "control": "19% TNA"
+    },
+    {
+      "entidad": "Naranja X",
+      "tna": 20,
+      "tope": 1000000,
+      "condicion": "",
+      "fuente": "https://www.naranjax.com/cuenta-remunerada",
+      "control": "20% TNA"
+    }
+  ]
+}

@@ -153,6 +153,7 @@ FAQS = {
  ('¿Dónde conviene poner los pesos hoy?', 'Depende del plazo y del riesgo que quieras tomar. La calculadora compara plazo fijo, plazo fijo UVA, fondos money market y billeteras con las tasas de hoy.'),
  ('¿Cómo sé si le gano a la inflación?', 'Comparando lo que ganás con la inflación esperada en el mismo plazo. La calculadora te dice cuánto tendría que crecer tu plata para no perder.'),
  ('¿Es mejor una billetera o un plazo fijo?', 'La billetera te deja usar la plata cuando quieras; el plazo fijo suele pagar algo más, pero la inmoviliza al menos 30 días.'),
+ ('¿Cuánto paga Mercado Pago, Ualá, Naranja X o Personal Pay?', 'Mercado Pago y Personal Pay invierten el saldo en un fondo money market, así que su tasa cambia todos los días. Ualá y Naranja X pagan una tasa fija que deciden ellas, con un tope de monto. La calculadora muestra la tasa de hoy de cada una.'),
 ],
 'compra-de-dolares': [
  ('¿Se puede comprar dólar oficial sin límite?', 'Sí. Desde abril de 2025 las personas pueden comprar dólares en el banco sin cepo y sin la percepción del 30%.'),

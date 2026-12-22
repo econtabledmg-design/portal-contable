@@ -2,12 +2,15 @@
 Fuente: ArgentinaDatos (valores de cuotaparte informados por CAFCI).
 Guarda una foto diaria (data/fci-historia.json) y calcula el rendimiento de los últimos ~30 días de cada fondo y lo guarda en data/fci.json.
 Si falla, deja el archivo anterior y lo anota en data/estado.json."""
-import json, os, ssl, time, datetime, urllib.request
+import json, os, re, ssl, time, datetime, urllib.request
 
 API = 'https://api.argentinadatos.com/v1/finanzas/fci'
 OUT = os.path.join(os.path.dirname(__file__), '..', 'data')
 TIPOS = {'mercadoDinero': 'Money market (liquidez inmediata)', 'rentaFija': 'Renta fija'}
 PATRIMONIO_MIN = 1_000_000_000  # fondos chicos o sin movimiento quedan afuera
+# Billeteras que invierten el saldo en un fondo money market: su tasa es la de ese fondo (CAFCI).
+# La clase se eligió porque su TNA coincide con la que publican los rankings de billeteras (dic. 2026).
+BILLETERAS_FCI = (('Personal Pay', 'Delta Pesos - Clase X'), ('Mercado Pago', 'Mercado Fondo - Clase A'))
 EXCLUIR = ('dolar', 'dólar', 'usd', 'u$s', 'liq. final', 'valor de liq', 'fae', 'cerrado', 'fcic', 'dollar', 'hard')
 
 
@@ -22,6 +25,44 @@ def get(url):
             last = e
             time.sleep(3)
     raise RuntimeError(f'{url}: {last}')
+
+
+def texto_pagina(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; EstudioDMG/1.0)', 'Accept': 'text/html'})
+    with urllib.request.urlopen(req, context=ssl.create_default_context(), timeout=60) as r:
+        h = r.read().decode('utf-8', 'replace')
+    h = re.sub(r'<[^>]+>', ' ', h).replace('&nbsp;', ' ').replace('\xa0', ' ').replace('&#37;', '%')
+    return re.sub(r'\s+', ' ', h)
+
+
+def billeteras_conocidas(out):
+    """Las billeteras más usadas: las de fondo salen de CAFCI; las de tasa fija, de data/billeteras-tasas.json,
+    con un control diario de que la tasa siga publicada en su sitio."""
+    res = []
+    md = out['tipos'].get('mercadoDinero') or {}
+    fondos = {f['fondo']: f for f in md.get('fondos') or []}
+    for ent, fondo in BILLETERAS_FCI:
+        f = fondos.get(fondo)
+        if f:
+            res.append({'entidad': ent, 'tipo': 'fci', 'fondo': fondo.split(' - ')[0], 'tna': f['tna'], 'tea': f['tea'],
+                        'fecha': md.get('fecha'), 'fuente': 'CAFCI'})
+    try:
+        fijas = json.load(open(os.path.join(OUT, 'billeteras-tasas.json'), encoding='utf-8'))
+    except Exception:
+        fijas = {'billeteras': []}
+    for b in fijas.get('billeteras') or []:
+        e = {k: b.get(k) for k in ('entidad', 'tna', 'min', 'tope', 'hasta', 'condicion', 'fuente') if b.get(k) not in (None, '')}
+        e.update(tipo='fija', revisado=fijas.get('revisado'))
+        try:
+            n = str(b['tna']).replace('.', ',')
+            t = texto_pagina(b['fuente'])
+            if not re.search(rf'(?<![\d,.]){re.escape(n)}\s*%\s*(de\s+)?TNA', t, re.I):
+                e['revisar'] = True
+            e['control'] = datetime.date.today().isoformat()
+        except Exception as ex:
+            e['control_error'] = str(ex)[:120]
+        res.append(e)
+    return res
 
 
 def tipo_fci(tipo, hist):
@@ -94,6 +135,12 @@ def main():
             out['billeteras'] = sorted(bill, key=lambda x: -x['tea'])
         except Exception as e:
             out['billeteras_error'] = str(e)[:200]
+        try:
+            out['billeteras_conocidas'] = billeteras_conocidas(out)
+            nombres = {b['entidad'].lower() for b in out['billeteras_conocidas']}
+            out['billeteras'] = [b for b in out.get('billeteras') or [] if b['entidad'].lower() not in nombres]
+        except Exception as e:
+            out['billeteras_conocidas_error'] = str(e)[:200]
         with open(hp, 'w', encoding='utf-8') as f:
             json.dump(hist, f, ensure_ascii=False, separators=(',', ':'))
         if not any(v['fondos'] for v in out['tipos'].values()):
