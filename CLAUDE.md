@@ -69,7 +69,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 
 ## SEO y páginas institucionales
 - `tools/faqs.py`: 3 a 5 preguntas frecuentes por calculadora (respuestas ciertas, sin montos que cambien seguido). `tools/seo.py` las inserta al final de `tools/pages.py` como sección visible + JSON-LD FAQPage, también en las páginas a mano (marcadores `<!--faq-->` y `<!--pie-->`, idempotente). Calculadora nueva = sumarle sus preguntas en faqs.py.
-- `tools/seo.py` genera `/sobre-nosotros/`, `/contacto/` y `/privacidad/` (requisito de AdSense; privacidad menciona GoatCounter sin cookies, AdSense, afiliados y Ley 25.326) y los enlaces del pie en todas las páginas.
+- `tools/seo.py` genera `/sobre-nosotros/`, `/contacto/`, `/privacidad/` y `/terminos/` (requisito de AdSense; privacidad menciona GoatCounter sin cookies, AdSense, afiliados y Ley 25.326; términos: resultados orientativos, fuentes, responsabilidad, publicidad, ley argentina, sin datos del dueño) y los enlaces del pie en todas las páginas.
 - Agente de temporada (tarea programada mensual de Claude, día 1): refuerza títulos, descripciones y preguntas de las calculadoras cuya temporada se acerca (aguinaldo jun/dic, monotributo ene/jul, Ganancias y Bienes Personales mar–jun, vacaciones oct–dic, etc.).
 
 ## Publicidad

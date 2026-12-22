@@ -1,8 +1,8 @@
 """SEO y páginas institucionales.
 - inject_all(): agrega a cada calculadora la sección "Preguntas frecuentes" (visible + JSON-LD FAQPage, desde tools/faqs.py)
-  y los enlaces del pie (servicios, sobre nosotros, contacto, privacidad). Es idempotente: reemplaza lo que haya entre
+  y los enlaces del pie (servicios, sobre nosotros, contacto, privacidad, términos). Es idempotente: reemplaza lo que haya entre
   los marcadores <!--faq--> y <!--pie-->, así sirve también para las páginas escritas a mano (indemnizacion, index).
-- legales(): genera /sobre-nosotros/, /contacto/ y /privacidad/ (las pide Google AdSense).
+- legales(): genera /sobre-nosotros/, /contacto/, /privacidad/ y /terminos/ (las pide Google AdSense).
 Se ejecuta al final de tools/pages.py."""
 import json, os, re, html
 from faqs import FAQS
@@ -33,7 +33,8 @@ def faq_block(slug):
 
 def pie(prefix):
     links = [('Servicios', prefix + '#servicios'), ('Sobre nosotros', prefix + 'sobre-nosotros/'),
-             ('Contacto', prefix + 'contacto/'), ('Privacidad', prefix + 'privacidad/')]
+             ('Contacto', prefix + 'contacto/'), ('Privacidad', prefix + 'privacidad/'),
+             ('Términos', prefix + 'terminos/')]
     return '<!--pie--><nav class="pie" aria-label="Institucional">' + ''.join(f'<a href="{u}">{n}</a>' for n, u in links) + '</nav><!--/pie-->'
 
 
@@ -105,6 +106,27 @@ LEGALES = {
 <p>Si nos mandás un mail, usamos tus datos solo para responder tu consulta. No los vendemos ni los compartimos.</p>
 <h2>Tus derechos</h2>
 <p>Según la Ley 25.326 de Protección de los Datos Personales, podés pedir acceso, corrección o eliminación de tus datos escribiendo a <a href="mailto:{MAIL}">{MAIL}</a>. La Agencia de Acceso a la Información Pública es el órgano de control de la Ley 25.326.</p>'''),
+'terminos': ('Términos y condiciones', 'Condiciones de uso de las calculadoras de Estudio DMG: resultados orientativos, fuentes oficiales, publicidad y contacto.',
+ f'''<p><i>Última actualización: diciembre de 2026.</i></p>
+<p>Estos términos explican las condiciones para usar calculosclaros.com.ar, el sitio de calculadoras de Estudio DMG. Si usás el sitio, aceptás estas condiciones.</p>
+<h2>Uso del sitio</h2>
+<p>Las calculadoras son gratuitas y no hace falta registrarse. Podés usarlas para tus cuentas personales o de trabajo.</p>
+<h2>Los resultados son orientativos</h2>
+<p>Cada resultado es una estimación hecha con los datos que cargás y con las normas vigentes al momento de la última actualización. No es asesoramiento contable, impositivo, laboral, legal ni financiero sobre tu caso, y no reemplaza la consulta con un profesional. Antes de tomar una decisión importante, como firmar una liquidación, presentar una declaración jurada o invertir, conviene que alguien revise tu situación.</p>
+<h2>Fuentes y actualización</h2>
+<p>Usamos datos de fuentes oficiales, como ARCA, ANSES, INDEC, BCRA, ARBA, el Boletín Oficial y los convenios colectivos de trabajo. Las tasas y cotizaciones se actualizan todos los días y los valores impositivos se revisan cada semana. Aun así, puede haber demoras o diferencias con la información oficial. Los valores marcados como "estimado" o "A confirmar" todavía no tienen confirmación oficial. Si encontrás un error, escribinos y lo revisamos.</p>
+<h2>Responsabilidad</h2>
+<p>Hacemos lo posible para que las calculadoras sean correctas y estén siempre disponibles, pero no podemos garantizar que no tengan errores ni que el sitio funcione sin interrupciones. En la medida en que lo permita la ley, Estudio DMG no se responsabiliza por decisiones tomadas solo en base a los resultados del sitio.</p>
+<h2>Publicidad y enlaces de terceros</h2>
+<p>El sitio puede mostrar anuncios de Google AdSense, que usan cookies, y tener enlaces a bancos, organismos públicos y otras empresas. Algunos enlaces pueden ser de afiliados. Esos sitios tienen sus propias condiciones y no dependen de nosotros. Cómo se usan las cookies y los datos está explicado en la <a href="../privacidad/">política de privacidad</a>.</p>
+<h2>Contenido del sitio</h2>
+<p>Los textos, el diseño, el logo y las calculadoras son de Estudio DMG. Podés compartir los enlaces libremente, pero no copiar ni reproducir el contenido sin nuestro permiso.</p>
+<h2>Cambios en estos términos</h2>
+<p>Podemos actualizar estos términos. La fecha de arriba indica la última versión.</p>
+<h2>Ley aplicable</h2>
+<p>Estos términos se rigen por las leyes de la República Argentina.</p>
+<h2>Contacto</h2>
+<p>Por cualquier consulta sobre estos términos, escribinos a <a href="mailto:{MAIL}">{MAIL}</a>.</p>'''),
 }
 
 
