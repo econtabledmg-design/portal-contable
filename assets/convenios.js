@@ -76,12 +76,12 @@ window.CONVENIOS = [
     verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Montos exactos del 3,7% de diciembre 2026: son estimados hasta que el sindicato publique la grilla.']
   },
   {
-    id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'octubre 2026',
+    id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'diciembre 2026 (estimado)',
     fuente: 'https://www.perfil.com/noticias/economia/paritaria-telecomunicaciones-cuanto-salario-empleados-claro-telecom-y-telefonica-octubre-a35.phtml',
     antPct: 0, presPct: 0,
-    noRemNota: 'Monto = total conformado (básico + suma a cuenta + ajuste convencional). En octubre y noviembre hubo sumas extraordinarias del 3,6% que desde diciembre 2026 se incorporan a la escala.',
-    cats: [['A',1530679],['B',1548866],['C',1575235],['D',1653904],['E',1706271],['F',1781327],['TO',1857763],['T1',2093702],['T2',2296376],['T3',2500958],['T4',2636170],['T5',2861597],['T6',3048665],['T7',3271141],['T8',3504195],['T9',3713700],['T10',3895627]],
-    verificar: ['Adicional por antigüedad y otros adicionales del convenio: no se cargan.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.']
+    noRemNota: 'Monto estimado = total conformado de octubre 2026 (básico + suma a cuenta + ajuste convencional) + 3,6%, el porcentaje que desde diciembre 2026 se incorpora a la escala.',
+    cats: [['A',1585783],['B',1604625],['C',1631943],['D',1713445],['E',1767697],['F',1845455],['TO',1924642],['T1',2169075],['T2',2379046],['T3',2590992],['T4',2731072],['T5',2964614],['T6',3158417],['T7',3388902],['T8',3630346],['T9',3847393],['T10',4035870]],
+    verificar: ['Montos estimados: escala de octubre + 3,6% hasta que FOETRA publique la planilla de diciembre.', 'Adicional por antigüedad y otros adicionales del convenio: no se cargan.']
   },
   {
     id: 'tel-telefonica-movil', nombre: 'Telefónicos: Telefónica (Movistar) móvil', cct: 'FOETRA', mes: 'octubre 2026',
@@ -92,12 +92,12 @@ window.CONVENIOS = [
     verificar: ['Adicional por antigüedad y otros adicionales del convenio: no se cargan.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.']
   },
   {
-    id: 'tel-telecom-noc', nombre: 'Telefónicos: Telecom NOC', cct: 'FOETRA', mes: 'octubre 2026',
+    id: 'tel-telecom-noc', nombre: 'Telefónicos: Telecom NOC', cct: 'FOETRA', mes: 'diciembre 2026 (estimado)',
     fuente: 'https://www.perfil.com/noticias/economia/paritaria-telecomunicaciones-cuanto-salario-empleados-claro-telecom-y-telefonica-octubre-a35.phtml',
     antPct: 0, presPct: 0,
-    noRemNota: 'Monto = subtotal remunerativo (básico + adicional especial). Aparte se pagan viáticos no remunerativos (NOC 3 $335.027, NOC 2 $361.352, NOC 1 $386.865) y un adicional NOC A mensual.',
-    cats: [['NOC 3',2378409],['NOC 2',2566146],['NOC 1',2748059]],
-    verificar: ['Adicional por antigüedad y adicional NOC A: no se cargan.', 'Falta sumar el 3,6% que se incorpora en diciembre 2026.']
+    noRemNota: 'Monto estimado = subtotal remunerativo de octubre 2026 (básico + adicional especial) + 3,6%. Aparte se pagan viáticos no remunerativos (en octubre: NOC 3 $335.027, NOC 2 $361.352, NOC 1 $386.865) y un adicional NOC A mensual.',
+    cats: [['NOC 3',2464032],['NOC 2',2658527],['NOC 1',2846989]],
+    verificar: ['Montos estimados: subtotal remunerativo de octubre + 3,6% hasta que FOETRA publique la planilla de diciembre (el 3,6% podría ir en parte a viáticos).', 'Adicional por antigüedad y adicional NOC A: no se cargan.']
   },
   {
     id: 'tel-claro', nombre: 'Telefónicos: Claro', cct: 'FOETRA', mes: 'octubre 2026',
@@ -160,11 +160,18 @@ window.CONVENIOS = [
     verificar: ['Horas mensuales (176) y forma de cálculo del 20% de asistencia.', 'Vigencia de la Ley 22.250 tras la Ley 27.802.']
   },
   {
-    id: 'gastro', nombre: 'Gastronómicos UTHGRA-FEHGRA', cct: '389/04', mes: '',
-    fuente: 'https://mundoempresarial.ar/escala-salarial-gastronomicos-2026/',
-    antPct: 0, presPct: 0, cats: [],
-    noRemNota: 'La escala cruza la clase del establecimiento (D a Especial) con la función del trabajador (1 a 7). Todavía no está cargada: usá el sueldo de tu recibo.',
-    verificar: ['Cargar la escala vigente y los adicionales (antigüedad, presentismo, alimentación).']
+    id: 'gastro', nombre: 'Gastronómicos UTHGRA-FEHGRA', cct: '389/04', mes: 'diciembre 2026',
+    fuente: 'https://www.contala.com.ar/escalas/gastronomia',
+    antPct: 0, presSobreBasico: 10,
+    noRemNota: 'Básico según la clase del establecimiento (D a Especial) y la función (1 a 7), vigente desde el 1/10/2026 (septiembre + 8,03%). En diciembre 2026 se suman gratificaciones no remunerativas del acta del 16/12/2026 (para función 1, clase D: $50.000 + $50.000 de retroactivo + $38.200 + $19.100 de retroactivo); el monto varía por categoría.',
+    cats: [
+      ['Clase D · Función 1',1070097],['Clase D · Función 2',1132079],['Clase D · Función 3',1187400],['Clase D · Función 4',1250862],['Clase D · Función 5',1308222],['Clase D · Función 6',1395776],
+      ['Clase C · Función 1',1094718],['Clase C · Función 2',1167106],['Clase C · Función 3',1240704],['Clase C · Función 4',1291048],['Clase C · Función 5',1343264],['Clase C · Función 6',1444562],
+      ['Clase B · Función 1',1121481],['Clase B · Función 2',1190841],['Clase B · Función 3',1275073],['Clase B · Función 4',1315419],['Clase B · Función 5',1373384],['Clase B · Función 6',1495880],['Clase B · Función 7',1661822],
+      ['Clase A · Función 1',1160574],['Clase A · Función 2',1232627],['Clase A · Función 3',1318904],['Clase A · Función 4',1387233],['Clase A · Función 5',1465445],['Clase A · Función 6',1544808],['Clase A · Función 7',1988788],
+      ['Especial · Función 1',1303683],['Especial · Función 2',1384158],['Especial · Función 3',1450123],['Especial · Función 4',1539016],['Especial · Función 5',1602480],['Especial · Función 6',1647248],['Especial · Función 7',2128704]
+    ],
+    verificar: ['Acuerdos del 24/7 y del 16/12/2026 sin homologar.', 'Antigüedad (1% a 14% según años, art. 11.3), alimentación 10% y complemento de servicio 12%: no se cargan.', 'Gratificaciones no remunerativas de diciembre para funciones y clases distintas de la función 1 clase D.', 'Una nota del acta del 16/12 muestra la clase D entre $9 y $11 más alta que estos montos: confirmar con el acta.']
   }
 ];
 
