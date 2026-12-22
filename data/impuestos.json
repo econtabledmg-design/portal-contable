@@ -717,7 +717,7 @@
   }
  },
  "sellos_arba": {
-  "norma": "Ley 15.558 (Impositiva 2026) art. 39 · Código Fiscal de la Provincia de Buenos Aires",
+  "norma": "Ley 15.558 (Impositiva 2026) arts. 39 y 43 · Código Fiscal de la Provincia de Buenos Aires art. 297",
   "periodo": "2026",
   "fuente": "https://normas.gba.gob.ar/documentos/Bd5moXfD.html",
   "plazo": "15 días hábiles desde la firma",
@@ -733,7 +733,9 @@
     "n": "Alquiler de vivienda única, familiar y permanente",
     "alic": 0.5,
     "exento_si": "valuación fiscal hasta $1.731.600",
-    "base": "Total de alquileres del contrato"
+    "base": "Total de alquileres del contrato",
+    "exento_vf": 1731600,
+    "exento_norma": "Ley 15.558 art. 39 inc. 9 c) y d)"
    },
    {
     "id": "loctur",
@@ -752,7 +754,17 @@
     "n": "Escritura de compraventa de inmueble",
     "alic": 2,
     "base": "Precio o valuación fiscal, el mayor",
-    "nota": "La vivienda única puede tener exención o tratamiento especial: consultalo."
+    "nota": "Si es tu vivienda única, familiar y de ocupación permanente, elegí esa opción: puede estar exenta."
+   },
+   {
+    "id": "inmviv",
+    "n": "Escritura de compraventa de vivienda única, familiar y de ocupación permanente",
+    "alic": 2,
+    "exento_vf": 1154400,
+    "exento_norma": "Ley 15.558 art. 43 (art. 297 Código Fiscal)",
+    "vf_ayuda": "Valuación fiscal sin coeficiente corrector, la de la boleta de ARBA.",
+    "base": "Precio o valuación fiscal, el mayor",
+    "nota": "La exención tiene que constar en el texto de la escritura. Si después el inmueble cambia de destino, se pierde y hay que pagar el impuesto."
    },
    {
     "id": "auto",

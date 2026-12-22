@@ -31,7 +31,7 @@ window.CONVENIOS = [
       ['Técnico de 1.ª', 937301.34], ['Técnico de 2.ª', 1040387.53], ['Técnico de 3.ª', 1112005.25], ['Técnico de 4.ª', 1261416.31], ['Técnico de 5.ª', 1311834.80], ['Técnico de 6.ª', 1436317.45],
       ['Auxiliar de 1.ª', 901665.38], ['Auxiliar de 2.ª', 981285.75], ['Auxiliar de 3.ª', 1116714.03]
     ],
-    verificar: ['Adicional por antigüedad: se toma 1% del básico por año.', 'Los operarios que cobran por hora están en el otro convenio UOM de la lista.']
+    verificar: ['Los operarios que cobran por hora están en el otro convenio UOM de la lista.']
   },
   {
     id: 'uom-hora', nombre: 'Metalúrgicos UOM (Rama 17, operarios por hora)', cct: '260/75', mes: 'diciembre 2026',
@@ -61,10 +61,10 @@ window.CONVENIOS = [
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'diciembre 2026',
     fuente: 'https://satsaid.com.ar/wp-content/uploads/2026/10/Acuerdo-Salarial-SATSAID-ATVC-Paritaria-2026-Septiembre-Octubre-2026-19-10-2026-1.pdf',
     antFijo: 18681.79, presSobreBasico: 10,
-    noRem: null, noRemNota: 'El viático general ya está sumado. Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. El aumento del 3,7% de diciembre es no remunerativo hasta el 31/1/2027 y pasa a ser remunerativo el 1/2/2027: está sumado aparte, neto de aportes, con el mismo cálculo de las actas anteriores.',
+    noRem: null, noRemNota: 'El viático general ya está sumado como remunerativo: entra en el aguinaldo y la indemnización (art. 106 LCT; en el acta figura dentro del bruto, fuera de la asignación no remunerativa). Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. El aumento del 3,7% de diciembre es no remunerativo hasta el 31/1/2027 y pasa a ser remunerativo el 1/2/2027: está sumado aparte, neto de aportes, con el mismo cálculo de las actas anteriores.',
     adic: [
       { id: 'tit', n: 'Adicional por título', rem: true, ops: [['Sin título', 0], ['Secundario', 88434.05], ['Terciario', 176868.09]] },
-      { id: 'via', n: 'Viático general', rem: false, monto: 201136.29, def: true }
+      { id: 'via', n: 'Viático general', rem: true, monto: 201136.29, def: true }
     ],
     noRemCatN: 'Asignación no remunerativa de diciembre (3,7%, estimada)',
     noRemCat: [68269.94, 65030.29, 61603.90, 58567.44, 55663.53, 52961.09, 50389.49, 47946.99, 45636.21, 42862.32, 40882.97, 39001.87],
@@ -73,7 +73,7 @@ window.CONVENIOS = [
       ['Grupo 5', 1481003.92], ['Grupo 6', 1398005.25], ['Grupo 7', 1319024.88], ['Grupo 8', 1244009.41],
       ['Grupo 9', 1173039.67], ['Grupo 10', 1087846.47], ['Grupo 11', 1027055.58], ['Grupo 12', 969282.29]
     ],
-    verificar: ['Si el viático general es remunerativo o no a efectos de la indemnización y el aguinaldo.', 'Montos exactos del 3,7% de diciembre 2026: son estimados hasta que el sindicato publique la grilla.']
+    verificar: ['Montos exactos del 3,7% de diciembre 2026: son estimados hasta que el sindicato publique la grilla.']
   },
   {
     id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'diciembre 2026 (estimado)',
@@ -157,7 +157,7 @@ window.CONVENIOS = [
     noRem: null, noRemNota: 'Básicos por hora de la zona A. El sereno cobra $1.055.478 mensuales. Se toman 176 horas por mes (44 horas semanales) y el 20% de asistencia. En enero y febrero de 2027 hay un 1,8% más cada mes.',
     cats: [['Oficial especializado', 7985], ['Oficial', 6831], ['Medio oficial', 6312], ['Ayudante', 5810]],
     aviso: 'La construcción tiene un régimen propio (Ley 22.250): en lugar de indemnización y preaviso, el empleador deposita un Fondo de Cese Laboral. Esta calculadora de indemnización no aplica a obreros de la construcción.',
-    verificar: ['Horas mensuales (176) y forma de cálculo del 20% de asistencia.', 'Vigencia de la Ley 22.250 tras la Ley 27.802.']
+    verificar: []
   },
   {
     id: 'gastro', nombre: 'Gastronómicos UTHGRA-FEHGRA', cct: '389/04', mes: 'diciembre 2026',

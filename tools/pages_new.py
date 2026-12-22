@@ -71,6 +71,7 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
   rulesh='Qué paga el empleador además del sueldo',
   rules=[('Contribuciones', 'Jubilación, PAMI, asignaciones familiares y fondo de empleo: 18% para pymes y 20,4% para grandes empresas de comercio y servicios.'),
          ('Detracción', 'Por cada empleado se resta un monto fijo de $7.003,68 de la base de las contribuciones (Ley 27.541).'),
+         ('Sin tope', 'Las contribuciones se calculan sobre todo el sueldo: el tope de ANSES corre solo para los aportes del empleado. Hay una base mínima.'),
          ('RIFL', 'La Ley 27.802 baja las contribuciones al 5% durante 48 meses para empleados nuevos que entren al régimen, con altas entre el 1/5/2026 y el 30/4/2027 (arts. 156 a 160).'),
          ('Obra social y ART', 'La obra social lleva 6% a cargo del empleador. La ART es un porcentaje más una suma fija que fija cada aseguradora.'),
          ('FAL', 'El Fondo de Asistencia Laboral (2,5% pymes, 1% el resto) rige desde los sueldos de diciembre de 2026. En el régimen general se descuenta de las contribuciones y no suma costo; con RIFL no hay esa reducción y se paga aparte (Ley 27.802, arts. 60 y 76; Decreto 408/2026, art. 24; RG ARCA 5907/2026, arts. 8 y 15).')],
@@ -79,7 +80,7 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
   if(!D||!D.seguridad_social){tot.textContent='$ 0';sum.textContent='Cargando datos oficiales...';rows.innerHTML='';return}
   const C=D.seguridad_social.contribuciones,S=num($('sue').value),rf=$('rifl').checked,art=num($('art').value)/100,sac=$('sac').checked;
   if(!S){tot.textContent='$ 0';sum.textContent='Cargá el sueldo bruto.';rows.innerHTML='';return}
-  const base=Math.min(Math.max(S,D.seguridad_social.base_min),D.seguridad_social.base_max);
+  const base=Math.max(S,D.seguridad_social.base_min);
   const al=rf?C.rifl:($('tip').value==='g'?C.general_grandes:C.general_pymes);
   const contr=rf?base*al/100:Math.max(0,base-C.detraccion)*al/100,os=base*C.obra_social/100,ar=S*art,fp=$('tip').value==='g'?C.fal_resto:C.fal_pyme,fal=rf?base*fp/100:0;
   const mes=S+contr+os+ar+fal,prov=sac?mes/12:0,total=mes+prov;
@@ -90,7 +91,7 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
    +(rf?row(`FAL (${pc(fp)})`,fmt(fal),'Con RIFL no se resta de las contribuciones.'):'')+row('Obra social (6%)',fmt(os),'')+row('ART',fmt(ar),pc(art*100)+' del sueldo (estimado).')
    +(sac?row('Aguinaldo proporcional',fmt(prov),'1/12 del costo mensual, para tenerlo previsto.'):'')
    +row('Costo anual',fmt(total*12),'Doce meses con aguinaldo.')
-   +row('Fuente','ARCA · ANSES',`${C.norma}. Topes de base: ${D.seguridad_social.norma}.`);
+   +row('Fuente','ARCA · ANSES',`${C.norma}. Las contribuciones no tienen tope máximo (guía de bases imponibles del Libro de Sueldos Digital de ARCA). Base mínima ${fmt(D.seguridad_social.base_min)}: ${D.seguridad_social.norma}.`);
   msg.innerHTML='<div class="topes"><h3>¿Vas a contratar a alguien?</h3><p>Te ayudamos a ver si te conviene el RIFL, a dar el alta y a liquidar los sueldos.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero asesoramiento laboral</button></div>';
   last=`Costo laboral de un sueldo de ${fmt(S)}\\nCosto mensual: ${fmt(total)}\\nResultado orientativo.`;
 }""")
@@ -232,13 +233,15 @@ build('monotributo-o-responsable-inscripto', conv='', nota='Comparación simplif
     <label>Facturación anual (sin IVA)<input id="ing" inputmode="decimal" value="40000000"></label>
     <label>Gastos anuales del negocio<input id="gas" inputmode="decimal" value="8000000"><small>Alquiler, insumos, servicios, mercadería.</small></label>
     <label>¿Qué parte de esos gastos tiene factura A con IVA? (%)<input id="giva" inputmode="decimal" value="50"></label>
-    <label class="chk"><input type="checkbox" id="cf" checked> Mis clientes son mayormente consumidores finales (no pueden descontar el IVA)</label>''',
+    <label class="chk"><input type="checkbox" id="cf" checked> Mis clientes son mayormente consumidores finales (no pueden descontar el IVA)</label>
+    <label class="chk"><input type="checkbox" id="osri" checked> Sumar una obra social como Responsable Inscripto, para comparar con la misma cobertura</label>''',
   totlabel='Te conviene',
   rulesh='Qué pagás en cada régimen',
   rules=[('Monotributo', 'Una cuota fija por mes que incluye impuesto, jubilación y obra social. Tiene topes de facturación.'),
          ('Responsable Inscripto', 'Pagás IVA sobre la diferencia entre lo que vendés y lo que comprás, Ganancias sobre la ganancia, y aportes de autónomo.'),
          ('IVA y tus clientes', 'Si le vendés a empresas, el IVA lo pagan ellas y lo descuentan: para vos no es un costo. Si le vendés al público, el IVA sale de tu precio.'),
-         ('Autónomos', 'Usamos la categoría que corresponde a servicios o comercio. Con altos ingresos puede ser otra.')],
+         ('Autónomos', 'Usamos la categoría que corresponde a servicios o comercio. Con altos ingresos puede ser otra.'),
+         ('Obra social', 'El monotributo la incluye. Como Responsable Inscripto no es obligatoria: la sumamos estimada igual que en el monotributo, y podés sacarla.')],
   js=LOAD + GAN + """function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.autonomos){tot.textContent='—';sum.textContent='Cargando valores de ARCA...';rows.innerHTML='';return}
@@ -249,7 +252,7 @@ build('monotributo-o-responsable-inscripto', conv='', nota='Comparación simplif
   const ivaDeb=I*.21,ivaCred=G*gi*.21,iva=Math.max(0,ivaDeb-ivaCred),ivaCosto=cf?iva:0;
   const aut=D.autonomos.categorias.II*12,d=D.ganancias.anual.deducciones;
   const gn=Math.max(0,I-G-aut-ivaCosto),gImp=escala(D.ganancias.anual.escala,Math.max(0,gn-d.gni-d.especial_autonomo));
-  const os=cat?cat.obra_social*12:0,ri=ivaCosto+gImp+aut+os;
+  const osri=$('osri').checked,os=cat&&osri?cat.obra_social*12:0,ri=ivaCosto+gImp+aut+os;
   const gana=mono===null||ri<mono?'Responsable Inscripto':'Monotributo';
   tot.textContent=mono===null?'Responsable Inscripto':gana;
   sum.textContent=mono===null?`Con ${fmt(I)} por año superás el tope del monotributo: tenés que ser Responsable Inscripto.`:`Diferencia estimada: ${fmt(Math.abs(ri-mono))} por año a favor del ${gana.toLowerCase()}.`;
@@ -258,7 +261,7 @@ build('monotributo-o-responsable-inscripto', conv='', nota='Comparación simplif
    +row('· IVA a pagar',fmt(iva),cf?'21% de lo que vendés menos el IVA de tus compras. Sale de tu precio.':'Lo pagan tus clientes y lo descuentan: no es costo tuyo.')
    +row('· Ganancias',fmt(gImp),`Sobre una ganancia de ${fmt(gn)}, con las deducciones de autónomo.`)
    +row('· Autónomos (categoría II)',fmt(aut),`${fmt(D.autonomos.categorias.II)} por mes.`)
-   +row('· Obra social',fmt(os),'Estimada igual que en el monotributo (los autónomos la contratan aparte).')
+   +(osri?row('· Obra social',fmt(os),cat?'Estimada igual que en el monotributo (los autónomos la contratan aparte).':'Sin categoría de monotributo para estimarla.'):'')
    +row('Fuente','ARCA',`Monotributo: ${D.monotributo.norma}. Autónomos: ${D.autonomos.norma}.`);
   msg.innerHTML='<div class="topes"><h3>Cambiar de régimen es una decisión importante</h3><p>Facturación, IVA, Ganancias, anticipos e Ingresos Brutos cambian por completo. Lo analizamos con tus números reales antes de que des el paso.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero analizar mi caso</button></div>';
   last=`Monotributo vs Responsable Inscripto\\nFacturación: ${fmt(I)}\\nMonotributo: ${mono===null?'excluido':fmt(mono)}\\nResponsable Inscripto: ${fmt(ri)}\\nResultado orientativo.`;
@@ -302,7 +305,7 @@ build('impuesto-de-sellos-arba', conv='', nota=NOTA_IMP,
   law='Ley 15.558 (Impositiva 2026) art. 39 · Código Fiscal PBA',
   form='''    <label>Tipo de contrato<select id="op"></select></label>
     <label id="lm">Monto<input id="mon" inputmode="decimal" value="12000000"><small id="bh"></small></label>
-    <label id="vfw" hidden>Valuación fiscal de la vivienda<input id="vf" inputmode="decimal" placeholder="Figura en la boleta de ARBA"></label>
+    <label id="vfw" hidden>Valuación fiscal de la vivienda<input id="vf" inputmode="decimal" placeholder="Figura en la boleta de ARBA"><small id="vfh"></small></label>
     <label class="chk"><input type="checkbox" id="mit" checked> Se paga entre las dos partes por mitades</label>''',
   totlabel='Impuesto de sellos',
   rulesh='Cómo funciona el impuesto de sellos',
@@ -314,16 +317,16 @@ build('impuesto-de-sellos-arba', conv='', nota=NOTA_IMP,
 function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.sellos_arba){tot.textContent='$ 0';sum.textContent='Cargando alícuotas...';rows.innerHTML='';return}
-  const S=D.sellos_arba,o=S.operaciones[+$('op').value],M=num($('mon').value),viv=o.id==='locviv';
-  $('bh').textContent='Base: '+o.base+'.';$('vfw').hidden=!viv;
+  const S=D.sellos_arba,o=S.operaciones[+$('op').value],M=num($('mon').value),viv=o.exento_vf>0,tope=o.exento_vf||0;
+  $('bh').textContent='Base: '+o.base+'.';$('vfw').hidden=!viv;$('vfh').textContent=o.vf_ayuda||'';
   if(!M){tot.textContent='$ 0';sum.textContent='Cargá el monto.';rows.innerHTML='';return}
-  const vf=num($('vf').value),ex=viv&&vf&&vf<=1731600,al=ex?0:o.alic,imp=M*al/100,mit=$('mit').checked;
+  const vf=num($('vf').value),ex=viv&&vf&&vf<=tope,al=ex?0:o.alic,imp=M*al/100,mit=$('mit').checked;
   tot.textContent=fmt(imp);
-  sum.textContent=ex?'Exento: la valuación fiscal de la vivienda no supera $ 1.731.600.':`${pc(al)} sobre ${fmt(M)}.`;
+  sum.textContent=ex?`Exento: la valuación fiscal de la vivienda no supera ${fmt(tope)}.`:`${pc(al)} sobre ${fmt(M)}.`;
   rows.innerHTML=row('Alícuota',pc(al),o.n+'.')+row('Impuesto total',fmt(imp),'')
    +(mit?row('A cargo de cada parte',fmt(imp/2),'Si se paga por mitades.'):'')
-   +(o.nota?row('Atención','',o.nota):'')+(viv&&!vf?row('Atención','','Cargá la valuación fiscal: si no supera $ 1.731.600, el contrato está exento.'):'')
-   +row('Plazo de pago',S.plazo,'')+row('Fuente','ARBA · 2026',`${S.norma}.`);
+   +(o.nota?row('Atención','',o.nota):'')+(viv&&!vf?row('Atención','',`Cargá la valuación fiscal: si no supera ${fmt(tope)}, está exento.`):'')
+   +row('Plazo de pago',S.plazo,'')+row('Fuente','ARBA · 2026',`${S.norma}${viv&&o.exento_norma?'. Exención: '+o.exento_norma:''}.`);
   msg.innerHTML='<div class="topes"><h3>¿Firmás un contrato?</h3><p>Te ayudamos a liquidar el sellado y revisar las cláusulas impositivas antes de firmar.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero consultar</button></div>';
   last=`Sellos ARBA · ${o.n}\\nMonto: ${fmt(M)}\\nImpuesto: ${fmt(imp)}\\nResultado orientativo.`;
 }""")

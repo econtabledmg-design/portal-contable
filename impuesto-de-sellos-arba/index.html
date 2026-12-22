@@ -82,7 +82,7 @@ header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10
   <form id="f" novalidate>
     <label>Tipo de contrato<select id="op"></select></label>
     <label id="lm">Monto<input id="mon" inputmode="decimal" value="12000000"><small id="bh"></small></label>
-    <label id="vfw" hidden>Valuación fiscal de la vivienda<input id="vf" inputmode="decimal" placeholder="Figura en la boleta de ARBA"></label>
+    <label id="vfw" hidden>Valuación fiscal de la vivienda<input id="vf" inputmode="decimal" placeholder="Figura en la boleta de ARBA"><small id="vfh"></small></label>
     <label class="chk"><input type="checkbox" id="mit" checked> Se paga entre las dos partes por mitades</label>
     <p class="sample">Los valores cargados son un ejemplo.</p>
   </form>
@@ -133,16 +133,16 @@ function init(){const S=D.sellos_arba;$('op').innerHTML=S.operaciones.map((o,i)=
 function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
   if(!D||!D.sellos_arba){tot.textContent='$ 0';sum.textContent='Cargando alícuotas...';rows.innerHTML='';return}
-  const S=D.sellos_arba,o=S.operaciones[+$('op').value],M=num($('mon').value),viv=o.id==='locviv';
-  $('bh').textContent='Base: '+o.base+'.';$('vfw').hidden=!viv;
+  const S=D.sellos_arba,o=S.operaciones[+$('op').value],M=num($('mon').value),viv=o.exento_vf>0,tope=o.exento_vf||0;
+  $('bh').textContent='Base: '+o.base+'.';$('vfw').hidden=!viv;$('vfh').textContent=o.vf_ayuda||'';
   if(!M){tot.textContent='$ 0';sum.textContent='Cargá el monto.';rows.innerHTML='';return}
-  const vf=num($('vf').value),ex=viv&&vf&&vf<=1731600,al=ex?0:o.alic,imp=M*al/100,mit=$('mit').checked;
+  const vf=num($('vf').value),ex=viv&&vf&&vf<=tope,al=ex?0:o.alic,imp=M*al/100,mit=$('mit').checked;
   tot.textContent=fmt(imp);
-  sum.textContent=ex?'Exento: la valuación fiscal de la vivienda no supera $ 1.731.600.':`${pc(al)} sobre ${fmt(M)}.`;
+  sum.textContent=ex?`Exento: la valuación fiscal de la vivienda no supera ${fmt(tope)}.`:`${pc(al)} sobre ${fmt(M)}.`;
   rows.innerHTML=row('Alícuota',pc(al),o.n+'.')+row('Impuesto total',fmt(imp),'')
    +(mit?row('A cargo de cada parte',fmt(imp/2),'Si se paga por mitades.'):'')
-   +(o.nota?row('Atención','',o.nota):'')+(viv&&!vf?row('Atención','','Cargá la valuación fiscal: si no supera $ 1.731.600, el contrato está exento.'):'')
-   +row('Plazo de pago',S.plazo,'')+row('Fuente','ARBA · 2026',`${S.norma}.`);
+   +(o.nota?row('Atención','',o.nota):'')+(viv&&!vf?row('Atención','',`Cargá la valuación fiscal: si no supera ${fmt(tope)}, está exento.`):'')
+   +row('Plazo de pago',S.plazo,'')+row('Fuente','ARBA · 2026',`${S.norma}${viv&&o.exento_norma?'. Exención: '+o.exento_norma:''}.`);
   msg.innerHTML='<div class="topes"><h3>¿Firmás un contrato?</h3><p>Te ayudamos a liquidar el sellado y revisar las cláusulas impositivas antes de firmar.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero consultar</button></div>';
   last=`Sellos ARBA · ${o.n}\nMonto: ${fmt(M)}\nImpuesto: ${fmt(imp)}\nResultado orientativo.`;
 }
