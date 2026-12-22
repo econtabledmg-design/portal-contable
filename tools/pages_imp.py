@@ -13,7 +13,7 @@ fetch('../data/impuestos.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=
 """
 
 # ---------------------------------------------------------------- Ganancias
-build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
+build('ganancias-cuarta-categoria', conv='', nota=NOTA_IMP,
   title='Calculadora de Ganancias 2026 para empleados (cuarta categoría) | Estudio DMG',
   desc='Calculá cuánto te retienen de Impuesto a las Ganancias por mes sobre tu sueldo en 2026, con las deducciones personales y la escala del art. 94 publicadas por ARCA.',
   h1='¿Cuánto Ganancias te descuentan del sueldo?',
@@ -30,7 +30,7 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
       <label>Hijos con discapacidad<input id="hin" type="number" min="0" max="12" value="0"><small>Incapacitados para el trabajo.</small></label>
     </div>
     <label class="chk"><input type="checkbox" id="mit" checked> Deduzco el 100% de los hijos (si lo comparten los dos padres, destildá: 50% cada uno)</label>
-    <p class="sample">Este cálculo no incluye alquiler, prepaga, servicio doméstico ni otras deducciones: abajo te mostramos hasta cuánto podrías restar en cada una.</p>''',
+    <p class="sample">Este cálculo no incluye alquiler, prepaga, servicio doméstico ni otras deducciones: abajo te mostramos cuáles podrías sumar.</p>''',
   totlabel='Retención mensual estimada',
   rulesh='Cómo se calcula Ganancias sobre el sueldo',
   rules=[
@@ -41,6 +41,7 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
   ],
   js=LOAD + """function calc(){
   const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  let cb=$('cartel');if(!cb){cb=document.createElement('div');cb.id='cartel';cb.className='topes';rows.before(cb)}cb.innerHTML='';cb.hidden=true;
   if(!D){tot.textContent='$ 0';sum.textContent='Cargando las tablas de ARCA...';rows.innerHTML='';return}
   const G=D.ganancias,T=G.anual,d=T.deducciones;
   const S=num($('sue').value),sac=$('sac').checked,c=$('cony').checked,h=Math.max(0,+$('hij').value||0),hi=Math.max(0,+$('hin').value||0),fh=$('mit').checked?1:.5;const O=0;
@@ -63,16 +64,31 @@ build('ganancias-cuarta-categoria', conv="{sueldo:'sue'}", nota=NOTA_IMP,
   r+=row('Tablas usadas',T.titulo,`${G.norma}. <a href="${T.fuente_deducciones}" target="_blank" rel="noopener" style="color:inherit">Deducciones</a> · <a href="${T.fuente_escala}" target="_blank" rel="noopener" style="color:inherit">Escala</a> (ARCA).`);
   rows.innerHTML=r;
   const tp=G.topes_art85||{},n5=neta*.05,lt=(n,v,e)=>`<li><b>${n}</b><span>${v}</span><em>${e}</em></li>`;
-  msg.innerHTML='<div class="topes"><h3>Deducciones que pueden bajar tu Ganancias</h3><p>No las sumamos en el cálculo: cada una tiene requisitos y comprobantes. Estos son los topes para 2026 con tus números.</p><ul>'
-   +lt('Alquiler de tu vivienda','hasta '+fmt(d.gni),'40% de lo que pagás, si no tenés inmuebles. +10% si el contrato está en RELI.')
-   +lt('Servicio doméstico','hasta '+fmt(d.gni),'Sueldo y aportes de personal de casas particulares registrado.')
-   +lt('Prepaga y obra social adicional','hasta '+fmt(n5),'5% de tu ganancia neta.')
-   +lt('Honorarios médicos','hasta '+fmt(n5),'40% de lo facturado, dentro del 5% de tu ganancia neta.')
-   +lt('Gastos educativos de hijos','hasta '+fmt(d.gni*.4),'40% de la ganancia no imponible.')
-   +(tp.seguro_vida?lt('Seguro de vida','hasta '+fmt(tp.seguro_vida),'Por año. El seguro de retiro tiene otro tope igual.'):'')
-   +(tp.intereses_hipotecarios?lt('Intereses de crédito hipotecario','hasta '+fmt(tp.intereses_hipotecarios),'Por año, para tu vivienda.'):'')
-   +lt('Donaciones','hasta '+fmt(n5),'A entidades reconocidas por ARCA.')
-   +'</ul><p class="cta2"><b>¿Querés saber cuánto te ahorrás?</b> Te ayudamos a cargarlas en SiRADIG. También vemos Ganancias de autónomos, alquileres e inversiones, y Bienes Personales.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero pagar menos Ganancias</button>'
+  // Cartel según el resultado. HON = honorario mensual de referencia del estudio.
+  // Baja: el impuesto del año no llega a 12 honorarios (ni cargando todo se paga el servicio).
+  // Alta: el impuesto del año supera 36 honorarios. En el medio, media.
+  const HON=50000;
+  const btn=t=>`<button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">${t}</button>`;
+  const niv=(t,c)=>`<p class="cta2" style="margin-top:0"><span style="display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px;color:#fff;background:${c}">${t}</span></p>`;
+  let cartel;
+  if(anual<HON*12){
+    cartel=niv(anual>0?'Retención baja':'Sin retención','var(--mute)')
+     +'<p class="cta2">'+(anual>0?'Cargar deducciones casi no cambiaría lo que te descuentan.':'Con estos datos no te descuentan Ganancias.')+' Te podemos ayudar con otros temas:</p><ul>'
+     +lt('Monotributo','','Alta, categoría y recategorización, si tenés ingresos por tu cuenta.')
+     +lt('Asesoría financiera','','Dónde invertir tus ahorros en pesos o dólares.')
+     +'</ul>'+btn('Contanos qué necesitás');
+  }else if(anual<HON*36){
+    cartel=niv('Retención moderada','var(--sky)')
+     +'<p class="cta2">Si pagás alquiler, prepaga, servicio doméstico o el colegio de tus hijos, puede convenirte cargarlo en SiRADIG. Revisamos tu caso y te decimos si vale la pena.</p>'+btn('Cargamos tus deducciones por vos');
+  }else{
+    cartel=niv('Retención alta','var(--pink)')
+     +'<p class="cta2">Te descuentan bastante Ganancias. Con las deducciones que te correspondan, lo más probable es que puedas pagar menos. Revisamos tu caso y te cargamos todo en SiRADIG.</p>'+btn('Consultanos para pagar menos');
+  }
+  cartel+='<p class="cta2" style="margin-top:16px"><b>Bienes Personales:</b> si tenés propiedades, auto o ahorros, puede que tengas que presentar Bienes Personales. Consultanos y lo revisamos.</p>';
+  cb.innerHTML=cartel;cb.hidden=false;
+  msg.innerHTML='<div class="topes"><h3>Deducciones que pueden bajar tu Ganancias</h3><p>No las sumamos en el cálculo: cada una tiene requisitos y comprobantes. Te decimos cuánto podés deducir en tu caso.</p><ul>'
+   +'<li><b>Alquiler de tu vivienda</b></li>'+'<li><b>Servicio doméstico</b></li>'+'<li><b>Prepaga y obra social adicional</b></li>'+'<li><b>Honorarios médicos</b></li>'+'<li><b>Gastos educativos de hijos</b></li>'+'<li><b>Seguro de vida y de retiro</b></li>'+'<li><b>Intereses de crédito hipotecario</b></li>'+'<li><b>Donaciones</b></li>'
+   +'</ul>'
    +(tp.fuente?`<small>Fuente: <a href="${tp.fuente}" target="_blank" rel="noopener" style="color:inherit">ARCA, deducciones generales</a> · ${tp.norma}.</small>`:'')+'</div>'
    +'<div class="warn">La retención real varía mes a mes: el empleador calcula sobre importes acumulados y en junio y diciembre suma el aguinaldo. Si tu sueldo supera el tope de la base de aportes, los aportes reales son menores y el impuesto un poco mayor.</div>';
   last=`Ganancias 2026 (estimado)\\nSueldo bruto: ${fmt(S)}\\nRetención mensual: ${fmt(mes)}\\nImpuesto anual: ${fmt(anual)}\\nResultado orientativo.`;
