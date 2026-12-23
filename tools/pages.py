@@ -262,5 +262,6 @@ import pages_fin  # noqa: E402,F401
 import pages_imp  # noqa: E402,F401
 import pages_fin2
 import pages_new
+import pages_iibb  # noqa: E402,F401
 import seo
 seo.inject_all()

@@ -79,6 +79,12 @@ FAQS = {
  ('¿Cómo le sumo el IVA a un precio?', 'Multiplicá el neto por 1,21. Por ejemplo, $10.000 × 1,21 = $12.100.'),
  ('¿Los monotributistas cobran IVA?', 'No. Emiten factura C sin IVA discriminado.'),
 ],
+'alicuotas-ingresos-brutos': [
+ ('¿Cómo sé qué alícuota de Ingresos Brutos me corresponde?', 'Depende del código de tu actividad, de la jurisdicción donde trabajás y de lo que facturaste el año anterior. Buscá tu actividad y cargá tu facturación para ver el tramo.'),
+ ('¿Dónde veo mi código de actividad?', 'En tu constancia de inscripción de Ingresos Brutos o en la de ARCA. Son códigos de 6 números del nomenclador NAES.'),
+ ('¿Los monotributistas pagan con alícuota?', 'En general no: pagan una cuota fija mensual de Ingresos Brutos junto con el monotributo, según su categoría.'),
+ ('¿Qué pasa si trabajo en la Provincia y en la Ciudad?', 'Estás en Convenio Multilateral: tus ingresos se reparten entre las dos jurisdicciones y cada una aplica su alícuota sobre su parte.'),
+],
 'ingresos-brutos-arba': [
  ('¿Cuánto pago de Ingresos Brutos si soy monotributista en Buenos Aires?', 'Una cuota fija mensual según tu categoría y si vendés o das servicios, que se paga junto con el monotributo (Monotributo Unificado).'),
  ('¿Qué alícuota de Ingresos Brutos me corresponde?', 'Depende de tu código de actividad y de lo que facturaste el año anterior: la Ley Impositiva fija alícuotas más bajas para quienes facturan menos.'),

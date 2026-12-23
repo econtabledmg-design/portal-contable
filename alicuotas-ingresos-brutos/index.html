@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador de alícuotas de Ingresos Brutos 2026 y 2027: Provincia de Buenos Aires y CABA | Estudio DMG</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<meta name="description" content="Buscá tu actividad por nombre o código y mirá qué alícuota de Ingresos Brutos te corresponde en la Provincia de Buenos Aires (ARBA) y en CABA (AGIP), con su ley y el tramo según lo que facturaste el año anterior.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:inherit;text-decoration:none}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:64px;height:64px;border-radius:14px;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
+.topes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}.topes h3{margin:0 0 4px;font-size:17px}.topes>p{margin:0 0 10px;color:var(--mute);font-size:14px}.topes ul{list-style:none;margin:0;padding:0}.topes li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}.topes li b{font-size:14px}.topes li span{font-weight:700;color:var(--sky);white-space:nowrap}.topes li em{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--mute)}.topes .cta2{margin:12px 0 10px;font-size:14px}.topes .pri{width:100%}.topes small{display:block;margin-top:10px;color:var(--mute);font-size:12px}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
+</style>
+<!--ads--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3126743660018702" crossorigin="anonymous"></script><!--/ads--></head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
+  <nav aria-label="Calculadoras"><a href="../">Inicio</a>
+    <a href="../#laborales">Laborales</a>
+    <a class="on" href="../#impuestos">Impuestos</a>
+    <a href="../#finanzas">Finanzas</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>¿Qué alícuota de Ingresos Brutos te corresponde?</h1>
+  <p>Buscá tu actividad por nombre o por código y te mostramos la alícuota en la Provincia de Buenos Aires y en la Ciudad, con la ley de donde sale.</p>
+  <span class="law">Ley 15.558 (PBA) · Ley 6927 y Ley 6948 (CABA)</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <style>#tot{font-size:clamp(26px,5vw,40px)}</style>
+    <div class="two">
+      <label>Año
+        <select id="anio"><option value="2026">2026</option><option value="2027">2027</option></select>
+      </label>
+      <label>Jurisdicción
+        <select id="jur"><option value="pba">Provincia de Buenos Aires</option><option value="caba">Ciudad de Buenos Aires</option><option value="ambas" selected>Las dos</option></select>
+      </label>
+    </div>
+    <label>Actividad o código
+      <input id="q" type="search" autocomplete="off" placeholder="Ej.: kiosco, peluquería, 692000">
+      <small>Escribí una palabra o el código de tu constancia de inscripción.</small>
+    </label>
+    <label>Elegí tu actividad
+      <select id="act"></select>
+      <small id="hit"></small>
+    </label>
+    <label>Lo que facturaste el año anterior
+      <input id="ant" inputmode="decimal" placeholder="Opcional">
+      <small>Todos tus ingresos, de todas las actividades y lugares. Define el tramo.</small>
+    </label>
+    <label class="chk"><input type="checkbox" id="cmp"> Comparar 2026 con 2027</label>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>Alícuota de Ingresos Brutos</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="pro"><img src="../assets/isotipo.svg" alt="" width="72" height="72"><div><b>¿Tenés dudas con tu caso?</b><span>Estudio DMG · Escribinos y lo vemos</span></div></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Consultar mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Se abrió tu aplicación de mail con el cálculo. Si no se abrió, escribinos a <a href="mailto:econtabledmg@gmail.com" style="color:inherit">econtabledmg@gmail.com</a>.</p>
+    <p class="note">Orientativo: no reemplaza la lectura de la norma ni el análisis de tu caso. El encuadre final depende del código con el que estés inscripto y de los requisitos de cada ley.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Cómo funciona el buscador</h2>
+  <div class="rl"><div><b>De dónde salen las alícuotas</b><p>Provincia de Buenos Aires: artículo 20 de la Ley Impositiva 2026 (Ley 15.558). Ciudad de Buenos Aires: Ley Impositiva 2026 (Ley 6927), con los montos que cambió la Ley 6948 desde junio de 2026.</p></div><div><b>Tramos por facturación</b><p>En las dos jurisdicciones la alícuota baja si facturaste menos el año anterior. Se cuentan todos tus ingresos, de todas las actividades y lugares. Si empezaste este año, se mira lo facturado en los primeros meses.</p></div><div><b>Monotributistas</b><p>Si sos monotributista, en general pagás Ingresos Brutos con una cuota fija mensual junto con el monotributo, y no con estas alícuotas.</p></div><div><b>Exenciones</b><p>Algunas actividades pueden estar exentas, por ejemplo profesiones universitarias en la Ciudad. Cada exención tiene requisitos: el buscador te avisa cuando puede aplicar.</p></div><div><b>2027</b><p>Las dos leyes de 2027 ya fueron votadas. En la Provincia todavía no salió publicada en el Boletín Oficial, así que los montos de 2027 son los informados y pueden cambiar.</p></div></div>
+</div></section>
+<!--faq--><style>.faq{border-top:1px solid var(--line);padding:30px 0 34px}.faq h2{font-weight:300;font-size:clamp(24px,4vw,34px);margin:0 0 14px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 10px}.faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";float:right;color:var(--sky);font-weight:400}.faq details[open] summary::after{content:"−"}.faq p{margin:0 0 14px;color:var(--mute);font-size:15px;line-height:1.55}.pie{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.pie a{color:inherit;text-decoration:underline}</style><section class="faq"><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿Cómo sé qué alícuota de Ingresos Brutos me corresponde?</summary><p>Depende del código de tu actividad, de la jurisdicción donde trabajás y de lo que facturaste el año anterior. Buscá tu actividad y cargá tu facturación para ver el tramo.</p></details><details><summary>¿Dónde veo mi código de actividad?</summary><p>En tu constancia de inscripción de Ingresos Brutos o en la de ARCA. Son códigos de 6 números del nomenclador NAES.</p></details><details><summary>¿Los monotributistas pagan con alícuota?</summary><p>En general no: pagan una cuota fija mensual de Ingresos Brutos junto con el monotributo, según su categoría.</p></details><details><summary>¿Qué pasa si trabajo en la Provincia y en la Ciudad?</summary><p>Estás en Convenio Multilateral: tus ingresos se reparten entre las dos jurisdicciones y cada una aplica su alícuota sobre su parte.</p></details></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé qué alícuota de Ingresos Brutos me corresponde?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del código de tu actividad, de la jurisdicción donde trabajás y de lo que facturaste el año anterior. Buscá tu actividad y cargá tu facturación para ver el tramo."}}, {"@type": "Question", "name": "¿Dónde veo mi código de actividad?", "acceptedAnswer": {"@type": "Answer", "text": "En tu constancia de inscripción de Ingresos Brutos o en la de ARCA. Son códigos de 6 números del nomenclador NAES."}}, {"@type": "Question", "name": "¿Los monotributistas pagan con alícuota?", "acceptedAnswer": {"@type": "Answer", "text": "En general no: pagan una cuota fija mensual de Ingresos Brutos junto con el monotributo, según su categoría."}}, {"@type": "Question", "name": "¿Qué pasa si trabajo en la Provincia y en la Ciudad?", "acceptedAnswer": {"@type": "Answer", "text": "Estás en Convenio Multilateral: tus ingresos se reparten entre las dos jurisdicciones y cada una aplica su alícuota sobre su parte."}}]}</script><!--/faq-->
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales, impositivas y financieras argentinas.<!--pie--><nav class="pie" aria-label="Institucional"><a href="../#servicios">Servicios</a><a href="../sobre-nosotros/">Sobre nosotros</a><a href="../contacto/">Contacto</a><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a></nav><!--/pie--></div></footer>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/ticker.js"></script>
+<script src="../assets/convenio-ui.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+let D=null;
+fetch('../data/iibb-alicuotas.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;fill();calc()}).catch(()=>{$('sum').textContent='No se pudieron cargar las alícuotas. Probá recargar la página.'});
+const pc=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2})+'%';
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const POP=['4771','471130','471191','472120','5610','6920','6910','6201','9602','4100','8621','8549','6810','4752','9310','7110','4922','492120','4791','9521'];
+let EX='';
+function matches(q){
+  const A=D.acts;q=norm(q.trim());EX='';
+  if(!q)return POP.map(c=>A.find(a=>a.c===c)).filter(Boolean);
+  if(/^\d{2,6}$/.test(q)){
+    const e=A.find(a=>a.c===q);if(e)return[e].concat(A.filter(a=>a!==e&&a.c.startsWith(q)));
+    if(q.length===6){const c4=A.find(a=>a.c===q.slice(0,4));if(c4){EX=q;return[c4]}}
+    return A.filter(a=>a.c.startsWith(q)||q.startsWith(a.c)).slice(0,40);
+  }
+  const w=q.split(/\s+/).filter(x=>x.length>1);
+  return A.filter(a=>w.every(x=>norm(a.n).includes(x))).slice(0,40);
+}
+function fill(){
+  if(!D)return;const L=matches($('q').value),s=$('act'),prev=s.value;
+  s.innerHTML=L.length?L.map(a=>`<option value="${a.c}">${a.c} · ${a.n}</option>`).join(''):'<option value="">No encontramos esa actividad</option>';
+  if(L.some(a=>a.c===prev))s.value=prev;
+  $('hit').textContent=EX?`Tu código ${EX} está dentro del grupo ${EX.slice(0,4)}, que es el que fija la alícuota.`:($('q').value.trim()?`${L.length} resultado${L.length===1?'':'s'}`:'Las más buscadas. Escribí arriba para buscar entre más de 500 actividades.');
+}
+function pbaAl(a,ant,y){
+  const T=y==='2027'?D.pba.t2027:D.pba.tramos,v=a.p;
+  if(!ant){const mn=Math.min(...v),mx=Math.max(...v);return{al:null,txt:mn===mx?pc(mx):`entre ${pc(mn)} y ${pc(mx)}`,tr:mn===mx?'La misma alícuota para cualquier nivel de facturación.':'Depende de lo que facturaste el año anterior: cargalo para ver tu tramo.',rng:[mn,mx]}}
+  let t=0;T.forEach((lim,i)=>{if(ant<=lim)t=i+1});
+  return{al:v[t],txt:pc(v[t]),tr:t===0?`Facturaste más de ${fmt(T[0])}: se aplica la alícuota general.`:`Tramo ${t}: facturación del año anterior hasta ${fmt(T[t-1])}.`,rng:[v[t],v[t]]};
+}
+function cabaAl(a,ant,y){
+  const k=a.k,i=y==='2027'?1:0;
+  if(!k)return null;
+  if(k.t==='fx')return{al:k.a,txt:pc(k.a),tr:k.s+'.',art:k.art,rng:[k.a,k.a]};
+  if(k.t==='opc')return{al:null,txt:'según el tipo',tr:k.s,art:k.art,rng:[1.5,4.5]};
+  if(k.t==='tr'){const u=k.u[i];
+    if(!ant)return{al:null,txt:`${pc(k.a[0])} o ${pc(k.a[1])}`,tr:`${k.s}. ${pc(k.a[0])} si facturaste hasta ${fmt(u)} el año anterior; ${pc(k.a[1])} si superaste ese monto.`,art:k.art,rng:k.a};
+    const al=ant<=u?k.a[0]:k.a[1];return{al,txt:pc(al),tr:`${k.s}. ${ant<=u?'Facturaste hasta':'Facturaste más de'} ${fmt(u)} el año anterior.`,art:k.art,rng:[al,al]}}
+  if(k.t==='al'){if(i===1)return{al:null,txt:'1,5%, 3% o 5%',tr:`${k.s}. Los montos de cada tramo para 2027 todavía no los pudimos confirmar en el texto oficial.`,art:k.art,rng:[1.5,5]};
+    const u=k.u;if(!ant)return{al:null,txt:'1,5%, 3% o 5%',tr:`${k.s}. 1,5% hasta ${fmt(u[0])}, 3% hasta ${fmt(u[1])} y 5% si facturaste más.`,art:k.art,rng:[1.5,5]};
+    const al=ant<=u[0]?1.5:ant<=u[1]?3:5;return{al,txt:pc(al),tr:`${k.s}, según lo que facturaste el año anterior.`,art:k.art,rng:[al,al]}}
+  return null;
+}
+const CTA='<button type="button" class="pri" onclick="document.getElementById(\'cta\').click()">Consultanos tu caso</button>';
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  if(!D){tot.textContent='—';sum.textContent='Cargando las alícuotas...';rows.innerHTML='';return}
+  const a=D.acts.find(x=>x.c===$('act').value);
+  if(!a){tot.textContent='—';sum.textContent='Buscá tu actividad por nombre o código.';rows.innerHTML='';last='';return}
+  const y=$('anio').value,j=$('jur').value,ant=num($('ant').value),cmp=$('cmp').checked,oy=y==='2026'?'2027':'2026';
+  const pb=j!=='caba',cb=j!=='pba';let r='',big=[],txt=[`Alícuotas de Ingresos Brutos ${y}`,`Actividad: ${a.c} · ${a.n}`];
+  r+=row('Actividad',a.c,a.n+(EX?` (incluye tu código ${EX}).`:'.'));
+  if(pb){const p=pbaAl(a,ant,y),o=pbaAl(a,ant,oy);big.push((cb?'PBA ':'')+p.txt);
+    r+=row('Provincia de Buenos Aires',p.txt,p.tr+` <br>Ley 15.558, art. 20${y==='2027'?' (para 2027, mismas alícuotas con los tramos nuevos)':''}.`);
+    if(y==='2027')r+=row('2027 en la Provincia','A confirmar',D.pba.n2027);
+    if(cmp&&o.txt!==p.txt)r+=row(`Provincia en ${oy}`,o.txt,o.tr);else if(cmp)r+=row(`Provincia en ${oy}`,o.txt,'Sin cambios para este caso.');
+    if(a.p[0]>0&&a.p.slice(1).every(x=>x===0))r+=row('Alícuota 0% en los tramos',pc(0),'La ley fija 0% hasta el tramo 1 para esta actividad. Esas alícuotas reducidas pueden tener requisitos: revisalos antes de aplicarlas.');
+    txt.push(`PBA: ${p.txt} (Ley 15.558, art. 20)`)}
+  if(cb){const c=cabaAl(a,ant,y),o=cabaAl(a,ant,oy);
+    if(c){big.push((pb?'CABA ':'')+c.txt);r+=row('Ciudad de Buenos Aires',c.txt,c.tr+` <br>Ley Impositiva ${y==='2027'?'2027 (Ley 7020)':'2026 (Ley 6927, montos según Ley 6948)'}, ${c.art}.`);
+      if(cmp&&o)r+=row(`Ciudad en ${oy}`,o.txt,o.txt===c.txt?'Sin cambios para este caso.':o.tr);
+      txt.push(`CABA: ${c.txt} (${c.art})`)}
+    else{big.push((pb?'CABA ':'')+'a consultar');r+=row('Ciudad de Buenos Aires','A consultar','En la Ciudad esta actividad puede tener un tratamiento especial según el código exacto. Escribinos y lo revisamos.');txt.push('CABA: a consultar')}
+    if(a.x)r+=row('Posible exención en CABA','Revisar','Si ejercés una profesión universitaria (carrera de 4 años o más) sin organización de empresa, en la Ciudad podrías estar exento (Código Fiscal de la Ciudad, art. 298). Hay que anotarse en el registro de profesionales autodeclarados exentos.')}
+  tot.textContent=big.join(' · ');
+  sum.textContent=ant?`Con ${fmt(ant)} facturados el año anterior.`:'Cargá lo que facturaste el año anterior para ver tu tramo exacto.';
+  rows.innerHTML=r;
+  msg.innerHTML=`<div class="warn">¿Tenés varias actividades, vendés en otras provincias (Convenio Multilateral) o sos monotributista? La alícuota puede cambiar. Te ayudamos a encuadrarte bien.<div style="margin-top:10px">${CTA}</div></div>`;
+  last=txt.concat(ant?[`Facturación del año anterior: ${fmt(ant)}`]:[],['Resultado orientativo.']).join('\n');
+}
+$('q').addEventListener('input',()=>{fill()});
+$('jur').addEventListener('change',calc);
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{const t=document.title.split('|')[0].trim();const b='Hola, quiero consultar mi caso.\n\n'+(last||'')+'\n\nMis datos de contacto y mi consulta:\n';try{window.goatcounter&&goatcounter.count({path:'consulta'+location.pathname.replace(/^\/portal-contable/,''),title:'Consulta: '+t,event:true})}catch(e){}location.href='mailto:econtabledmg@gmail.com?subject='+encodeURIComponent('Consulta: '+t)+'&body='+encodeURIComponent(b);$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+<script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
