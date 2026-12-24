@@ -2,7 +2,8 @@
 - data/sitio.json: calculadoras publicadas y su fecha (desde el historial de git).
 - data/visitas.json: visitas por día, por origen (Google, otros) y por página, desde GoatCounter,
   solo si existe el secreto GOATCOUNTER_TOKEN y la variable GOATCOUNTER_SITE (ej.: estudiodmg).
-Lo corre GitHub Actions todos los días junto con el agente de datos."""
+Lo corre GitHub Actions: con el agente de datos (diario), con el de cotizaciones y con panel.yml (cada hora).
+Con el argumento --visitas solo actualiza visitas.json (no hace falta el historial de git)."""
 import json, os, subprocess, datetime, urllib.request, urllib.parse, urllib.error
 
 RAIZ = os.path.join(os.path.dirname(__file__), '..')
@@ -59,7 +60,25 @@ def visitas():
     out['por_dia'] = [{'f': s.get('day'), 'v': s.get('daily', 0)} for s in tot.get('stats', [])]
     out['total'] = tot.get('total', 0)
     hits = pedir('paginas', 'stats/hits', {**rango, 'limit': 100}, {})
-    out['por_pagina'] = [{'p': h.get('path'), 'v': h.get('count', 0)} for h in hits.get('hits', [])]
+    lista = hits.get('hits', [])
+    out['por_pagina'] = [{'p': h.get('path'), 'v': h.get('count', 0)} for h in lista]
+    # Si stats/total no responde, se arman las visitas por día sumando el detalle diario de cada página
+    # (sin contar los eventos, como los clics en "Consultar mi caso").
+    if not out['por_dia'] and lista:
+        dias = {}
+        for h in lista:
+            if h.get('event'):
+                continue
+            for s in h.get('stats') or []:
+                if s.get('day'):
+                    dias[s['day'][:10]] = dias.get(s['day'][:10], 0) + (s.get('daily') or 0)
+        if dias:
+            d0 = datetime.date.fromisoformat(min(dias))
+            d1 = max((hoy - datetime.timedelta(hours=3)).date(), datetime.date.fromisoformat(max(dias)))  # día de hoy en Argentina
+            out['por_dia'] = [{'f': (d0 + datetime.timedelta(days=i)).isoformat(), 'v': dias.get((d0 + datetime.timedelta(days=i)).isoformat(), 0)}
+                              for i in range((d1 - d0).days + 1)]
+            out['total'] = sum(dias.values())
+            out['errores'].pop('total', None)
     refs = pedir('origen', 'stats/toprefs', {**rango, 'limit': 20}, {})
     out['por_origen'] = [{'o': s.get('name') or '(directo)', 'v': s.get('count', 0)} for s in refs.get('stats', [])]
     loc = pedir('paises', 'stats/locations', {**rango, 'limit': 20}, {})
@@ -70,6 +89,8 @@ def visitas():
     json.dump(out, open(os.path.join(OUT, 'visitas.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
 
-sitio()
+import sys
+if '--visitas' not in sys.argv:
+    sitio()
 visitas()
 print("panel ok")

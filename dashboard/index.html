@@ -29,7 +29,7 @@ header img{height:52px;display:block}
 .hero p{color:var(--mute);margin:8px 0 0}
 </style>
 <header><div class="wrap"><a href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG"></a><span class="upd" id="upd">Cargando…</span></div></header>
-<section class="hero"><div class="wrap"><h1 id="titulo">Tu web, de un vistazo</h1><p>Visitas, calculadoras, agentes e ingresos estimados. Se actualiza solo todos los días.</p></div></section>
+<section class="hero"><div class="wrap"><h1 id="titulo">Tu web, de un vistazo</h1><p>Visitas, calculadoras, agentes e ingresos estimados. Se actualiza solo varias veces por día.</p></div></section>
 
 <style>
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;padding:16px 0}
@@ -130,7 +130,7 @@ const N=n=>Math.round(n).toLocaleString('es-AR');
 const U=n=>'US$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=f=>{if(!f)return'';const[y,m,d]=String(f).slice(0,10).split('-');return`${d}/${m}`};
-const load=n=>fetch('../data/'+n,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const load=n=>fetch('../data/'+n+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const num=s=>parseFloat(String(s).replace(',','.'))||0;
 let V=null;
 const isG=o=>/google/i.test(o||'');
@@ -152,7 +152,11 @@ function ingresos(){
 }
 ['rpm','ctr','cpc'].forEach(i=>$(i).addEventListener('input',ingresos));
 
-(async()=>{
+// hora de Argentina y hace cuánto
+const AR=f=>{const d=new Date(String(f).replace(/Z?$/,'Z'));return isNaN(d)?null:d};
+const hora=f=>{const d=AR(f);if(!d)return'—';const o={timeZone:'America/Argentina/Buenos_Aires'};const hoyAR=new Date().toLocaleDateString('es-AR',o),dia=d.toLocaleDateString('es-AR',o);return(dia===hoyAR?'hoy':d.toLocaleDateString('es-AR',{...o,day:'2-digit',month:'2-digit'}))+' '+d.toLocaleTimeString('es-AR',{...o,hour:'2-digit',minute:'2-digit',hour12:false})};
+const hace=f=>{const d=AR(f);if(!d)return'';const m=Math.max(0,Math.round((Date.now()-d)/60000));return m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`};
+async function panel(){
   const [S,E,Vi]=await Promise.all([load('sitio.json'),load('estado.json'),load('visitas.json')]);
   V=Vi;
   const calcs=S?S.calculadoras:[];
@@ -167,7 +171,8 @@ function ingresos(){
   <div class="k"><span>Llegan desde Google</span><b>${oTot?Math.round(gTot/oTot*100)+'%':'—'}</b><small>${oTot?N(gTot)+' visitas en 60 días':'falta conectar estadísticas'}</small></div>
   <div class="k"><span>Consultas recibidas</span><b>${V&&V.ok?N(cons):'—'}</b><small>clics en "Consultar mi caso" (60 días)</small></div>
   <div class="k hl"><span>Ingresos estimados por mes</span><b id="kI">—</b><small>según las tarifas de abajo</small></div>`;
-  $('upd').textContent='Actualizado '+(S?F(S.actualizado)+' '+S.actualizado.slice(11,16)+' UTC':'—');
+  const ult=[V&&V.actualizado,S&&S.actualizado,E&&E.actualizado].filter(Boolean).sort().pop();
+  $('upd').textContent=ult?'Datos actualizados '+hora(ult)+' ('+hace(ult)+')':'—';
 
   if(V&&V.ok&&V.por_dia&&V.por_dia.length){
     const d=V.por_dia.slice(-30);cols($('vdia'),d.map(x=>x.f),[{n:'Visitas',c:'#A9C8FF',v:d.map(x=>x.v)}],false);
@@ -184,13 +189,18 @@ function ingresos(){
   // agentes
   const fu=E?E.fuentes:{};
   const ag=[['Agente de datos (BCRA)','Todos los días 8:17',E?Object.values(fu).every(x=>x.ok):false,E?'Última corrida '+F(E.actualizado)+': '+Object.entries(fu).map(([k,v])=>`${k.replace('.json','')} ${v.ok?(v.registros??''):'✕'}`).join(', '):'Sin datos'],
+    ['Visitas del panel','Cada hora',V?V.ok!==false:false,V&&V.actualizado?'Última lectura de GoatCounter '+hora(V.actualizado)+' ('+hace(V.actualizado)+')':'Sin datos'],
     ['Revisión de leyes y convenios','Lunes 8:56',null,'Revisa cada calculadora y las escalas de los convenios. Te avisa al celu.'],
     ['Cotizaciones (barra de arriba)','Cada 30 min, días hábiles 9 a 19',null,'Dólares, monedas, inflación, riesgo país y UVA.'],
     ['Agente impositivo','Miércoles 7:42',null,'Ganancias, monotributo, Ingresos Brutos, autónomos, topes de ANSES, domésticas, Bienes Personales, sellos y cheque.'],
     ['Agente de temporada (SEO)','Día 1 de cada mes',null,'Refuerza títulos y preguntas de las calculadoras que entran en temporada (aguinaldo, recategorización, Ganancias...).']];
   $('ag').innerHTML=ag.map(([n,h,ok,d])=>`<div class="row"><span><b>${n}</b><br><small class="note">${h} · ${esc(d)}</small></span><b class="${ok===false?'bad':'ok'}">${ok===null?'Programado':ok?'OK':'Revisar'}</b></div>`).join('');
   ingresos();
-})();
+}
+panel();
+// vuelve a leer los datos cada 5 minutos y al volver a la pestaña, sin recargar la página
+setInterval(panel,5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)panel()});
 
 // ---- calculadora de honorarios CPCE PBA
 (async()=>{
