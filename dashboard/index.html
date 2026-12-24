@@ -40,6 +40,13 @@ header img{height:52px;display:block}
 .k.hl{background:var(--pink);border-color:var(--pink)}.k.hl span,.k.hl small{color:#fff}
 </style>
 <section class="wrap kpis" id="kpis"></section>
+<style>
+.mine{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.mine p{margin:0;font-size:15px}.mine small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.mine button{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--sky);color:#0B2545}
+.mine.off button{background:var(--line);color:var(--ink)}
+</style>
+<section class="wrap"><div class="mine" id="mine"><p id="mineT">…</p><button type="button" id="mineB">…</button></div></section>
 
 <style>
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding-bottom:16px}
@@ -166,8 +173,10 @@ async function panel(){
   const hoy=V&&V.por_dia&&V.por_dia.length?V.por_dia[V.por_dia.length-1].v:null;
   const gTot=V&&V.por_origen?V.por_origen.filter(o=>isG(o.o)).reduce((a,o)=>a+o.v,0):0;
   const oTot=V&&V.por_origen?V.por_origen.reduce((a,o)=>a+o.v,0):0;
+  const pd=V&&V.por_dia?V.por_dia:[],totV=pd.reduce((a,x)=>a+(x.v||0),0),desde=(pd.find(x=>x.v>0)||{}).f;
   $('kpis').innerHTML=`<div class="k"><span>Calculadoras publicadas</span><b>${calcs.length}</b><small>en la web</small></div>
-  <div class="k"><span>Visitas de ayer/hoy</span><b>${hoy==null?'—':N(hoy)}</b><small>${hoy==null?'falta conectar estadísticas':'último día'}</small></div>
+  <div class="k"><span>Visitas totales</span><b>${pd.length?N(totV):'—'}</b><small>${desde?'desde el '+F(desde):'falta conectar estadísticas'}</small></div>
+  <div class="k"><span>Visitas del último día</span><b>${hoy==null?'—':N(hoy)}</b><small>${hoy==null?'falta conectar estadísticas':'último día'}</small></div>
   <div class="k"><span>Llegan desde Google</span><b>${oTot?Math.round(gTot/oTot*100)+'%':'—'}</b><small>${oTot?N(gTot)+' visitas en 60 días':'falta conectar estadísticas'}</small></div>
   <div class="k"><span>Consultas recibidas</span><b>${V&&V.ok?N(cons):'—'}</b><small>clics en "Consultar mi caso" (60 días)</small></div>
   <div class="k hl"><span>Ingresos estimados por mes</span><b id="kI">—</b><small>según las tarifas de abajo</small></div>`;
@@ -198,6 +207,16 @@ async function panel(){
   ingresos();
 }
 panel();
+// no contar las visitas de este dispositivo: GoatCounter no cuenta si localStorage.skipgc vale 't'
+function mine(){
+  let off=false;try{off=localStorage.getItem('skipgc')==='t'}catch(e){}
+  $('mine').classList.toggle('off',off);
+  $('mineT').innerHTML=off?'✓ Las visitas de este dispositivo <b>no se cuentan</b>.<small>Vale para este navegador. Si entrás desde otro celular, otra compu u otro navegador, tocá el botón ahí también.</small>'
+    :'Tus visitas desde este dispositivo <b>se están contando</b>.<small>Tocá el botón para que no se sumen. Hacelo en cada celular, compu y navegador que uses.</small>';
+  $('mineB').textContent=off?'Volver a contarlas':'No contar mis visitas';
+}
+$('mineB').addEventListener('click',()=>{try{if(localStorage.getItem('skipgc')==='t')localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t')}catch(e){}mine()});
+mine();
 // vuelve a leer los datos cada 5 minutos y al volver a la pestaña, sin recargar la página
 setInterval(panel,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)panel()});
