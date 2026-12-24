@@ -79,6 +79,9 @@ def visitas():
                               for i in range((d1 - d0).days + 1)]
             out['total'] = sum(dias.values())
             out['errores'].pop('total', None)
+    # GoatCounter cuenta los días en UTC: después de las 21 h de Argentina ya aparece "mañana" con 0.
+    hoy_ar = (hoy - datetime.timedelta(hours=3)).date().isoformat()
+    out['por_dia'] = [x for x in out['por_dia'] if not x.get('f') or x['f'][:10] <= hoy_ar]
     refs = pedir('origen', 'stats/toprefs', {**rango, 'limit': 20}, {})
     out['por_origen'] = [{'o': s.get('name') or '(directo)', 'v': s.get('count', 0)} for s in refs.get('stats', [])]
     loc = pedir('paises', 'stats/locations', {**rango, 'limit': 20}, {})
