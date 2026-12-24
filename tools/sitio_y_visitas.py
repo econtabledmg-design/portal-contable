@@ -74,7 +74,7 @@ def visitas():
                     dias[s['day'][:10]] = dias.get(s['day'][:10], 0) + (s.get('daily') or 0)
         if dias:
             d0 = datetime.date.fromisoformat(min(dias))
-            d1 = max((hoy - datetime.timedelta(hours=3)).date(), datetime.date.fromisoformat(max(dias)))  # día de hoy en Argentina
+            d1 = (hoy - datetime.timedelta(hours=3)).date()  # día de hoy en Argentina (GoatCounter puede ir un día adelantado en UTC)
             out['por_dia'] = [{'f': (d0 + datetime.timedelta(days=i)).isoformat(), 'v': dias.get((d0 + datetime.timedelta(days=i)).isoformat(), 0)}
                               for i in range((d1 - d0).days + 1)]
             out['total'] = sum(dias.values())
