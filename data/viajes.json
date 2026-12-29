@@ -1,0 +1,246 @@
+{
+ "revisado": "2026-12-28",
+ "nota": "Lo mantiene el agente impositivo. Cada beneficio tiene norma o fuente, fecha en que se leyó y vigencia. Si una vigencia ('hasta') ya pasó, la página avisa que puede haber cambiado.",
+ "percepcion": {
+  "pct": 30,
+  "norma": "RG ARCA 5617/2024",
+  "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto",
+  "leido": "2026-12-28"
+ },
+ "pix": {
+  "ref": 305.58,
+  "max": 316.63,
+  "fecha": "2026-12-21",
+  "fuente": "ranking ComparaPix publicado por El Cronista",
+  "url": "https://www.cronista.com/internacionales/vacaciones-en-brasil-cual-es-la-billetera-mas-barata-para-pagar-con-pix-y-cuanto-cuesta/"
+ },
+ "destinos": [
+  {
+   "id": "brasil",
+   "n": "Brasil",
+   "mon": "BRL",
+   "monN": "reales",
+   "fx": "fx_BRL",
+   "pix": true,
+   "tips": [
+    {
+     "t": "Pix se acepta en casi todos los comercios. Lo podés pagar desde pesos con billeteras argentinas como Mercado Pago, Personal Pay, Cocos, Prex, Belo o Lemon, pero cada una usa su propia cotización: comparala antes de confirmar.",
+     "f": "El Cronista, 21/12/2026",
+     "url": "https://www.cronista.com/internacionales/vacaciones-en-brasil-cual-es-la-billetera-mas-barata-para-pagar-con-pix-y-cuanto-cuesta/"
+    },
+    {
+     "t": "Pagar con tarjeta y cancelar el resumen con dólares comprados al oficial salió cerca de 7,5% más barato que Pix desde pesos en un ejemplo de mediados de diciembre.",
+     "f": "La Nación, 25/12/2026",
+     "url": "https://www.lanacion.com.ar/economia/vacaciones-de-verano-2027-como-conviene-pagar-en-el-exterior-y-que-errores-evitar-para-gastar-menos-nid25122026/"
+    },
+    {
+     "t": "Brasil todavía no devuelve impuestos a turistas por sus compras. Se estudia para la segunda mitad de 2027.",
+     "f": "Movimento Econômico, 19/9/2026",
+     "url": "https://movimentoeconomico.com.br/economia/lei-de-incentivos/tributacao/reforma-tributaria/2026/09/19/tax-free-brasil-pode-devolver-impostos-a-turistas-estrangeiros-em-2027/"
+    }
+   ],
+   "ej": 1000
+  },
+  {
+   "id": "uruguay",
+   "n": "Uruguay",
+   "mon": "UYU",
+   "monN": "pesos uruguayos",
+   "fx": "fx_UYU",
+   "desc": {
+    "gastos": [
+     "rest",
+     "auto"
+    ],
+    "pct": 18.03,
+    "hasta": "2027-04-30",
+    "norma": "Decreto 271/026 (prorroga el 279/024)",
+    "url": "https://impo.com.uy/bases/decretos/279-2024"
+   },
+   "tips": [
+    {
+     "t": "En restaurantes, bares, catering y alquiler de autos sin chofer no te cobran IVA si pagás con una tarjeta emitida fuera de Uruguay: cualquier tarjeta argentina de crédito, débito o prepaga (como Prex). En una cuenta con IVA del 22% es un 18% menos. Rige del 15/11/2026 al 30/4/2027. Pagá todo con tarjeta: en efectivo no hay descuento.",
+     "gastos": [
+      "rest",
+      "auto"
+     ],
+     "f": "Decretos 279/024 y 271/026, IMPO",
+     "url": "https://impo.com.uy/bases/decretos/271-2026"
+    },
+    {
+     "t": "En hoteles, los turistas no residentes no pagan IVA mostrando un documento emitido en el exterior, como tu DNI argentino.",
+     "gastos": [
+      "aloj"
+     ],
+     "f": "El Observador, 21/12/2026",
+     "url": "https://www.elobservador.com.uy/economia-y-empresas/uruguay-aplica-reduccion-iva-alojamiento-turistas-el-verano-n6067918"
+    },
+    {
+     "t": "Prex Argentina es una tarjeta prepaga emitida en Argentina, así que también entra en el descuento de IVA.",
+     "f": "iProfesional, 25/12/2026",
+     "url": "https://www.iprofesional.com/turismo/473342-como-ahorrar-casi-20-por-ciento-en-restaurantes-durante-vacaciones-en-uruguay",
+     "gastos": [
+      "rest",
+      "auto"
+     ]
+    }
+   ],
+   "ej": 3000
+  },
+  {
+   "id": "chile",
+   "n": "Chile",
+   "mon": "CLP",
+   "monN": "pesos chilenos",
+   "fx": "fx_CLP",
+   "aloj": {
+    "iva": 19,
+    "txt": "Si el hotel te cobra en dólares (en efectivo o con tarjeta) y mostrás el documento con el que entraste, no te cobra el IVA del 19%. Pedilo al reservar.",
+    "f": "Servicio de Impuestos Internos de Chile",
+    "url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_2328.htm"
+   },
+   "tips": [
+    {
+     "t": "Hoteles: el servicio a turistas extranjeros cobrado en moneda extranjera no lleva IVA (19%). Pedí que te cobren en dólares y llevá el documento con el que entraste al país.",
+     "gastos": [
+      "aloj"
+     ],
+     "f": "SII de Chile",
+     "url": "https://www.sii.cl/preguntas_frecuentes/impuestos_mensuales/001_130_2328.htm"
+    },
+    {
+     "t": "Prex tiene un Bolsillo CLP: pagás en pesos chilenos y se descuenta primero de tu saldo en dólares.",
+     "f": "MDZ, 29/12/2025",
+     "url": "https://www.mdzol.com/sociedad/vacaciones-chile-como-pagar-el-30-recargo-este-verano-n1417559"
+    },
+    {
+     "t": "La devolución del IVA a turistas por compras todavía es un proyecto de ley en Chile: no la contamos.",
+     "gastos": [
+      "comp"
+     ],
+     "f": "Hoy Día, 2025",
+     "url": "https://hoydia.com.ar/mundo/chile-reflota-un-proyecto-de-devolucion-de-iva-para-retener-el-turismo-de-compras-argentino/"
+    }
+   ],
+   "ej": 100000
+  },
+  {
+   "id": "paraguay",
+   "n": "Paraguay",
+   "mon": "PYG",
+   "monN": "guaraníes",
+   "fx": "fx_PYG",
+   "tips": [
+    {
+     "t": "Prex Paraguay te deja pagar en guaraníes con la tarjeta Prex y se descuenta primero de tu saldo en dólares.",
+     "f": "iProUP, 12/6/2026",
+     "url": "https://www.iproup.com/economia-digital/68789-prex-paraguay-como-funciona-la-nueva-herramienta-para-pagar-en-guaranies-sin-cepos"
+    }
+   ],
+   "ej": 500000
+  },
+  {
+   "id": "eeuu",
+   "n": "Estados Unidos",
+   "mon": "USD",
+   "monN": "dólares",
+   "fx": null,
+   "tips": [
+    {
+     "t": "Todo se cobra en dólares: lo más barato es pagar con débito de tu caja de ahorro en dólares o con crédito pagando el resumen en dólares.",
+     "f": "RG ARCA 5617/2024",
+     "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
+    }
+   ]
+  },
+  {
+   "id": "europa",
+   "n": "España y zona euro",
+   "mon": "EUR",
+   "monN": "euros",
+   "fx": "fx_EUR",
+   "eur": true,
+   "tips": [
+    {
+     "t": "Con la tarjeta pagás en euros y la tarjeta lo pasa a dólares con la cotización de Visa o Mastercard. Si querés llevar euros en efectivo, los comprás en tu banco con su propia cotización: cargala arriba para compararla.",
+     "f": "Estudio DMG"
+    },
+    {
+     "t": "Como no residente en la UE podés pedir que te devuelvan el IVA de tus compras de bienes en tiendas adheridas (no de hoteles ni restaurantes). Tenés que sacar lo comprado de la UE dentro de los 3 meses y validarlo en la salida. En España no hay compra mínima; en otros países sí.",
+     "gastos": [
+      "comp"
+     ],
+     "f": "Agencia Tributaria de España",
+     "url": "https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/devoluciones-iva-compras-viajeros/informacion-general-sobre-devolucion-iva-viajeros.html"
+    }
+   ],
+   "ej": 500
+  },
+  {
+   "id": "caribe",
+   "n": "Caribe (Punta Cana y otros)",
+   "mon": "USD",
+   "monN": "dólares",
+   "fx": null,
+   "tips": [
+    {
+     "t": "Los precios suelen estar en dólares: pagá con débito en dólares o con crédito cancelando el resumen en dólares.",
+     "f": "RG ARCA 5617/2024",
+     "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
+    },
+    {
+     "t": "Los paquetes y pasajes que compres en una agencia argentina pagando en pesos también llevan el 30%.",
+     "f": "RG ARCA 5617/2024, art. 1",
+     "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
+    }
+   ]
+  },
+  {
+   "id": "mexico",
+   "n": "México",
+   "mon": "MXN",
+   "monN": "pesos mexicanos",
+   "fx": "fx_MXN",
+   "tips": [
+    {
+     "t": "Cuando el posnet pregunte, elegí cobrar en pesos mexicanos y no en dólares ni en pesos argentinos: si no, el comercio pone su propia cotización.",
+     "f": "La Nación, 25/12/2026",
+     "url": "https://www.lanacion.com.ar/economia/vacaciones-de-verano-2027-como-conviene-pagar-en-el-exterior-y-que-errores-evitar-para-gastar-menos-nid25122026/"
+    }
+   ],
+   "ej": 3000
+  },
+  {
+   "id": "peru",
+   "n": "Perú",
+   "mon": "PEN",
+   "monN": "soles",
+   "fx": "fx_PEN",
+   "aloj": {
+    "iva": 18,
+    "txt": "Si te quedás hasta 60 días, el hotel registrado no te cobra el IGV del 18% presentando tu documento y la Tarjeta Andina de Migración.",
+    "f": "Ley del IGV art. 33, kom.pe 21/12/2026",
+    "url": "https://kom.pe/igv-en-hospedaje-para-turistas-extranjeros-cuando-no-se-cobra/"
+   },
+   "tips": [
+    {
+     "t": "Hoteles: si te quedás hasta 60 días, no te cobran el IGV del 18% presentando tu documento y la Tarjeta Andina de Migración.",
+     "gastos": [
+      "aloj"
+     ],
+     "f": "Ley del IGV art. 33",
+     "url": "https://kom.pe/igv-en-hospedaje-para-turistas-extranjeros-cuando-no-se-cobra/"
+    },
+    {
+     "t": "Compras: en los comercios autorizados podés pedir la devolución del IGV si estás entre 2 y 60 días y salís en avión o barco llevando lo que compraste.",
+     "gastos": [
+      "comp"
+     ],
+     "f": "SUNAT",
+     "url": "https://orientacion.sunat.gob.pe/devolucion-del-impuesto-general-a-ventas-a-los-turistas"
+    }
+   ],
+   "ej": 500
+  }
+ ]
+}

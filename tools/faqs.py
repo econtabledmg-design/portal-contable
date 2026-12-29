@@ -161,6 +161,13 @@ FAQS = {
  ('¿Es mejor una billetera o un plazo fijo?', 'La billetera te deja usar la plata cuando quieras; el plazo fijo suele pagar algo más, pero la inmoviliza al menos 30 días.'),
  ('¿Cuánto paga Mercado Pago, Ualá, Naranja X o Personal Pay?', 'Mercado Pago y Personal Pay invierten el saldo en un fondo money market, así que su tasa cambia todos los días. Ualá y Naranja X pagan una tasa fija que deciden ellas, con un tope de monto. La calculadora muestra la tasa de hoy de cada una.'),
 ],
+'como-pagar-en-el-exterior': [
+ ('¿Cómo conviene pagar en el exterior?', 'En general, con tarjeta de débito de una cuenta en dólares o con tarjeta de crédito pagando el resumen con tus dólares. Así evitás la percepción del 30% que se cobra cuando pagás en pesos.'),
+ ('¿Conviene pagar con Pix en Brasil?', 'Es cómodo y se acepta en casi todos lados, pero desde pesos cada billetera usa su propia cotización. Muchas veces la tarjeta pagada con dólares comprados al oficial sale más barata. Compará antes de pagar.'),
+ ('¿Qué beneficio tienen los argentinos en Uruguay?', 'En restaurantes, bares y alquiler de autos no pagan IVA si pagan con una tarjeta emitida fuera de Uruguay, como cualquier tarjeta argentina de crédito, débito o prepaga. En los hoteles, los no residentes tampoco pagan IVA.'),
+ ('¿La tarjeta de débito también paga el 30%?', 'Sí, si el débito sale de una cuenta en pesos. Si sale de tu caja de ahorro en dólares, no.'),
+ ('¿En qué moneda conviene que me cobren?', 'En la moneda del país. Si el posnet te ofrece cobrar en dólares o en pesos argentinos, el comercio usa su propia cotización y suele ser peor.'),
+],
 'compra-de-dolares': [
  ('¿Se puede comprar dólar oficial sin límite?', 'Sí. Desde abril de 2025 las personas pueden comprar dólares en el banco sin cepo y sin la percepción del 30%.'),
  ('¿Qué es el dólar MEP?', 'El que se obtiene comprando un bono en pesos y vendiéndolo en dólares. Es legal, no tiene impuestos y se hace desde el home banking o un broker.'),

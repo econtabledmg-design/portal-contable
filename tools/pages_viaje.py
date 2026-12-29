@@ -1,0 +1,76 @@
+"""Calculadora de cómo conviene pagar en el exterior según el destino (dic. 2026).
+Se importa desde pages.py. Usa data/mercado.json (cotizaciones) y data/viajes.json (beneficios por país,
+percepción del 30% y cotización de referencia de Pix), que mantiene el agente impositivo."""
+from build import build
+
+build('como-pagar-en-el-exterior', conv='', scripts='<script src="../assets/financiero.js"></script>\n',
+  nota='Resultado orientativo con cotizaciones de referencia del día. Tu banco, tu tarjeta o tu billetera pueden usar otra cotización o cobrar comisiones. Los beneficios de cada país dependen de que el comercio los aplique.',
+  title='¿Cómo conviene pagar en tus vacaciones? Calculadora por destino 2027 | Estudio DMG',
+  desc='Elegí tu destino (Brasil, Uruguay, Chile, Europa, Estados Unidos y más) y compará cuánto pagás con tarjeta en pesos, con tus dólares, en efectivo o con Pix, con la devolución de IVA de cada país.',
+  h1='¿Cómo conviene pagar en tus vacaciones?',
+  lead='Elegí a dónde viajás y cuánto vas a gastar. Te mostramos cuánto te sale en pesos con cada medio de pago, con los recargos de Argentina y los beneficios para turistas de cada país.',
+  law='Percepción del 30% en pagos en pesos (RG ARCA 5617/2024) · cotizaciones del día · beneficios oficiales de cada país',
+  form=('    <label>¿A dónde viajás?<select id="dest"></select></label>\n'
+        '    <label>¿En qué vas a gastar?<select id="gas"><option value="rest">Restaurantes y bares</option><option value="aloj">Hotel o alojamiento</option><option value="auto">Alquiler de auto</option><option value="comp">Compras</option><option value="otro">Otros gastos</option></select></label>\n'
+        '    <div class="two"><label>Monto<input id="mon" inputmode="decimal" value="1000"></label>\n'
+        '    <label>Moneda<select id="cur"></select></label></div>\n'
+        '    <label id="lpix" hidden>Cotización del real en tu billetera (Pix)<input id="pix" inputmode="decimal" placeholder=""><small id="pixh"></small></label>\n'
+        '    <label id="leur" hidden>Cotización del euro en efectivo de tu banco<input id="eur" inputmode="decimal" placeholder="Ej.: la que ves en tu home banking"><small>Opcional, para comparar con llevar euros en efectivo.</small></label>\n'
+        '    <label>Lo que te cobra la casa de cambio allá (%)<input id="casa" inputmode="decimal" placeholder="0"><small>Opcional, si pensás cambiar dólares en efectivo en el destino.</small></label>'),
+  totlabel='La forma más barata de pagar',
+  rulesh='Qué tenés que saber antes de viajar',
+  rules=[('El 30% solo si pagás en pesos', 'Los consumos con tarjeta de crédito o débito en el exterior, las extracciones, los pasajes y los paquetes llevan una percepción del 30% cuando se pagan en pesos (RG ARCA 5617/2024). Si pagás con tus dólares, no.'),
+         ('Pagá el resumen en dólares', 'Pedile al banco el stop debit del débito automático y cancelá los consumos en dólares con dólares que compres antes del vencimiento.'),
+         ('Elegí la moneda del país', 'Si el posnet te pregunta en qué moneda cobrar, elegí la del país. Si elegís dólares o pesos argentinos, el comercio pone su propia cotización.'),
+         ('Cuidado con el cajero', 'Sacar efectivo con la tarjeta de crédito es un adelanto: tiene comisión e intereses. Si necesitás efectivo, usá la de débito de tu cuenta en dólares.'),
+         ('El 30% se recupera', 'Lo que te percibieron se descuenta de Ganancias o Bienes Personales, o se pide la devolución a ARCA al año siguiente.')],
+  js="""let MK=null,V=null,listo=false;
+const cot=id=>MK&&MK.items?MK.items.find(i=>i.id===id&&i.v):null;
+const p2=n=>(+n).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const lnk=t=>t.url?` <a href="${FIN.esc(t.url)}" target="_blank" rel="noopener" style="color:var(--sky)">${FIN.esc(t.f||'Fuente')}</a>`:(t.f?` <span style="color:var(--mute)">${FIN.esc(t.f)}</span>`:'');
+let prevDest='';
+function fillCur(D){const s=$('cur'),fx=D.fx&&cot(D.fx),pv=s.value;
+  s.innerHTML=(D.mon!=='USD'&&fx?`<option value="L">${FIN.esc(D.monN)}</option>`:'')+'<option value="USD">dólares</option>';
+  if(prevDest!==D.id){s.value=s.options[0].value;$('mon').value=D.mon==='USD'||!fx?'500':String(D.ej||1000);prevDest=D.id}else if([...s.options].some(o=>o.value===pv))s.value=pv}
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  if(!MK||!V){tot.textContent='—';sum.textContent=!listo?'Cargando cotizaciones...':'No pudimos cargar las cotizaciones. Probá de nuevo en un rato.';rows.innerHTML='';return}
+  const D=V.destinos.find(x=>x.id===$('dest').value)||V.destinos[0];fillCur(D);
+  const g=$('gas').value,M=num($('mon').value),loc=$('cur').value==='L',fx=D.fx?cot(D.fx):null;
+  $('lpix').hidden=!D.pix;$('leur').hidden=!D.eur;
+  const of=cot('usd_oficial'),mep=cot('usd_bolsa'),may=cot('usd_mayorista')||of,tj=cot('usd_tarjeta');
+  if(!of||!may){tot.textContent='—';sum.textContent='No hay cotización del dólar oficial hoy.';rows.innerHTML='';return}
+  if(!M){tot.textContent='—';sum.textContent='Cargá cuánto vas a gastar.';rows.innerHTML='';return}
+  const usd=loc?M*fx.v/may.v:M,lc=loc?M:(fx?M*may.v/fx.v:null);
+  const dol=mep&&mep.v<of.v?{v:mep.v,n:'MEP'}:{v:of.v,n:'oficial'};
+  const tar=tj?tj.v:of.v*(1+V.percepcion.pct/100);
+  const hoy=new Date().toISOString().slice(0,10);
+  const dc=D.desc&&D.desc.gastos.includes(g)&&hoy<=D.desc.hasta?D.desc.pct/100:0;
+  const casa=num($('casa').value)/100;
+  const ops=[];
+  ops.push({n:'Tarjeta pagando en pesos',f:usd*(1-dc)*tar,det:`Crédito con el resumen pagado en pesos, o débito de una cuenta en pesos. Suma el ${V.percepcion.pct}% de percepción: dólar tarjeta a ${fmt(tar)}.`});
+  ops.push({n:'Tarjeta con tus dólares',f:usd*(1-dc)*dol.v,det:`Débito de tu caja de ahorro en dólares, prepaga con dólares cargados o crédito pagando el resumen en dólares. Sin el ${V.percepcion.pct}%. Dólares comprados al ${dol.n} a ${fmt(dol.v)}.`});
+  if(D.mon==='USD')ops.push({n:'Dólares en efectivo',f:usd*dol.v,det:`Llevás dólares comprados al ${dol.n} y pagás con ellos.`});
+  else ops.push({n:'Dólares en efectivo cambiados allá',f:usd*dol.v*(1+casa),det:casa?`Dólares al ${dol.n} y ${p2(casa*100)}% de la casa de cambio.`:`Dólares al ${dol.n}, sin contar lo que te cobre la casa de cambio, que suele ser más que la tarjeta.`});
+  if(D.eur){const e=num($('eur').value);
+    ops.push(e&&lc!=null?{n:'Euros en efectivo comprados acá',f:lc*e,det:`Con la cotización de tu banco: ${fmt(e)} por euro.`}:{n:'Euros en efectivo comprados acá',f:null,det:'Cargá arriba la cotización del euro de tu banco para compararlo.'})}
+  if(D.pix&&lc!=null){const pv=num($('pix').value),r=pv||V.pix.ref;
+    ops.push({n:'Pix desde pesos',f:lc*r,det:pv?`Con la cotización de tu billetera: ${fmt(r)} por real.`:`Con la billetera más barata del ${V.pix.fuente} del ${FIN.fecha(V.pix.fecha)} (${fmt(V.pix.ref)} por real; la más cara, ${fmt(V.pix.max)}). Cargá la tuya arriba.`})}
+  const ok=ops.filter(x=>x.f!=null).sort((a,b)=>a.f-b.f),top=ok[0],peor=ok[ok.length-1];
+  tot.textContent=top.n;
+  sum.textContent=`Te sale unos ${fmt(top.f)}`+(peor.f>top.f?`, ${fmt(peor.f-top.f)} menos que ${peor.n.toLowerCase()}.`:'.')+(dc?` Con tarjeta ya restamos el IVA que ${D.n} no les cobra a los turistas (${Math.round(dc*100)}% menos).`:'');
+  const max=Math.max(...ok.map(x=>x.f));
+  rows.innerHTML=ok.concat(ops.filter(x=>x.f==null)).map(x=>x.f==null?row(FIN.esc(x.n),'—',FIN.esc(x.det)):
+    `<div class="row"><b>${FIN.esc(x.n)}</b><span class="v">${fmt(x.f)}</span><em>${FIN.esc(x.det)}</em><i style="grid-column:1/-1;display:block;height:6px;border-radius:3px;background:${x===top?'var(--sky)':'var(--line)'};width:${Math.max(4,x.f/max*100)}%"></i></div>`).join('')
+    +row('Tu gasto',(loc?p2(M)+' '+FIN.esc(D.monN):'US$ '+p2(M)),`Equivale a US$ ${p2(usd)}`+(loc?` (cotización BCRA del ${FIN.fecha(fx.f)}).`:'.'));
+  if(D.aloj&&g==='aloj')msg.innerHTML+=`<div class="warn"><b>Ahorro en el hotel:</b> ${FIN.esc(D.aloj.txt)} Serían unos ${fmt(top.f*(1-1/(1+D.aloj.iva/100)))} menos si el precio incluye ese impuesto.${lnk(D.aloj)}</div>`;
+  if(D.desc&&D.desc.gastos.includes(g)&&hoy>D.desc.hasta)msg.innerHTML+=`<div class="warn">El beneficio de IVA de ${FIN.esc(D.n)} vencía el ${FIN.fecha(D.desc.hasta)} y no lo contamos: confirmá si lo renovaron.</div>`;
+  const tp=D.tips.filter(t=>!t.gastos||t.gastos.includes(g));
+  if(tp.length)msg.innerHTML+=`<div class="topes"><h3>Para tener en cuenta en ${FIN.esc(D.n)}</h3><ul>${tp.map(t=>`<li style="display:block"><b style="font-weight:400">${FIN.esc(t.t)}</b><em style="display:block;margin-top:4px">${lnk(t)}</em></li>`).join('')}</ul><small>Revisado el ${FIN.fecha(V.revisado)}.</small></div>`;
+  msg.innerHTML+='<div class="topes"><h3>¿Ya te cobraron el 30% en otros viajes o compras?</h3><p>Lo que te percibieron en 2026 se puede descontar de Ganancias o Bienes Personales, o pedir que ARCA te lo devuelva desde enero de 2027. Te ayudamos a recuperarlo.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero recuperar mi 30%</button></div>';
+  last=`Cómo pagar en ${D.n} (${$('gas').selectedOptions[0].text})\\nGasto: ${loc?p2(M)+' '+D.monN:'US$ '+p2(M)}\\n`+ok.map(x=>`${x.n}: ${fmt(x.f)}`).join('\\n')+'\\nResultado orientativo.';
+}
+(async()=>{[MK,V]=await Promise.all([FIN.load('mercado.json'),FIN.load('viajes.json')]);listo=true;
+  if(V){$('dest').innerHTML=V.destinos.map(d=>`<option value="${d.id}">${FIN.esc(d.n)}</option>`).join('');
+    $('pix').placeholder='Ej.: '+p2(V.pix.ref);$('pixh').textContent='Opcional. La ves en la app antes de confirmar el pago.'}
+  calc()})();""")

@@ -23,7 +23,7 @@
   bar.addEventListener('click', () => bar.classList.toggle('p'));
   fetch(base + 'data/mercado.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
     if (!d || !d.items || !d.items.length) { bar.remove(); return; }
-    const html = d.items.map(i => {
+    const html = d.items.filter(i => i.tk !== false).map(i => {
       const v = i.var;
       const flecha = v == null || Math.abs(v) < 0.005 ? '' : `<small class="${v > 0 ? 'up' : 'dn'}">${v > 0 ? '▲' : '▼'} ${f2(Math.abs(v))}${i.fmt === 'pct' ? ' pp' : '%'}</small>`;
       return `<div class="it"><span>${esc(i.n)}</span><b>${val(i)}</b>${flecha}</div>`;

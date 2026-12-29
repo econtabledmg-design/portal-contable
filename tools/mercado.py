@@ -72,6 +72,13 @@ for cod, nombre in [('EUR', 'Euro'), ('BRL', 'Real'), ('GBP', 'Libra'), ('CLP', 
     m = mon.get(cod)
     v = m.get('tipoCotizacion') if m else None
     add('fx_' + cod, nombre, v, variacion('fx_' + cod, v), 'peso', fecha_bcra, 'BCRA')
+# Monedas solo para la calculadora de pagos en el exterior (no van en la barra: tk False)
+for cod, nombre in [('PYG', 'Guaraní'), ('MXN', 'Peso mexicano'), ('PEN', 'Sol peruano')]:
+    m = mon.get(cod)
+    v = m.get('tipoCotizacion') if m else None
+    add('fx_' + cod, nombre, v, variacion('fx_' + cod, v), 'peso', fecha_bcra, 'BCRA')
+    if items and items[-1]['id'] == 'fx_' + cod:
+        items[-1]['tk'] = False
 
 # Inflación mensual (INDEC, vía ArgentinaDatos)
 inf = get('https://api.argentinadatos.com/v1/finanzas/indices/inflacion') or []

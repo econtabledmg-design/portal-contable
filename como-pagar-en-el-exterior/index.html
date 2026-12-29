@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cómo conviene pagar en tus vacaciones? Calculadora por destino 2027 | Estudio DMG</title>
+<link rel="icon" href="../assets/isotipo.svg" type="image/svg+xml">
+<meta name="description" content="Elegí tu destino (Brasil, Uruguay, Chile, Europa, Estados Unidos y más) y compará cuánto pagás con tarjeta en pesos, con tus dólares, en efectivo o con Pix, con la devolución de IVA de cada país.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82;--night:#0B2545}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:inherit;text-decoration:none}.logo b{color:var(--pink)}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px}
+nav a.on{background:var(--sky);color:var(--bg);font-weight:600}
+.hero{padding:34px 0 10px}
+.hero h1{font-weight:300;font-size:clamp(32px,6vw,52px)}
+.hero p{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.law{display:inline-block;margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--sky)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:22px 0 30px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+label small{font-size:13px;opacity:.85}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.chk input{width:22px;min-height:22px;margin-top:2px;accent-color:var(--pink)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.out{display:grid;gap:16px;align-content:start}
+.total{border-radius:16px;background:var(--sky);color:var(--bg);padding:22px}
+.total span{font-size:14px;font-weight:600}
+.total strong{display:block;font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.05;margin:6px 0}
+.total p{margin:0;font-size:14px}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:600}.row em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--mute)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:end}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;min-height:44px;padding:10px 18px;border-radius:99px;border:0;cursor:pointer}
+.pri{background:var(--pink);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.pro{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.pro img{width:64px;height:64px;border-radius:14px;flex:none}.pro b{display:block;font-size:16px}.pro span{font-size:13px;color:var(--mute)}
+.topes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}.topes h3{margin:0 0 4px;font-size:17px}.topes>p{margin:0 0 10px;color:var(--mute);font-size:14px}.topes ul{list-style:none;margin:0;padding:0}.topes li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}.topes li b{font-size:14px}.topes li span{font-weight:700;color:var(--sky);white-space:nowrap}.topes li em{grid-column:1/-1;font-style:normal;font-size:12.5px;color:var(--mute)}.topes .cta2{margin:12px 0 10px;font-size:14px}.topes .pri{width:100%}.topes small{display:block;margin-top:10px;color:var(--mute);font-size:12px}
+.warn{border-left:3px solid var(--pink);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:14px}
+.ad{border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:14px;margin-bottom:28px}
+.rules{border-top:1px solid var(--line);padding:30px 0 40px}
+.rules h2{font-weight:300;font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rl div{background:var(--card);border-radius:14px;padding:16px}
+.rl b{display:block;color:var(--sky);margin-bottom:4px}
+.rl p{margin:0;font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:18px 0;font-size:13px;color:var(--mute)}
+header{background:var(--night);color:#fff;border:0}header .wrap{padding-block:10px}nav a{color:#cfdcf0}nav a:hover{color:#fff}nav a.on{background:#fff;color:var(--night)}.total{background:var(--sky)!important;color:#fff!important}input,select{background:#fff!important}form,.rows,.rl div,.pro{box-shadow:0 1px 2px rgba(11,37,69,.06)}.hero{background:linear-gradient(180deg,#fff,var(--bg));border-bottom:1px solid var(--line)}footer{background:var(--night);color:#cfdcf0;border:0}
+</style>
+<!--ads--><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3126743660018702" crossorigin="anonymous"></script><!--/ads--></head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../assets/logo-oscuro.svg" alt="Estudio DMG" height="64" style="display:block;height:64px;width:auto"></a>
+  <nav aria-label="Calculadoras"><a href="../">Inicio</a>
+    <a href="../#laborales">Laborales</a>
+    <a href="../#impuestos">Impuestos</a>
+    <a class="on" href="../#finanzas">Finanzas</a></nav>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>¿Cómo conviene pagar en tus vacaciones?</h1>
+  <p>Elegí a dónde viajás y cuánto vas a gastar. Te mostramos cuánto te sale en pesos con cada medio de pago, con los recargos de Argentina y los beneficios para turistas de cada país.</p>
+  <span class="law">Percepción del 30% en pagos en pesos (RG ARCA 5617/2024) · cotizaciones del día · beneficios oficiales de cada país</span>
+</div></section>
+<main class="wrap grid">
+  <form id="f" novalidate>
+    <label>¿A dónde viajás?<select id="dest"></select></label>
+    <label>¿En qué vas a gastar?<select id="gas"><option value="rest">Restaurantes y bares</option><option value="aloj">Hotel o alojamiento</option><option value="auto">Alquiler de auto</option><option value="comp">Compras</option><option value="otro">Otros gastos</option></select></label>
+    <div class="two"><label>Monto<input id="mon" inputmode="decimal" value="1000"></label>
+    <label>Moneda<select id="cur"></select></label></div>
+    <label id="lpix" hidden>Cotización del real en tu billetera (Pix)<input id="pix" inputmode="decimal" placeholder=""><small id="pixh"></small></label>
+    <label id="leur" hidden>Cotización del euro en efectivo de tu banco<input id="eur" inputmode="decimal" placeholder="Ej.: la que ves en tu home banking"><small>Opcional, para comparar con llevar euros en efectivo.</small></label>
+    <label>Lo que te cobra la casa de cambio allá (%)<input id="casa" inputmode="decimal" placeholder="0"><small>Opcional, si pensás cambiar dólares en efectivo en el destino.</small></label>
+    <p class="sample">Los valores cargados son un ejemplo.</p>
+  </form>
+  <section class="out" aria-live="polite">
+    <div class="total"><span>La forma más barata de pagar</span><strong id="tot">$ 0</strong><p id="sum"></p></div>
+    <div class="rows" id="rows"></div>
+    <div id="msg"></div>
+    <div class="pro"><img src="../assets/isotipo.svg" alt="" width="72" height="72"><div><b>¿Tenés dudas con tu caso?</b><span>Estudio DMG · Escribinos y lo vemos</span></div></div>
+    <div class="acts">
+      <button type="button" class="pri" id="cta">Consultar mi caso</button>
+      <button type="button" class="sec" id="cp">Copiar resultado</button>
+    </div>
+    <p class="note" id="ctaMsg" hidden>Se abrió tu aplicación de mail con el cálculo. Si no se abrió, escribinos a <a href="mailto:econtabledmg@gmail.com" style="color:inherit">econtabledmg@gmail.com</a>.</p>
+    <p class="note">Resultado orientativo con cotizaciones de referencia del día. Tu banco, tu tarjeta o tu billetera pueden usar otra cotización o cobrar comisiones. Los beneficios de cada país dependen de que el comercio los aplique.</p>
+  </section>
+</main>
+<div class="wrap"><div class="ad">Espacio publicitario</div></div>
+<section class="rules"><div class="wrap">
+  <h2>Qué tenés que saber antes de viajar</h2>
+  <div class="rl"><div><b>El 30% solo si pagás en pesos</b><p>Los consumos con tarjeta de crédito o débito en el exterior, las extracciones, los pasajes y los paquetes llevan una percepción del 30% cuando se pagan en pesos (RG ARCA 5617/2024). Si pagás con tus dólares, no.</p></div><div><b>Pagá el resumen en dólares</b><p>Pedile al banco el stop debit del débito automático y cancelá los consumos en dólares con dólares que compres antes del vencimiento.</p></div><div><b>Elegí la moneda del país</b><p>Si el posnet te pregunta en qué moneda cobrar, elegí la del país. Si elegís dólares o pesos argentinos, el comercio pone su propia cotización.</p></div><div><b>Cuidado con el cajero</b><p>Sacar efectivo con la tarjeta de crédito es un adelanto: tiene comisión e intereses. Si necesitás efectivo, usá la de débito de tu cuenta en dólares.</p></div><div><b>El 30% se recupera</b><p>Lo que te percibieron se descuenta de Ganancias o Bienes Personales, o se pide la devolución a ARCA al año siguiente.</p></div></div>
+</div></section>
+<!--faq--><style>.faq{border-top:1px solid var(--line);padding:30px 0 34px}.faq h2{font-weight:300;font-size:clamp(24px,4vw,34px);margin:0 0 14px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 10px}.faq summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";float:right;color:var(--sky);font-weight:400}.faq details[open] summary::after{content:"−"}.faq p{margin:0 0 14px;color:var(--mute);font-size:15px;line-height:1.55}.pie{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.pie a{color:inherit;text-decoration:underline}</style><section class="faq"><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿Cómo conviene pagar en el exterior?</summary><p>En general, con tarjeta de débito de una cuenta en dólares o con tarjeta de crédito pagando el resumen con tus dólares. Así evitás la percepción del 30% que se cobra cuando pagás en pesos.</p></details><details><summary>¿Conviene pagar con Pix en Brasil?</summary><p>Es cómodo y se acepta en casi todos lados, pero desde pesos cada billetera usa su propia cotización. Muchas veces la tarjeta pagada con dólares comprados al oficial sale más barata. Compará antes de pagar.</p></details><details><summary>¿Qué beneficio tienen los argentinos en Uruguay?</summary><p>En restaurantes, bares y alquiler de autos no pagan IVA si pagan con una tarjeta emitida fuera de Uruguay, como cualquier tarjeta argentina de crédito, débito o prepaga. En los hoteles, los no residentes tampoco pagan IVA.</p></details><details><summary>¿La tarjeta de débito también paga el 30%?</summary><p>Sí, si el débito sale de una cuenta en pesos. Si sale de tu caja de ahorro en dólares, no.</p></details><details><summary>¿En qué moneda conviene que me cobren?</summary><p>En la moneda del país. Si el posnet te ofrece cobrar en dólares o en pesos argentinos, el comercio usa su propia cotización y suele ser peor.</p></details></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo conviene pagar en el exterior?", "acceptedAnswer": {"@type": "Answer", "text": "En general, con tarjeta de débito de una cuenta en dólares o con tarjeta de crédito pagando el resumen con tus dólares. Así evitás la percepción del 30% que se cobra cuando pagás en pesos."}}, {"@type": "Question", "name": "¿Conviene pagar con Pix en Brasil?", "acceptedAnswer": {"@type": "Answer", "text": "Es cómodo y se acepta en casi todos lados, pero desde pesos cada billetera usa su propia cotización. Muchas veces la tarjeta pagada con dólares comprados al oficial sale más barata. Compará antes de pagar."}}, {"@type": "Question", "name": "¿Qué beneficio tienen los argentinos en Uruguay?", "acceptedAnswer": {"@type": "Answer", "text": "En restaurantes, bares y alquiler de autos no pagan IVA si pagan con una tarjeta emitida fuera de Uruguay, como cualquier tarjeta argentina de crédito, débito o prepaga. En los hoteles, los no residentes tampoco pagan IVA."}}, {"@type": "Question", "name": "¿La tarjeta de débito también paga el 30%?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si el débito sale de una cuenta en pesos. Si sale de tu caja de ahorro en dólares, no."}}, {"@type": "Question", "name": "¿En qué moneda conviene que me cobren?", "acceptedAnswer": {"@type": "Answer", "text": "En la moneda del país. Si el posnet te ofrece cobrar en dólares o en pesos argentinos, el comercio usa su propia cotización y suele ser peor."}}]}</script><!--/faq-->
+<footer><div class="wrap">Estudio DMG · Calculadoras laborales, impositivas y financieras argentinas.<!--pie--><nav class="pie" aria-label="Institucional"><a href="../#servicios">Servicios</a><a href="../sobre-nosotros/">Sobre nosotros</a><a href="../contacto/">Contacto</a><a href="../privacidad/">Privacidad</a><a href="../terminos/">Términos</a></nav><!--/pie--></div></footer>
+<script src="../assets/financiero.js"></script>
+<script src="../assets/convenios.js"></script>
+<script src="../assets/ticker.js"></script>
+<script src="../assets/convenio-ui.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+const num=s=>{s=String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'');return parseFloat(s)||0};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DAY=864e5;
+let last='';
+const row=(n,v,e)=>`<div class="row"><b>${n}</b><span class="v">${v}</span><em>${e}</em></div>`;
+let MK=null,V=null,listo=false;
+const cot=id=>MK&&MK.items?MK.items.find(i=>i.id===id&&i.v):null;
+const p2=n=>(+n).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const lnk=t=>t.url?` <a href="${FIN.esc(t.url)}" target="_blank" rel="noopener" style="color:var(--sky)">${FIN.esc(t.f||'Fuente')}</a>`:(t.f?` <span style="color:var(--mute)">${FIN.esc(t.f)}</span>`:'');
+let prevDest='';
+function fillCur(D){const s=$('cur'),fx=D.fx&&cot(D.fx),pv=s.value;
+  s.innerHTML=(D.mon!=='USD'&&fx?`<option value="L">${FIN.esc(D.monN)}</option>`:'')+'<option value="USD">dólares</option>';
+  if(prevDest!==D.id){s.value=s.options[0].value;$('mon').value=D.mon==='USD'||!fx?'500':String(D.ej||1000);prevDest=D.id}else if([...s.options].some(o=>o.value===pv))s.value=pv}
+function calc(){
+  const tot=$('tot'),sum=$('sum'),rows=$('rows'),msg=$('msg');msg.innerHTML='';
+  if(!MK||!V){tot.textContent='—';sum.textContent=!listo?'Cargando cotizaciones...':'No pudimos cargar las cotizaciones. Probá de nuevo en un rato.';rows.innerHTML='';return}
+  const D=V.destinos.find(x=>x.id===$('dest').value)||V.destinos[0];fillCur(D);
+  const g=$('gas').value,M=num($('mon').value),loc=$('cur').value==='L',fx=D.fx?cot(D.fx):null;
+  $('lpix').hidden=!D.pix;$('leur').hidden=!D.eur;
+  const of=cot('usd_oficial'),mep=cot('usd_bolsa'),may=cot('usd_mayorista')||of,tj=cot('usd_tarjeta');
+  if(!of||!may){tot.textContent='—';sum.textContent='No hay cotización del dólar oficial hoy.';rows.innerHTML='';return}
+  if(!M){tot.textContent='—';sum.textContent='Cargá cuánto vas a gastar.';rows.innerHTML='';return}
+  const usd=loc?M*fx.v/may.v:M,lc=loc?M:(fx?M*may.v/fx.v:null);
+  const dol=mep&&mep.v<of.v?{v:mep.v,n:'MEP'}:{v:of.v,n:'oficial'};
+  const tar=tj?tj.v:of.v*(1+V.percepcion.pct/100);
+  const hoy=new Date().toISOString().slice(0,10);
+  const dc=D.desc&&D.desc.gastos.includes(g)&&hoy<=D.desc.hasta?D.desc.pct/100:0;
+  const casa=num($('casa').value)/100;
+  const ops=[];
+  ops.push({n:'Tarjeta pagando en pesos',f:usd*(1-dc)*tar,det:`Crédito con el resumen pagado en pesos, o débito de una cuenta en pesos. Suma el ${V.percepcion.pct}% de percepción: dólar tarjeta a ${fmt(tar)}.`});
+  ops.push({n:'Tarjeta con tus dólares',f:usd*(1-dc)*dol.v,det:`Débito de tu caja de ahorro en dólares, prepaga con dólares cargados o crédito pagando el resumen en dólares. Sin el ${V.percepcion.pct}%. Dólares comprados al ${dol.n} a ${fmt(dol.v)}.`});
+  if(D.mon==='USD')ops.push({n:'Dólares en efectivo',f:usd*dol.v,det:`Llevás dólares comprados al ${dol.n} y pagás con ellos.`});
+  else ops.push({n:'Dólares en efectivo cambiados allá',f:usd*dol.v*(1+casa),det:casa?`Dólares al ${dol.n} y ${p2(casa*100)}% de la casa de cambio.`:`Dólares al ${dol.n}, sin contar lo que te cobre la casa de cambio, que suele ser más que la tarjeta.`});
+  if(D.eur){const e=num($('eur').value);
+    ops.push(e&&lc!=null?{n:'Euros en efectivo comprados acá',f:lc*e,det:`Con la cotización de tu banco: ${fmt(e)} por euro.`}:{n:'Euros en efectivo comprados acá',f:null,det:'Cargá arriba la cotización del euro de tu banco para compararlo.'})}
+  if(D.pix&&lc!=null){const pv=num($('pix').value),r=pv||V.pix.ref;
+    ops.push({n:'Pix desde pesos',f:lc*r,det:pv?`Con la cotización de tu billetera: ${fmt(r)} por real.`:`Con la billetera más barata del ${V.pix.fuente} del ${FIN.fecha(V.pix.fecha)} (${fmt(V.pix.ref)} por real; la más cara, ${fmt(V.pix.max)}). Cargá la tuya arriba.`})}
+  const ok=ops.filter(x=>x.f!=null).sort((a,b)=>a.f-b.f),top=ok[0],peor=ok[ok.length-1];
+  tot.textContent=top.n;
+  sum.textContent=`Te sale unos ${fmt(top.f)}`+(peor.f>top.f?`, ${fmt(peor.f-top.f)} menos que ${peor.n.toLowerCase()}.`:'.')+(dc?` Con tarjeta ya restamos el IVA que ${D.n} no les cobra a los turistas (${Math.round(dc*100)}% menos).`:'');
+  const max=Math.max(...ok.map(x=>x.f));
+  rows.innerHTML=ok.concat(ops.filter(x=>x.f==null)).map(x=>x.f==null?row(FIN.esc(x.n),'—',FIN.esc(x.det)):
+    `<div class="row"><b>${FIN.esc(x.n)}</b><span class="v">${fmt(x.f)}</span><em>${FIN.esc(x.det)}</em><i style="grid-column:1/-1;display:block;height:6px;border-radius:3px;background:${x===top?'var(--sky)':'var(--line)'};width:${Math.max(4,x.f/max*100)}%"></i></div>`).join('')
+    +row('Tu gasto',(loc?p2(M)+' '+FIN.esc(D.monN):'US$ '+p2(M)),`Equivale a US$ ${p2(usd)}`+(loc?` (cotización BCRA del ${FIN.fecha(fx.f)}).`:'.'));
+  if(D.aloj&&g==='aloj')msg.innerHTML+=`<div class="warn"><b>Ahorro en el hotel:</b> ${FIN.esc(D.aloj.txt)} Serían unos ${fmt(top.f*(1-1/(1+D.aloj.iva/100)))} menos si el precio incluye ese impuesto.${lnk(D.aloj)}</div>`;
+  if(D.desc&&D.desc.gastos.includes(g)&&hoy>D.desc.hasta)msg.innerHTML+=`<div class="warn">El beneficio de IVA de ${FIN.esc(D.n)} vencía el ${FIN.fecha(D.desc.hasta)} y no lo contamos: confirmá si lo renovaron.</div>`;
+  const tp=D.tips.filter(t=>!t.gastos||t.gastos.includes(g));
+  if(tp.length)msg.innerHTML+=`<div class="topes"><h3>Para tener en cuenta en ${FIN.esc(D.n)}</h3><ul>${tp.map(t=>`<li style="display:block"><b style="font-weight:400">${FIN.esc(t.t)}</b><em style="display:block;margin-top:4px">${lnk(t)}</em></li>`).join('')}</ul><small>Revisado el ${FIN.fecha(V.revisado)}.</small></div>`;
+  msg.innerHTML+='<div class="topes"><h3>¿Ya te cobraron el 30% en otros viajes o compras?</h3><p>Lo que te percibieron en 2026 se puede descontar de Ganancias o Bienes Personales, o pedir que ARCA te lo devuelva desde enero de 2027. Te ayudamos a recuperarlo.</p><button type="button" class="pri" onclick="document.getElementById(&quot;cta&quot;).click()">Quiero recuperar mi 30%</button></div>';
+  last=`Cómo pagar en ${D.n} (${$('gas').selectedOptions[0].text})\nGasto: ${loc?p2(M)+' '+D.monN:'US$ '+p2(M)}\n`+ok.map(x=>`${x.n}: ${fmt(x.f)}`).join('\n')+'\nResultado orientativo.';
+}
+(async()=>{[MK,V]=await Promise.all([FIN.load('mercado.json'),FIN.load('viajes.json')]);listo=true;
+  if(V){$('dest').innerHTML=V.destinos.map(d=>`<option value="${d.id}">${FIN.esc(d.n)}</option>`).join('');
+    $('pix').placeholder='Ej.: '+p2(V.pix.ref);$('pixh').textContent='Opcional. La ves en la app antes de confirmar el pago.'}
+  calc()})();
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('cta').addEventListener('click',()=>{const t=document.title.split('|')[0].trim();const b='Hola, quiero consultar mi caso.\n\n'+(last||'')+'\n\nMis datos de contacto y mi consulta:\n';try{window.goatcounter&&goatcounter.count({path:'consulta'+location.pathname.replace(/^\/portal-contable/,''),title:'Consulta: '+t,event:true})}catch(e){}location.href='mailto:econtabledmg@gmail.com?subject='+encodeURIComponent('Consulta: '+t)+'&body='+encodeURIComponent(b);$('ctaMsg').hidden=false});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('cp').textContent='Copiado'}catch(e){$('cp').textContent='No se pudo copiar'}setTimeout(()=>$('cp').textContent='Copiar resultado',1800)});
+calc();
+
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,a,b])=>{const e=$(i);if(e&&was[i]===a){if(b===!!b)e.checked=b;else e.value=b;e.dispatchEvent(new Event('input',{bubbles:true}))}})})</script>
+<script data-goatcounter="https://estudiodmg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
