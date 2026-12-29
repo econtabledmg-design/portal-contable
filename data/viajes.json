@@ -189,7 +189,7 @@
      "f": "Estudio DMG"
     },
     {
-     "t": "Como no residente en la UE podés pedir que te devuelvan el IVA de tus compras de bienes en tiendas adheridas (no de hoteles ni restaurantes). Tenés que sacar lo comprado de la UE dentro de los 3 meses y validarlo en la salida. En España no hay compra mínima; en otros países sí.",
+     "t": "Como no residente en la UE podés pedir que te devuelvan el IVA de tus compras de bienes, como ropa, en tiendas adheridas (no de hoteles ni restaurantes). Pedí el formulario al pagar, sacá lo comprado de la UE dentro de los 3 meses y validalo en el aeropuerto o puerto de salida. Empresas como Global Blue o Planet te lo pagan enseguida, pero se quedan con una comisión.",
      "gastos": [
       "comp"
      ],
@@ -197,7 +197,69 @@
      "url": "https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/devoluciones-iva-compras-viajeros/informacion-general-sobre-devolucion-iva-viajeros.html"
     }
    ],
-   "ej": 500
+   "ej": 500,
+   "taxfree": [
+    {
+     "n": "España",
+     "iva": 21,
+     "min": 0,
+     "minTxt": "Sin compra mínima.",
+     "neto": 15.7,
+     "netoTxt": "Turespaña dice que con las empresas de reintegro te puede llegar hasta un 15,7%. Si lo pedís a la tienda, te devuelve el IVA completo en 15 días.",
+     "f": "Turespaña (spain.info) y Agencia Tributaria",
+     "url": "https://www.spain.info/es/tax-free/"
+    },
+    {
+     "n": "Francia",
+     "iva": 20,
+     "min": 100,
+     "minIncl": true,
+     "minTxt": "Más de 100 euros en la misma tienda y el mismo día, con IVA.",
+     "f": "Aduana de Francia",
+     "url": "https://www.douane.gouv.fr/fiche/eligibility-vat-refunds-pablo"
+    },
+    {
+     "n": "Portugal",
+     "iva": 23,
+     "min": 50,
+     "minIncl": false,
+     "minTxt": "Más de 50 euros sin IVA.",
+     "f": "Autoridad Tributaria de Portugal",
+     "url": "https://info.portaldasfinancas.gov.pt/en/tax-information/travellers-and-customs/e-taxfree-vat-refund-for-tourists/"
+    },
+    {
+     "n": "Italia",
+     "iva": 22,
+     "min": null,
+     "minTxt": "La aduana italiana indica un mínimo por factura: confirmá el monto en la tienda.",
+     "f": "Aduana de Italia (ADM)",
+     "url": "https://adm.gov.it/portale/ee/citizen/otello-english-version/legislation"
+    },
+    {
+     "n": "Alemania",
+     "iva": 19,
+     "min": null,
+     "minTxt": "Hay un mínimo por compra: confirmalo en la tienda.",
+     "f": "Comisión Europea (alícuotas)",
+     "url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm"
+    },
+    {
+     "n": "Países Bajos",
+     "iva": 21,
+     "min": null,
+     "minTxt": "Hay un mínimo por compra: confirmalo en la tienda.",
+     "f": "Comisión Europea (alícuotas)",
+     "url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm"
+    },
+    {
+     "n": "Grecia",
+     "iva": 24,
+     "min": null,
+     "minTxt": "Hay un mínimo por compra: confirmalo en la tienda.",
+     "f": "Comisión Europea (alícuotas)",
+     "url": "https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm"
+    }
+   ]
   },
   {
    "id": "caribe",
@@ -263,7 +325,20 @@
      "url": "https://orientacion.sunat.gob.pe/devolucion-del-impuesto-general-a-ventas-a-los-turistas"
     }
    ],
-   "ej": 500
+   "ej": 500,
+   "taxfree": [
+    {
+     "n": "Perú",
+     "iva": 18,
+     "min": null,
+     "minTxt": "Solo en comercios autorizados y si estás entre 2 y 60 días y salís en avión o barco.",
+     "f": "SUNAT",
+     "url": "https://orientacion.sunat.gob.pe/devolucion-del-impuesto-general-a-ventas-a-los-turistas",
+     "imp": "IGV",
+     "op": "Con una entidad colaboradora",
+     "opTxt": "Además de SUNAT, hay entidades colaboradoras que hacen el trámite y pueden cobrarte por eso."
+    }
+   ]
   }
  ],
  "medios": [
@@ -271,7 +346,7 @@
    "id": "tpesos",
    "tipo": "tarjeta",
    "n": "Tarjeta pagando en pesos",
-   "det": "Crédito de cualquier banco o Naranja X con el resumen pagado en pesos, o débito de una cuenta en pesos. Suma el 30% de percepción.",
+   "det": "Crédito de cualquier banco o billetera con el resumen pagado en pesos, o débito de una cuenta en pesos. Suma el 30% de percepción.",
    "f": "RG ARCA 5617/2024",
    "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
   },
@@ -279,9 +354,9 @@
    "id": "tdol",
    "tipo": "dolar",
    "n": "Tarjeta con tus dólares",
-   "det": "Débito de tu caja de ahorro en dólares del banco, débito Naranja X eligiendo la cuenta en dólares para consumos, Prex con dólares cargados o crédito pagando el resumen en dólares (pedí el stop debit).",
-   "f": "Naranja X",
-   "url": "https://www.naranjax.com/blog/tus-compras-internacionales-pueden-debitarse-en-dolares"
+   "det": "Débito de tu caja de ahorro en dólares, prepaga o billetera con dólares cargados (como Prex), o crédito pagando el resumen en dólares (pedí el stop debit). Algunas billeteras te dejan elegir la cuenta en dólares para los consumos afuera.",
+   "f": "RG ARCA 5617/2024",
+   "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
   },
   {
    "id": "nexo",

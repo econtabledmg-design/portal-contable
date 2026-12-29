@@ -14,7 +14,8 @@ build('como-pagar-en-el-exterior', conv='', scripts='<script src="../assets/fina
         '    <label>¿En qué vas a gastar?<select id="gas"><option value="rest">Restaurantes y bares</option><option value="aloj">Hotel o alojamiento</option><option value="auto">Alquiler de auto</option><option value="comp">Compras</option><option value="otro">Otros gastos</option></select></label>\n'
         '    <div class="two"><label>Monto<input id="mon" inputmode="decimal" value="1000"></label>\n'
         '    <label>Moneda<select id="cur"></select></label></div>\n'
-        '    <label id="lpix" hidden>Cotización del real en tu billetera (Pix)<input id="pix" inputmode="decimal" placeholder=""><small id="pixh"></small></label>\n'
+        '    <label id="ltf" hidden>¿En qué país comprás?<select id="tfp"></select></label>\n'
+    '    <label id="lpix" hidden>Cotización del real en tu billetera (Pix)<input id="pix" inputmode="decimal" placeholder=""><small id="pixh"></small></label>\n'
         '    <label id="leur" hidden>Cotización del euro en efectivo de tu banco<input id="eur" inputmode="decimal" placeholder="Ej.: la que ves en tu home banking"><small>Opcional, para comparar con llevar euros en efectivo.</small></label>\n'
         '    <label>Lo que te cobra la casa de cambio allá (%)<input id="casa" inputmode="decimal" placeholder="0"><small>Opcional, si pensás cambiar dólares en efectivo en el destino.</small></label>'),
   totlabel='La forma más barata de pagar',
@@ -38,6 +39,7 @@ function calc(){
   const D=V.destinos.find(x=>x.id===$('dest').value)||V.destinos[0];fillCur(D);
   const g=$('gas').value,M=num($('mon').value),loc=$('cur').value==='L',fx=D.fx?cot(D.fx):null;
   $('lpix').hidden=!D.pix;$('leur').hidden=!D.eur;
+  const TF=D.taxfree&&g==='comp'?D.taxfree:null;$('ltf').hidden=!TF;if(TF){const sl=$('tfp'),pv=sl.value;if(sl.dataset.d!==D.id){sl.innerHTML=TF.map((x,i)=>`<option value="${i}">${FIN.esc(x.n)}</option>`).join('');sl.dataset.d=D.id}else if(pv)sl.value=pv}
   const of=cot('usd_oficial'),mep=cot('usd_bolsa'),may=cot('usd_mayorista')||of,tj=cot('usd_tarjeta');
   if(!of||!may){tot.textContent='—';sum.textContent='No hay cotización del dólar oficial hoy.';rows.innerHTML='';return}
   if(!M){tot.textContent='—';sum.textContent='Cargá cuánto vas a gastar.';rows.innerHTML='';return}
@@ -70,6 +72,10 @@ function calc(){
     +row('Tu gasto',(loc?p2(M)+' '+FIN.esc(D.monN):'US$ '+p2(M)),`Equivale a US$ ${p2(usd)}`+(loc?` (cotización BCRA del ${FIN.fecha(fx.f)}).`:'.'));
   const mf=n=>loc?p2(n)+' '+FIN.esc(D.monN):'US$ '+p2(n);
   if(dc){const ref=ok.find(x=>x.src&&x.src.tipo==='dolar');msg.innerHTML+=`<div class="topes" style="border-color:var(--sky)"><h3>Tu beneficio: ${Math.round(dc*100)}% menos por el IVA</h3><ul><li><b>Precio en ${FIN.esc(D.n)}</b><span>${mf(M)}</span></li><li><b>Te cobran si pagás con tarjeta</b><span>${mf(M*(1-dc))}</span><em>Cualquier tarjeta emitida en Argentina: crédito, débito o prepaga.</em></li><li><b>Te ahorrás</b><span>${mf(M*dc)}</span>${ref?`<em>Unos ${fmt(usd*dc*dol.v)} con tus dólares. En efectivo pagás el precio completo.</em>`:''}</li></ul><small>${FIN.esc(D.desc.norma)}, hasta el ${FIN.fecha(D.desc.hasta)}.${lnk(D.desc)}</small></div>`}
+  if(TF){const t=TF[+$('tfp').value||0],r=t.iva/(100+t.iva),lcM=loc?M:lc;let h=`<div class="topes" style="border-color:var(--sky)"><h3>Devolución de impuestos por tus compras en ${FIN.esc(t.n)}</h3><ul><li><b>Precio con ${t.imp||'IVA'} (${t.iva}%)</b><span>${mf(M)}</span></li><li><b>${t.imp||'IVA'} incluido: lo máximo que te pueden devolver</b><span>${mf(M*r)}</span><em>Unos ${fmt(usd*r*dol.v)} con tus dólares.</em></li>`;
+    if(t.neto)h+=`<li><b>Con Global Blue, Planet u otra empresa</b><span>hasta ${mf(M*t.neto/100)}</span><em>${FIN.esc(t.netoTxt)}</em></li>`;else h+=`<li><b>${FIN.esc(t.op||'Con Global Blue, Planet u otra empresa')}</b><span>menos</span><em>${FIN.esc(t.opTxt||'Te pagan enseguida pero se quedan con una comisión que no es fija: mirala en el formulario antes de firmar.')}</em></li>`;
+    let mn=FIN.esc(t.minTxt);if(t.min&&lcM!=null){const base=t.minIncl?lcM:lcM/(1+t.iva/100);if(base<=t.min)mn='<b style="color:var(--pink)">Con este monto no llegás al mínimo.</b> '+mn}
+    h+=`<li style="display:block"><em style="font-size:13px">${mn}</em></li></ul><small>Alícuota y requisitos: ${lnk(t)}</small></div>`;msg.innerHTML+=h}
   if(D.aloj&&g==='aloj'){const r=1/(1+D.aloj.iva/100);msg.innerHTML+=`<div class="topes" style="border-color:var(--sky)"><h3>Tu beneficio en el hotel: sin el ${D.aloj.iva}% de impuesto</h3><ul><li><b>Precio con impuesto</b><span>${mf(M)}</span></li><li><b>Te cobran sin impuesto</b><span>${mf(M*r)}</span><em>${FIN.esc(D.aloj.txt)}</em></li><li><b>Te ahorrás</b><span>${mf(M*(1-r))}</span><em>Unos ${fmt(usd*(1-r)*dol.v)} con tus dólares. Si el precio que te pasaron ya viene sin impuesto, no hay ahorro extra.</em></li></ul><small>${lnk(D.aloj)}</small></div>`}
   if(D.desc&&D.desc.gastos.includes(g)&&hoy>D.desc.hasta)msg.innerHTML+=`<div class="warn">El beneficio de IVA de ${FIN.esc(D.n)} vencía el ${FIN.fecha(D.desc.hasta)} y no lo contamos: confirmá si lo renovaron.</div>`;
   const tp=D.tips.filter(t=>!t.gastos||t.gastos.includes(g));
