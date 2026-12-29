@@ -55,14 +55,12 @@
      "t": "Pagar con tarjeta y cancelar el resumen con dólares comprados al oficial salió cerca de 7,5% más barato que Pix desde pesos en un ejemplo de mediados de diciembre.",
      "f": "La Nación, 25/12/2026",
      "url": "https://www.lanacion.com.ar/economia/vacaciones-de-verano-2027-como-conviene-pagar-en-el-exterior-y-que-errores-evitar-para-gastar-menos-nid25122026/"
-    },
-    {
-     "t": "Brasil todavía no devuelve impuestos a turistas por sus compras. Se estudia para la segunda mitad de 2027.",
-     "f": "Movimento Econômico, 19/9/2026",
-     "url": "https://movimentoeconomico.com.br/economia/lei-de-incentivos/tributacao/reforma-tributaria/2026/09/19/tax-free-brasil-pode-devolver-impostos-a-turistas-estrangeiros-em-2027/"
     }
    ],
-   "ej": 1000
+   "ej": 1000,
+   "tfNo": "Brasil todavía no devuelve impuestos a turistas por sus compras: se estudia para la segunda mitad de 2027.",
+   "tfUrl": "https://movimentoeconomico.com.br/economia/lei-de-incentivos/tributacao/reforma-tributaria/2026/09/19/tax-free-brasil-pode-devolver-impostos-a-turistas-estrangeiros-em-2027/",
+   "tfF": "Movimento Econômico, 19/9/2026"
   },
   {
    "id": "uruguay",
@@ -106,9 +104,31 @@
       "rest",
       "auto"
      ]
+    },
+    {
+     "t": "Compras de ropa, cuero, alimentos, bebidas y artesanías: como turista te devuelven el 80% del IVA (cerca de 14% del precio) con Global Blue, si cada factura supera los 600 pesos uruguayos.",
+     "gastos": [
+      "comp"
+     ],
+     "f": "Decreto 378/012, IMPO",
+     "url": "https://impo.com.uy/bases/decretos/378-2012"
     }
    ],
-   "ej": 3000
+   "ej": 3000,
+   "taxfree": [
+    {
+     "n": "Uruguay",
+     "iva": 22,
+     "dev": 80,
+     "min": 600,
+     "minIncl": true,
+     "minTxt": "Cada factura tiene que superar los 600 pesos uruguayos (no se suman facturas). Vale para ropa, cuero, tejidos, alimentos, bebidas y artesanías, en comercios adheridos. Si pagás con tarjeta, tiene que ser emitida fuera de Uruguay.",
+     "op": "Te devuelven (80% del IVA)",
+     "opTxt": "El sistema lo maneja Global Blue: pedí el formulario al pagar y validalo al salir por Carrasco, Laguna del Sauce, los puertos de Montevideo y Colonia, la terminal de cruceros de Punta del Este, los puentes con Entre Ríos o el Chuy. Tenés 3 meses.",
+     "f": "Decreto 378/012 (IMPO) y Ministerio de Turismo",
+     "url": "https://impo.com.uy/bases/decretos/378-2012"
+    }
+   ]
   },
   {
    "id": "chile",
@@ -135,17 +155,12 @@
      "t": "Prex tiene un Bolsillo CLP: pagás en pesos chilenos y se descuenta primero de tu saldo en dólares.",
      "f": "MDZ, 29/12/2025",
      "url": "https://www.mdzol.com/sociedad/vacaciones-chile-como-pagar-el-30-recargo-este-verano-n1417559"
-    },
-    {
-     "t": "La devolución del IVA a turistas por compras todavía es un proyecto de ley en Chile: no la contamos.",
-     "gastos": [
-      "comp"
-     ],
-     "f": "Hoy Día, 2025",
-     "url": "https://hoydia.com.ar/mundo/chile-reflota-un-proyecto-de-devolucion-de-iva-para-retener-el-turismo-de-compras-argentino/"
     }
    ],
-   "ej": 100000
+   "ej": 100000,
+   "tfNo": "Chile no devuelve el IVA de las compras a turistas: es un proyecto de ley que todavía no salió.",
+   "tfUrl": "https://hoydia.com.ar/mundo/chile-reflota-un-proyecto-de-devolucion-de-iva-para-retener-el-turismo-de-compras-argentino/",
+   "tfF": "Hoy Día, 2025"
   },
   {
    "id": "paraguay",
@@ -160,7 +175,10 @@
      "url": "https://www.iproup.com/economia-digital/68789-prex-paraguay-como-funciona-la-nueva-herramienta-para-pagar-en-guaranies-sin-cepos"
     }
    ],
-   "ej": 500000
+   "ej": 500000,
+   "tfNo": "Paraguay no te devuelve el IVA después: en Ciudad del Este, Encarnación, Pedro Juan Caballero, Pilar y Saltos del Guairá, los comercios del Régimen de Turismo de Compras no te cobran IVA en los productos habilitados, mostrando tu documento.",
+   "tfUrl": "https://www.lanacion.com.py/negocios/2026/01/15/regimen-de-turismo-de-compras-se-fortalece-por-incentivos-fiscales-control-y-mayor-recaudacion/",
+   "tfF": "La Nación (Paraguay), 15/1/2026"
   },
   {
    "id": "eeuu",
@@ -174,7 +192,8 @@
      "f": "RG ARCA 5617/2024",
      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
     }
-   ]
+   ],
+   "tfNo": "No encontramos un sistema nacional de devolución de impuestos a turistas en Estados Unidos."
   },
   {
    "id": "europa",
@@ -278,7 +297,10 @@
      "f": "RG ARCA 5617/2024, art. 1",
      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
     }
-   ]
+   ],
+   "tfNo": "República Dominicana no devuelve el ITBIS de las compras a turistas: solo hubo propuestas.",
+   "tfUrl": "https://eldinero.com.do/289509/codessd-propone-que-reforma-fiscal-contemple-devolucion-del-itbis-a-turistas/",
+   "tfF": "El Dinero, 2024"
   },
   {
    "id": "mexico",
@@ -293,7 +315,10 @@
      "url": "https://www.lanacion.com.ar/economia/vacaciones-de-verano-2027-como-conviene-pagar-en-el-exterior-y-que-errores-evitar-para-gastar-menos-nid25122026/"
     }
    ],
-   "ej": 3000
+   "ej": 3000,
+   "tfNo": "México devuelve el IVA de compras a turistas extranjeros que salen en avión o barco, en comercios adheridos y con requisitos. Hay compra mínima por comercio y el concesionario cobra comisión: confirmalos al comprar.",
+   "tfUrl": "https://idconline.mx/comercio-exterior/2025/03/26/lista-de-verificacion-para-turistas-extranjeros-en-vacaciones",
+   "tfF": "IDC, 26/3/2025"
   },
   {
    "id": "peru",
