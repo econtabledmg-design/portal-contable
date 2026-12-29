@@ -12,7 +12,25 @@
   "max": 316.63,
   "fecha": "2026-12-21",
   "fuente": "ranking ComparaPix publicado por El Cronista",
-  "url": "https://www.cronista.com/internacionales/vacaciones-en-brasil-cual-es-la-billetera-mas-barata-para-pagar-con-pix-y-cuanto-cuesta/"
+  "url": "https://www.cronista.com/internacionales/vacaciones-en-brasil-cual-es-la-billetera-mas-barata-para-pagar-con-pix-y-cuanto-cuesta/",
+  "billeteras": [
+   {
+    "n": "la más barata del ranking (ARQ)",
+    "v": 305.58
+   },
+   {
+    "n": "Mercado Pago",
+    "v": 310.8
+   },
+   {
+    "n": "Personal Pay",
+    "v": 311.53
+   },
+   {
+    "n": "Prex",
+    "v": 313.47
+   }
+  ]
  },
  "destinos": [
   {
@@ -27,6 +45,11 @@
      "t": "Pix se acepta en casi todos los comercios. Lo podés pagar desde pesos con billeteras argentinas como Mercado Pago, Personal Pay, Cocos, Prex, Belo o Lemon, pero cada una usa su propia cotización: comparala antes de confirmar.",
      "f": "El Cronista, 21/12/2026",
      "url": "https://www.cronista.com/internacionales/vacaciones-en-brasil-cual-es-la-billetera-mas-barata-para-pagar-con-pix-y-cuanto-cuesta/"
+    },
+    {
+     "t": "Con tu banco también podés pagar Pix desde pesos usando MODO o el home banking, sin cuenta en Brasil. Fijate el monto en pesos antes de confirmar.",
+     "f": "La Nación, 25/12/2026",
+     "url": "https://www.lanacion.com.ar/economia/vacaciones-de-verano-2027-como-conviene-pagar-en-el-exterior-y-que-errores-evitar-para-gastar-menos-nid25122026/"
     },
     {
      "t": "Pagar con tarjeta y cancelar el resumen con dólares comprados al oficial salió cerca de 7,5% más barato que Pix desde pesos en un ejemplo de mediados de diciembre.",
@@ -241,6 +264,74 @@
     }
    ],
    "ej": 500
+  }
+ ],
+ "medios": [
+  {
+   "id": "tpesos",
+   "tipo": "tarjeta",
+   "n": "Tarjeta pagando en pesos",
+   "det": "Crédito de cualquier banco o Naranja X con el resumen pagado en pesos, o débito de una cuenta en pesos. Suma el 30% de percepción.",
+   "f": "RG ARCA 5617/2024",
+   "url": "https://www.argentina.gob.ar/normativa/nacional/norma-407430/texto"
+  },
+  {
+   "id": "tdol",
+   "tipo": "dolar",
+   "n": "Tarjeta con tus dólares",
+   "det": "Débito de tu caja de ahorro en dólares del banco, débito Naranja X eligiendo la cuenta en dólares para consumos, Prex con dólares cargados o crédito pagando el resumen en dólares (pedí el stop debit).",
+   "f": "Naranja X",
+   "url": "https://www.naranjax.com/blog/tus-compras-internacionales-pueden-debitarse-en-dolares"
+  },
+  {
+   "id": "nexo",
+   "tipo": "nexo",
+   "n": "Nexo Card (con cripto)",
+   "det": "Pagás con stablecoins como USDC o USDT. Según Nexo, los consumos en dólares se liquidan al dólar MEP y sin el 30%.",
+   "fee": 2,
+   "finde": 2.5,
+   "f": "nexo.com, 28/12/2026",
+   "url": "https://nexo.com/es-ar/crypto-card"
+  },
+  {
+   "id": "bybit",
+   "tipo": "bybit",
+   "n": "Bybit Card",
+   "det": "Según Bybit es una tarjeta en pesos que cobra 7% por cambio de moneda más 0,5% por convertir tu cripto. Al ser en pesos, sumamos también el 30%: confirmalo con Bybit.",
+   "fee": 7,
+   "conv": 0.5,
+   "f": "Bybit, tabla de comisiones de Argentina",
+   "url": "https://www.bybit.com/en/help-center/article/Fees-and-Spending-Limits-Bybit-Card"
+  },
+  {
+   "id": "mp",
+   "tipo": "mp",
+   "n": "Tarjeta de Mercado Pago con saldo en pesos",
+   "det": "Mercado Pago usa su propia cotización para los gastos en el exterior.",
+   "ratio": 1.0849,
+   "fecha": "2026-12-23",
+   "f": "iProfesional, 23/12/2026",
+   "url": "https://www.iprofesional.com/finanzas/470660-si-usas-la-tarjeta-de-mercado-pago-afuera-te-aplican-un-dolar-de-1800-pesos"
+  },
+  {
+   "id": "efe",
+   "tipo": "efectivo",
+   "n": "Dólares en efectivo",
+   "det": ""
+  },
+  {
+   "id": "eur",
+   "tipo": "eur",
+   "n": "Euros en efectivo comprados acá",
+   "det": ""
+  },
+  {
+   "id": "pix",
+   "tipo": "pix",
+   "n": "Pix",
+   "det": "",
+   "f": "El Cronista, 21/12/2026",
+   "url": "https://www.cronista.com/internacionales/vacaciones-en-brasil-cual-es-la-billetera-mas-barata-para-pagar-con-pix-y-cuanto-cuesta/"
   }
  ]
 }
