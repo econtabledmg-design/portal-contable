@@ -30,7 +30,7 @@ def get(url):
 items, errores = [], []
 
 
-def add(id_, nombre, valor, var=None, fmt='peso', fecha=None, fuente=''):
+def add(id_, nombre, valor, var=None, fmt='peso', fecha=None, fuente='', dec=2):
     """var: si viene dada (ej. inflación) se usa tal cual; si no, variación contra el cierre del día anterior."""
     if valor is None:
         if id_ in prev:
@@ -38,7 +38,7 @@ def add(id_, nombre, valor, var=None, fmt='peso', fecha=None, fuente=''):
         else:
             errores.append(id_)
         return
-    valor = round(float(valor), 2)
+    valor = round(float(valor), dec)
     p = prev.get(id_) or {}
     dia = (fecha or '')[:10]
     ayer = p.get('ayer')
@@ -71,12 +71,12 @@ mon = {m.get('codigoMoneda'): m for m in det}
 for cod, nombre in [('EUR', 'Euro'), ('BRL', 'Real'), ('GBP', 'Libra'), ('CLP', 'Peso chileno'), ('UYU', 'Peso uruguayo'), ('CNY', 'Yuan')]:
     m = mon.get(cod)
     v = m.get('tipoCotizacion') if m else None
-    add('fx_' + cod, nombre, v, variacion('fx_' + cod, v), 'peso', fecha_bcra, 'BCRA')
+    add('fx_' + cod, nombre, v, variacion('fx_' + cod, v), 'peso', fecha_bcra, 'BCRA', 4)
 # Monedas solo para la calculadora de pagos en el exterior (no van en la barra: tk False)
 for cod, nombre in [('PYG', 'Guaraní'), ('MXN', 'Peso mexicano'), ('PEN', 'Sol peruano')]:
     m = mon.get(cod)
     v = m.get('tipoCotizacion') if m else None
-    add('fx_' + cod, nombre, v, variacion('fx_' + cod, v), 'peso', fecha_bcra, 'BCRA')
+    add('fx_' + cod, nombre, v, variacion('fx_' + cod, v), 'peso', fecha_bcra, 'BCRA', 4)
     if items and items[-1]['id'] == 'fx_' + cod:
         items[-1]['tk'] = False
 
