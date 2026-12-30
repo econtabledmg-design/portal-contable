@@ -166,56 +166,46 @@ c='''<p class="lead">Dos veces por año, en enero y en julio, los monotributista
 <p>Ley 24.977 (Anexo), con las modificaciones de la Ley 27.743, y Resolución General AFIP 5546/2024. Las fechas son las informadas para enero de 2027; confirmalas en el portal de ARCA cuando abra la recategorización. Esta guía es informativa y no reemplaza el asesoramiento profesional.</p>''')
 
 GUIAS['devolucion-percepciones-dolar-tarjeta'] = dict(
-t='Cómo pedir la devolución del 30% del dólar tarjeta',
-d='Quién puede recuperar las percepciones del 30% de las compras con tarjeta en el exterior, desde cuándo, qué hace falta y qué hacen los que pagan Ganancias o Bienes Personales.',
+t='Devolución del 30% del dólar tarjeta: quién puede recuperarlo y los errores que la frenan',
+d='Quién puede recuperar las percepciones del 30% de las compras en el exterior, desde cuándo, qué hacen los que pagan Ganancias o Bienes Personales, los errores que frenan la devolución y cuándo conviene un contador.',
 pub='2026-12-30', mod='2026-12-30', calc=('como-pagar-en-el-exterior/', 'Compará cómo pagar en tu viaje'),
-c='''<p class="lead">Cuando pagás en pesos una compra en el exterior con tarjeta, te cobran una percepción del 30% además del dólar oficial. Esa percepción no es un impuesto definitivo: es un adelanto de Ganancias o de Bienes Personales. Por eso, si no pagás esos impuestos, podés pedir que te la devuelvan.</p>
+c='''<p class="lead">Cuando pagás en pesos una compra en el exterior con tarjeta, te cobran una percepción del 30% además del dólar oficial. Esa percepción no es un impuesto definitivo: es un adelanto de Ganancias o de Bienes Personales. Por eso, según tu situación, esa plata se puede recuperar.</p>
 
 <h2>Qué es el 30% y cuándo te lo cobran</h2>
-<p>La Resolución General ARCA 5617/2024 fija una percepción del 30% sobre los consumos en el exterior con tarjeta de crédito o débito, las extracciones de efectivo afuera, los servicios digitales del exterior, los pasajes y los paquetes turísticos, siempre que se paguen en pesos. Si pagás el resumen con dólares propios, no te cobran la percepción.</p>
-<p>Desde abril de 2025, la compra de dólares para ahorro ya no lleva percepción.</p>
+<p>La Resolución General ARCA 5617/2024 fija una percepción del 30% sobre los consumos en el exterior con tarjeta de crédito o débito, las extracciones de efectivo afuera, los servicios digitales del exterior, los pasajes y los paquetes turísticos, siempre que se paguen en pesos. Si pagás el resumen con dólares propios, no te la cobran. Desde abril de 2025, la compra de dólares para ahorro ya no lleva percepción.</p>
 
-<h2>Quién puede pedir la devolución</h2>
-<p>Pueden pedirla las personas que no están inscriptas en Ganancias ni en Bienes Personales y que no tienen obligación de inscribirse. Por ejemplo:</p>
+<h2>Hay tres situaciones distintas</h2>
 <ul>
-<li><b>Monotributistas</b> que no pagan Bienes Personales.</li>
-<li><b>Empleados en relación de dependencia</b> a los que no les retienen Ganancias sobre el sueldo.</li>
-<li><b>Jubilados</b> y otras personas sin inscripción en esos impuestos.</li>
+<li><b>No estás inscripto en Ganancias ni en Bienes Personales.</b> Por ejemplo, monotributistas que no pagan Bienes Personales, empleados a los que no les retienen Ganancias y jubilados. En ese caso se puede pedir la devolución a ARCA.</li>
+<li><b>Sos empleado y te retienen Ganancias.</b> La percepción se informa para que tu empleador la compute en la liquidación anual.</li>
+<li><b>Presentás declaración jurada de Ganancias o Bienes Personales.</b> La percepción se descuenta como pago a cuenta del impuesto.</li>
 </ul>
-<p>Si la tarjeta es de un familiar adicional que no está inscripto, ese familiar puede pedir su propia devolución.</p>
+<p>Elegir mal el camino es uno de los motivos más comunes por los que la plata no vuelve.</p>
 
 <h2>Desde cuándo</h2>
-<p>Las percepciones de un año se piden desde el 1 de enero del año siguiente. Las que te cobraron durante 2026 se pueden pedir desde el 1 de enero de 2027.</p>
+<p>Las percepciones de un año se pueden reclamar desde el 1 de enero del año siguiente. Las que te cobraron durante 2026 se pueden reclamar desde el 1 de enero de 2027. No hay un plazo fijo para el pago: depende de la revisión de ARCA y puede tardar de semanas a algunos meses.</p>
 
-<h2>Qué necesitás</h2>
+<h2>Los errores que frenan la devolución</h2>
 <ul>
-<li>CUIT o CUIL y clave fiscal nivel 3.</li>
-<li>Una cuenta bancaria a tu nombre, con su CBU declarado en ARCA.</li>
-<li>El Domicilio Fiscal Electrónico activo, porque por ahí te avisan cómo sigue el trámite.</li>
-<li>Los resúmenes de tu tarjeta, para controlar cada percepción y su fecha.</li>
+<li><b>Pedirla estando inscripto.</b> Si pagás Ganancias o Bienes Personales, ARCA la rechaza: va en la declaración jurada.</li>
+<li><b>Percepciones que no aparecen.</b> Los bancos y las tarjetas informan cada percepción, pero a veces falta alguna y hay que reclamarla con el resumen.</li>
+<li><b>Datos bancarios o domicilio electrónico sin configurar.</b> Sin una cuenta a tu nombre declarada y sin el domicilio fiscal electrónico activo, el trámite no avanza.</li>
+<li><b>Tarjetas adicionales.</b> La percepción de una tarjeta adicional puede ser del titular o del familiar, según el caso, y cambia quién la reclama.</li>
+<li><b>Dejarlo pasar.</b> Las percepciones viejas pueden prescribir, y mientras tanto la plata pierde valor.</li>
 </ul>
 
-<h2>Cómo es el trámite</h2>
-<ol>
-<li>Entrá a ARCA con tu clave fiscal y abrí el servicio "Devolución de percepciones". Si no lo tenés, agregalo desde el Administrador de Relaciones.</li>
-<li>El sistema muestra las percepciones que informaron los bancos y las tarjetas, mes por mes. Compará con tus resúmenes.</li>
-<li>Si falta alguna, podés cargarla a mano con los datos del resumen.</li>
-<li>Confirmá la solicitud. Si la aprueban, ARCA te transfiere la plata a tu CBU.</li>
-</ol>
-<p>No hay un plazo fijo para el pago: depende de la revisión de ARCA y puede tardar de semanas a algunos meses.</p>
-
-<h2>Si pagás Ganancias o Bienes Personales</h2>
-<p>En ese caso no pedís la devolución. La percepción funciona como un pago a cuenta: la descontás del impuesto a pagar en tu declaración jurada anual. Si sos empleado y te retienen Ganancias, la cargás en el SiRADIG para que tu empleador la compute en la liquidación anual.</p>
-
-<h2>Errores comunes</h2>
+<h2>Cuándo conviene que lo haga un contador</h2>
 <ul>
-<li><b>No revisar los resúmenes.</b> A veces una percepción no aparece en el sistema y hay que cargarla a mano.</li>
-<li><b>Tener el CBU o el domicilio electrónico sin configurar.</b> Sin eso el trámite no avanza.</li>
-<li><b>Pedir la devolución estando inscripto.</b> Si pagás Ganancias o Bienes Personales, va en la declaración jurada.</li>
+<li>No sabés si estás inscripto en Ganancias o en Bienes Personales.</li>
+<li>Sos empleado, viajaste y no sabés si te retienen Ganancias.</li>
+<li>Usaste tarjetas adicionales de otros miembros de la familia.</li>
+<li>Tenés percepciones de varios años o de varios bancos.</li>
+<li>Ya lo pediste y te lo rechazaron o no te pagaron.</li>
 </ul>
+<p>Un contador revisa en qué situación estás, controla cada percepción contra los resúmenes y elige el camino correcto para que la plata vuelva.</p>
 
 <h2>Fuentes</h2>
-<p>Resolución General ARCA 5617/2024 y servicio "Devolución de percepciones" de ARCA. Esta guía es informativa y no reemplaza el asesoramiento profesional sobre tu caso.</p>''')
+<p>Resolución General ARCA 5617/2024. Esta guía es informativa y no reemplaza el asesoramiento profesional sobre tu caso. En Estudio DMG revisamos tus percepciones y hacemos el reclamo por vos.</p>''')
 
 GUIAS['siradig-deducciones-ganancias'] = dict(
 t='SiRADIG: los errores que te hacen perder deducciones y cuándo conviene un contador',
