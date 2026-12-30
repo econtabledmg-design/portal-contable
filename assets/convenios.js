@@ -59,21 +59,21 @@ window.CONVENIOS = [
   },
   {
     id: 'satsaid', nombre: 'TV por cable e internet SATSAID-ATVC', cct: '223/75', mes: 'diciembre 2026',
-    fuente: 'https://satsaid.com.ar/wp-content/uploads/2026/10/Acuerdo-Salarial-SATSAID-ATVC-Paritaria-2026-Septiembre-Octubre-2026-19-10-2026-1.pdf',
+    fuente: 'https://satsaid.com.ar/wp-content/uploads/2026/12/ACUERD1.pdf',
     antFijo: 18681.79, presSobreBasico: 10,
-    noRem: null, noRemNota: 'El viático general ya está sumado como remunerativo: entra en el aguinaldo y la indemnización (art. 106 LCT; en el acta figura dentro del bruto, fuera de la asignación no remunerativa). Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. El aumento del 3,7% de diciembre es no remunerativo hasta el 31/1/2027 y pasa a ser remunerativo el 1/2/2027: está sumado aparte, neto de aportes, con el mismo cálculo de las actas anteriores.',
+    noRem: null, noRemNota: 'El viático general ya está sumado como remunerativo: entra en el aguinaldo y la indemnización (art. 106 LCT; en el acta figura dentro del bruto, fuera de la asignación no remunerativa). Desde el 1/12/2026 el aumento del 3,6% es remunerativo y está incluido en el básico. El aumento del 3,7% de diciembre es no remunerativo hasta el 31/1/2027 y pasa a ser remunerativo el 1/2/2027: está sumado aparte, con los montos de la grilla oficial del acuerdo firmado el 22/12/2026.',
     adic: [
       { id: 'tit', n: 'Adicional por título', rem: true, ops: [['Sin título', 0], ['Secundario', 88434.05], ['Terciario', 176868.09]] },
       { id: 'via', n: 'Viático general', rem: true, monto: 201136.29, def: true }
     ],
-    noRemCatN: 'Asignación no remunerativa de diciembre (3,7%, estimada)',
+    noRemCatN: 'Asignación no remunerativa de diciembre (3,7%)',
     noRemCat: [68269.94, 65030.29, 61603.90, 58567.44, 55663.53, 52961.09, 50389.49, 47946.99, 45636.21, 42862.32, 40882.97, 39001.87],
     cats: [
       ['Grupo 1', 1868178.79], ['Grupo 2', 1768680.94], ['Grupo 3', 1663447.80], ['Grupo 4', 1570190.21],
       ['Grupo 5', 1481003.92], ['Grupo 6', 1398005.25], ['Grupo 7', 1319024.88], ['Grupo 8', 1244009.41],
       ['Grupo 9', 1173039.67], ['Grupo 10', 1087846.47], ['Grupo 11', 1027055.58], ['Grupo 12', 969282.29]
     ],
-    verificar: ['Montos exactos del 3,7% de diciembre 2026: son estimados hasta que el sindicato publique la grilla.']
+    verificar: []
   },
   {
     id: 'tel-telecom-movil', nombre: 'Telefónicos: Telecom (Personal) móvil', cct: 'FOETRA', mes: 'diciembre 2026 (estimado)',
