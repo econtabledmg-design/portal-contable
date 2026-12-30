@@ -32,7 +32,7 @@ def faq_block(slug):
 
 
 def pie(prefix):
-    links = [('Servicios', prefix + '#servicios'), ('Sobre nosotros', prefix + 'sobre-nosotros/'),
+    links = [('Guías', prefix + 'guias/'), ('Servicios', prefix + '#servicios'), ('Sobre nosotros', prefix + 'sobre-nosotros/'),
              ('Contacto', prefix + 'contacto/'), ('Privacidad', prefix + 'privacidad/'),
              ('Términos', prefix + 'terminos/')]
     return '<!--pie--><nav class="pie" aria-label="Institucional">' + ''.join(f'<a href="{u}">{n}</a>' for n, u in links) + '</nav><!--/pie-->'
@@ -74,12 +74,23 @@ footer{{background:#0B2545;color:#cfdcf0;padding:18px 0;font-size:13px}}
 '''
 
 LEGALES = {
-'sobre-nosotros': ('Sobre nosotros', 'Quiénes somos en Estudio DMG y cómo armamos las calculadoras laborales, impositivas y financieras.',
- '''<div class="card"><p><b>Estudio DMG</b> es un estudio contable argentino que trabaja a distancia. Armamos estas calculadoras para que cualquier persona pueda resolver en minutos las cuentas de todos los días: sueldo, aguinaldo, indemnización, Ganancias, monotributo, plazos fijos y más.</p></div>
-<h2>Cómo trabajamos</h2>
-<p>Cada calculadora cita la ley o norma en la que se basa y usa datos de fuentes oficiales: ARCA, ANSES, INDEC, BCRA, ARBA y el Boletín Oficial. Las tasas de los bancos y las cotizaciones se actualizan todos los días, y los valores impositivos se revisan cada semana.</p>
+'sobre-nosotros': ('Sobre nosotros', 'Quiénes somos en Estudio DMG, cómo armamos las calculadoras y guías, de dónde salen los datos y cómo los mantenemos al día.',
+ '''<div class="card"><p><b>Estudio DMG</b> es un estudio contable argentino que trabaja a distancia. Ayudamos a empleados, monotributistas y pequeños contribuyentes con Ganancias, Bienes Personales, monotributo, temas laborales y finanzas personales.</p>
+<p>Armamos este sitio porque muchas de las consultas que recibimos empiezan con la misma pregunta: "¿esto está bien calculado?". Las calculadoras y las guías buscan que cualquier persona pueda entender su caso en minutos y llegar a una consulta con los números claros.</p></div>
+<h2>Qué vas a encontrar</h2>
+<ul><li><b>Calculadoras laborales:</b> indemnización, liquidación final, aguinaldo, vacaciones, horas extra, sueldo neto, sueldo por convenio, empleada doméstica y costo laboral.</li>
+<li><b>Calculadoras impositivas:</b> Ganancias, monotributo, Ingresos Brutos, Bienes Personales, autónomos, sellos, impuesto al cheque e IVA.</li>
+<li><b>Calculadoras financieras:</b> plazos fijos, fondos comunes, préstamos, créditos UVA, dólares, pagos en el exterior y alquileres.</li>
+<li><b><a href="../guias/">Guías</a>:</b> explicaciones paso a paso, con ejemplos y la norma citada.</li></ul>
+<h2>De dónde salen los datos</h2>
+<p>Cada calculadora cita la ley o norma en la que se basa. Los datos vienen de fuentes oficiales: ARCA, ANSES, INDEC, BCRA, ARBA, el Boletín Oficial y las escalas de los convenios colectivos de trabajo.</p>
+<p>Las tasas de los bancos, las cotizaciones y los índices como UVA, CER e ICL se toman todos los días de la API oficial del BCRA y de otras fuentes públicas. Los valores impositivos, como escalas, topes y alícuotas, se revisan cada semana. Cuando un dato todavía no tiene confirmación oficial, lo marcamos como "estimado" o "A confirmar".</p>
+<h2>Cómo corregimos errores</h2>
+<p>Si encontrás algo que no coincide con tu recibo, con una norma o con lo que dice un organismo, escribinos a <a href="mailto:econtabledmg@gmail.com">econtabledmg@gmail.com</a>. Revisamos cada aviso y, si hay un error, lo corregimos en la calculadora y en la guía que corresponda.</p>
 <h2>Los resultados son orientativos</h2>
 <p>Las calculadoras dan una estimación para que tengas una idea clara de tu caso. No reemplazan el asesoramiento profesional: cada situación puede tener particularidades que cambian el resultado.</p>
+<h2>Cómo se sostiene el sitio</h2>
+<p>El sitio es gratuito y no pide registrarse. Se sostiene con las consultas que nos llegan y, más adelante, con publicidad. Ningún anuncio cambia el resultado de una calculadora.</p>
 <h2>¿Necesitás ayuda con tu caso?</h2>
 <p>Te ayudamos con Ganancias y Bienes Personales, monotributo, temas laborales y asesoría financiera.</p>
 <p><a class="btn" href="../contacto/">Escribinos</a></p>'''),
@@ -139,6 +150,8 @@ def legales():
 
 def inject_all():
     legales()
+    import guias
+    guias.generar()
     for slug in FAQS:
         p = f'{slug}/index.html'
         if os.path.exists(p):

@@ -94,7 +94,6 @@ header{{background:var(--night);color:#fff;border:0}}header .wrap{{padding-block
     <p class="note">{nota}</p>
   </section>
 </main>
-<div class="wrap"><div class="ad">Espacio publicitario</div></div>
 <section class="rules"><div class="wrap">
   <h2>{rulesh}</h2>
   <div class="rl">{rules}</div>

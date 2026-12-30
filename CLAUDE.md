@@ -15,7 +15,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 ## Reglas para cada calculadora
 - Normativa argentina vigente, con la ley o norma citada en la página. Verificar en fuentes oficiales antes de escribir reglas.
 - `<title>` y `<meta name="description">` pensados para búsquedas reales ("calculadora de ... 2026").
-- Aviso de resultado orientativo, botón "Consultar mi caso" y espacio publicitario marcado.
+- Aviso de resultado orientativo y botón "Consultar mi caso". Sin cuadros "Espacio publicitario" vacíos (se sacaron el 30/12/2026 porque AdSense los lee como sitio en construcción).
 - Montos en formato es-AR. Que funcione bien en celular.
 - Nada de generar calculadoras en masa sin revisión: calidad antes que cantidad.
 
@@ -76,8 +76,11 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 - `tools/seo.py` genera `/sobre-nosotros/`, `/contacto/`, `/privacidad/` y `/terminos/` (requisito de AdSense; privacidad menciona GoatCounter sin cookies, AdSense, afiliados y Ley 25.326; términos: resultados orientativos, fuentes, responsabilidad, publicidad, ley argentina, sin datos del dueño) y los enlaces del pie en todas las páginas.
 - Agente de temporada (tarea programada mensual de Claude, día 1): refuerza títulos, descripciones y preguntas de las calculadoras cuya temporada se acerca (aguinaldo jun/dic, monotributo ene/jul, Ganancias y Bienes Personales mar–jun, vacaciones oct–dic, etc.).
 
+## Guías
+- `tools/guias.py` genera `/guias/` y `/guias/<slug>/` (texto propio, ejemplo, errores comunes, fuentes, enlace a su calculadora, JSON-LD Article). Lo corre `seo.inject_all()`. Guía nueva = sumarla en `GUIAS`, en la sección `#guias` del inicio y en el sitemap. Ganancias: sin montos de ahorro, invitar a consultar.
+
 ## Publicidad
-- AdSense: cuenta del dueño, editor pub-3126743660018702. `ads.txt` en la raíz (no borrar) y el script de AdSense en el <head> de todas las páginas públicas (lo inserta tools/seo.py con marcadores `<!--ads-->`; no va en dashboard). Los anuncios todavía no están activos: cuando Google apruebe el sitio, reemplazar los bloques "Espacio publicitario" por el código de AdSense.
+- AdSense: cuenta del dueño, editor pub-3126743660018702. `ads.txt` en la raíz (no borrar) y el script de AdSense en el <head> de todas las páginas públicas (lo inserta tools/seo.py con marcadores `<!--ads-->`; no va en dashboard). Los anuncios todavía no están activos. AdSense rechazó el sitio el 30/12/2026 por "contenido de poco valor": se sacaron los cuadros vacíos y se sumó la sección Guías. Cuando Google apruebe el sitio, usar anuncios automáticos o bloques nuevos debajo del resultado.
 
 ## Marca
 - Nombre público: Estudio DMG. Sin datos personales del dueño (ni nombre, ni avatar, ni matrícula).
