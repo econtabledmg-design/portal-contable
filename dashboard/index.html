@@ -225,8 +225,14 @@ async function enVivo(t){
   const rango='start='+d0.toISOString().slice(0,10)+'T00:00:00Z&end='+now.toISOString().slice(0,10)+'T23:59:59Z';
   const fallas=[];
   const get=async(p,q,vacio)=>{
-    let r;try{r=await fetch(base+p+'?'+rango+(q||''),{headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},cache:'no-store'})}
-    catch(e){fallas.push(p+': sin conexión');return vacio}
+    // GoatCounter a veces responde 404 "not found" de forma pasajera: se reintenta hasta 4 veces
+    let r;
+    for(let i=0;i<4;i++){
+      try{r=await fetch(base+p+'?'+rango+(q||''),{headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},cache:'no-store'})}catch(e){r=null}
+      if(r&&(r.ok||r.status===401||r.status===403))break;
+      await new Promise(ok=>setTimeout(ok,1200*(i+1)));
+    }
+    if(!r){fallas.push(p+': sin conexión');return vacio}
     if(r.status===401||r.status===403)throw new Error('GoatCounter no aceptó la clave');
     if(!r.ok){let b='';try{b=(await r.text()).slice(0,80)}catch(e){}fallas.push(p+': '+r.status+' '+b);return vacio}
     return r.json()};
