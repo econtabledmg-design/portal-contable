@@ -12,7 +12,7 @@ jobs:
           SITE: ${{ vars.GOATCOUNTER_SITE }}
         run: |
           echo "site var: [$SITE]"
-          for q in "stats/hits?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z&limit=100" "stats/toprefs?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z&limit=20" "stats/locations?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z&limit=20" "stats/total?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z"; do
+          for q in "stats/hits?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z&limit=100" "stats/hits?start=2026-10-31T00:00:00Z&end=2026-12-30T22:00:00Z&limit=100" "stats/hits?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z&limit=20" "stats/hits?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z" "stats/hits?start=2026-12-23T00:00:00Z&end=2026-12-30T23:59:59Z&limit=100" "stats/hits" "stats/hits?limit=100" "stats/hits?start=2026-10-31T00:00:00Z&end=2026-12-30T23:59:59Z&limit=100&daily=true"; do
             code=$(curl -s -o /tmp/r -w '%{http_code}' -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -H 'Origin: https://calculosclaros.com.ar' "https://estudiodmg.goatcounter.com/api/v0/$q")
             echo "$q -> $code $(head -c 150 /tmp/r)"
           done
