@@ -47,14 +47,20 @@ def visitas():
     out = {'actualizado': hoy.strftime('%Y-%m-%dT%H:%MZ'), 'ok': True, 'errores': {}}
 
     def pedir(nombre, path, params, vacio):
-        try:
-            return gc(path, params)
-        except urllib.error.HTTPError as e:
-            out['errores'][nombre] = f'{e.code} {e.read().decode(errors="ignore")[:200]}'
-            return vacio
-        except Exception as e:
-            out['errores'][nombre] = str(e)[:200]
-            return vacio
+        # GoatCounter a veces responde 404 "not found" de forma pasajera: se reintenta hasta 4 veces
+        import time
+        for intento in range(4):
+            try:
+                out['errores'].pop(nombre, None)
+                return gc(path, params)
+            except urllib.error.HTTPError as e:
+                out['errores'][nombre] = f'{e.code} {e.read().decode(errors="ignore")[:200]}'
+                if e.code in (401, 403):
+                    return vacio
+            except Exception as e:
+                out['errores'][nombre] = str(e)[:200]
+            time.sleep(2 * (intento + 1))
+        return vacio
 
     tot = pedir('total', 'stats/total', rango, {})
     out['por_dia'] = [{'f': s.get('day'), 'v': s.get('daily', 0)} for s in tot.get('stats', [])]
