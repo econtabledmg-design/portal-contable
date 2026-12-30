@@ -14,8 +14,8 @@ const btnAse=(t,b)=>`<div class="topes"><h3>${t}</h3><p>${b}</p><button type="bu
 
 # ---------------------------------------------------------------- Plazo fijo UVA
 build('plazo-fijo-uva', conv='', scripts=FIN_S, nota=NOTA_INV,
-  title='Calculadora de plazo fijo UVA 2026: cuánto ganás y si conviene | Estudio DMG',
-  desc='Simulá un plazo fijo UVA o UVA precancelable con las tasas de cada banco informadas al BCRA y la inflación que esperás. Comparalo con el plazo fijo tradicional.',
+  title='Simulador de plazo fijo UVA 2026: tradicional y precancelable, a 90 días | Estudio DMG',
+  desc='Simulá un plazo fijo UVA a 90 días o precancelable con las tasas de cada banco informadas al BCRA y la inflación que esperás, y comparalo con el plazo fijo tradicional.',
   h1='¿Conviene un plazo fijo UVA?',
   lead='Te ajusta por inflación (UVA) y además paga una tasa fija. Simulalo con las tasas de los bancos y comparalo con el plazo fijo común.',
   law='Plazos fijos en UVA · BCRA (mínimo 90 días) · tasas del Régimen de Transparencia',

@@ -46,6 +46,7 @@ FAQS = {
  ('¿Qué es el básico de convenio?', 'Es el sueldo mínimo que fija el convenio colectivo para cada categoría. La empresa puede pagar más, pero no menos.'),
  ('¿Cada cuánto se actualizan las escalas?', 'Cuando el sindicato y las cámaras firman un nuevo acuerdo paritario, en general cada uno a tres meses.'),
  ('¿Qué hago si mi recibo no coincide con la escala?', 'Revisá tu categoría y antigüedad. Si te pagan menos que el básico de convenio, podés reclamar las diferencias.'),
+ ('¿Las sumas no remunerativas cuentan para el aguinaldo?', 'En general no, porque no son remuneración. Algunos acuerdos dicen otra cosa o las incorporan al básico con el tiempo, como pasa en Comercio hasta mayo de 2027.'),
 ],
 'empleada-domestica': [
  ('¿Cuánto se le paga por hora a una empleada doméstica?', 'Depende de la categoría y de si trabaja con o sin retiro. La calculadora usa la escala vigente de la Comisión Nacional de Trabajo en Casas Particulares.'),
@@ -154,6 +155,8 @@ FAQS = {
  ('¿Cómo funciona el plazo fijo UVA?', 'Tu plata se ajusta por la UVA, que sigue a la inflación, y además cobrás una tasa fija pequeña. El plazo mínimo es de 90 días.'),
  ('¿Conviene más que el plazo fijo tradicional?', 'Conviene si la inflación de los próximos meses es mayor que la tasa del plazo fijo tradicional. La calculadora te muestra esa inflación de equilibrio.'),
  ('¿Qué es el UVA precancelable?', 'Una versión que te deja retirar la plata desde el día 30, pero si lo hacés cobrás una tasa fija y perdés el ajuste por inflación.'),
+ ('¿Cuál es el plazo mínimo de un plazo fijo UVA?', 'Es de 90 días según las normas del BCRA. El precancelable también tiene que pactarse a 90 días o más, aunque te deje retirar la plata antes.'),
+ ('¿Qué tasa paga el plazo fijo UVA?', 'El ajuste por UVA más una tasa fija que pone cada banco. La calculadora muestra la mejor tasa fija de cada banco según lo que informan al BCRA.'),
 ],
 'donde-invertir-pesos': [
  ('¿Dónde conviene poner los pesos hoy?', 'Depende del plazo y del riesgo que quieras tomar. La calculadora compara plazo fijo, plazo fijo UVA, fondos money market y billeteras con las tasas de hoy.'),

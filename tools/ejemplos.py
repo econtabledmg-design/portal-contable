@@ -4,6 +4,40 @@ Ganancias: sin montos de ahorro ni topes de deducciones (criterio del dueño).""
 
 # slug: (título, cuerpo HTML)
 EJEMPLOS = {
+'plazo-fijo-uva': ('Cómo funciona el plazo fijo UVA, con un ejemplo', '''
+<p>En un plazo fijo UVA tus pesos se convierten en UVA, una unidad que publica el BCRA todos los días y que se ajusta por el CER, que sigue a la inflación. Al vencimiento, las UVA se vuelven a pasar a pesos al valor de ese día y además cobrás una tasa fija, que suele ser baja. El plazo mínimo es de 90 días.</p>
+<p><b>Ejemplo:</b> Martina invierte $1.000.000 a 90 días. Con la UVA a $2.262,32, compra 442,02 UVA.</p>
+<ul><li><b>Si la inflación fuera de 1,5% por mes</b>, la UVA subiría cerca de 4,57% en los tres meses y sus UVA valdrían unos $1.045.678.</li>
+<li><b>Con una tasa fija de ejemplo del 1% anual</b>, cobraría unos $1.048.257 al vencimiento.</li>
+<li><b>Un plazo fijo tradicional</b> a una TNA de ejemplo del 25% le daría $1.061.644 en el mismo plazo.</li></ul>
+<p>Con esos números le conviene el tradicional. El UVA gana si la inflación de esos meses supera cerca de 1,93% mensual: esa es la <b>inflación de equilibrio</b>, que la calculadora te muestra con las tasas reales de cada banco.</p>
+<h3>Tradicional, a 90 días o precancelable</h3>
+<ul><li><b>UVA tradicional:</b> la plata queda inmovilizada todo el plazo, desde 90 días.</li>
+<li><b>UVA precancelable:</b> en general te deja retirar la plata desde el día 30. Si la sacás antes, no cobrás el ajuste por UVA sino una tasa fija que fija cada banco, que suele ser menor que la de un plazo fijo común.</li></ul>
+<h3>Errores comunes</h3>
+<ul><li><b>Comparar con la inflación del último mes.</b> La UVA ajusta con un retraso de alrededor de un mes y medio, así que lo que cobrás refleja la inflación de meses anteriores.</li>
+<li><b>Precancelar sin mirar la tasa.</b> Si es probable que necesites la plata antes, la tasa de precancelación es la que define cuánto ganás.</li>
+<li><b>Olvidarse de los impuestos.</b> Los depósitos en bancos argentinos están exentos de Bienes Personales, pero los intereses con ajuste pueden tener un tratamiento distinto en Ganancias si presentás declaración jurada. Si es tu caso, consultanos.</li></ul>'''),
+'sueldo-por-convenio': ('Cómo se arma un sueldo de convenio, con un ejemplo', '''
+<p>Cada convenio colectivo fija un sueldo básico por categoría y los adicionales que se suman encima. Las escalas se actualizan cuando el sindicato y las cámaras firman un acuerdo paritario, en general cada uno a tres meses, y muchas veces suman montos no remunerativos que no llevan aportes.</p>
+<p><b>Ejemplo con un básico de ejemplo:</b> Diego es empleado de comercio, tiene 5 años de antigüedad y el básico de su categoría fuera de $1.200.000.</p>
+<ul><li><b>Antigüedad (1% por año):</b> $1.200.000 × 5% = $60.000.</li>
+<li><b>Presentismo (una doceava parte, 8,33%):</b> ($1.200.000 + $60.000) ÷ 12 = $105.000.</li>
+<li><b>Remunerativo:</b> $1.365.000, sobre el que se calculan los aportes, el aguinaldo y las vacaciones.</li>
+<li><b>Más las sumas no remunerativas</b> que fije el acuerdo vigente.</li></ul>
+<p>La calculadora hace esta cuenta con la escala vigente de cada convenio y te muestra el neto estimado.</p>
+<h3>Convenios cargados</h3>
+<p>Comercio (CCT 130/75), metalúrgicos UOM (260/75), televisión SATSAID (223/75), telefónicos FOETRA (Telecom, Telefónica y Claro), Sanidad (122/75), construcción UOCRA (76/75) y gastronómicos (389/04). Cuando una escala todavía no tiene la planilla oficial, la calculadora la marca como estimada.</p>
+<h3>Próximos aumentos ya acordados</h3>
+<ul><li><b>Comercio:</b> hasta mayo de 2027, cada mes pasan $20.000 de la suma no remunerativa al básico.</li>
+<li><b>UOM:</b> 2% en enero, 3,5% en marzo y 4% en abril de 2027.</li>
+<li><b>UOCRA:</b> 1,8% en enero y 1,8% en febrero de 2027.</li>
+<li><b>Sanidad:</b> el acuerdo incluye la escala de enero de 2027.</li></ul>
+<h3>Errores comunes</h3>
+<ul><li><b>Estar mal categorizado.</b> Si hacés tareas de una categoría más alta, te corresponde esa escala.</li>
+<li><b>No contar la antigüedad o el presentismo.</b> Son parte del sueldo y suman para el aguinaldo y la indemnización.</li>
+<li><b>Mezclar remunerativo y no remunerativo.</b> Las sumas no remunerativas no llevan aportes y, salvo que el acuerdo diga otra cosa, no suman para el aguinaldo.</li></ul>
+<p>Si tu recibo no coincide con la escala, puede haber diferencias a reclamar. Escribinos y revisamos tu caso.</p>'''),
 'aguinaldo': ('Ejemplo: aguinaldo completo y proporcional', '''
 <p>Sofía cobró como mejor sueldo bruto del segundo semestre $1.400.000.</p>
 <ul><li><b>Si trabajó todo el semestre:</b> el aguinaldo es la mitad de ese sueldo, $1.400.000 ÷ 2 = <b>$700.000</b> bruto.</li>
@@ -51,7 +85,7 @@ GUIA_REL = {
 
 CSS = ('<style>.ej{border-top:1px solid var(--line);padding:30px 0 10px}.ej h2{font-weight:300;font-size:clamp(24px,4vw,34px);margin:0 0 14px}'
        '.ej .bx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px;line-height:1.6}'
-       '.ej li{margin:4px 0}.ej .gr{margin:14px 0 0;font-size:15px}</style>')
+       '.ej li{margin:4px 0}.ej h3{font-size:17px;margin:18px 0 6px}.ej .gr{margin:14px 0 0;font-size:15px}</style>')
 
 
 def bloque(slug, prefix):
