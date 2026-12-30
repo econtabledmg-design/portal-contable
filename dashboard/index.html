@@ -223,19 +223,25 @@ const tok=()=>{try{return localStorage.getItem('gc_token')||''}catch(e){return''
 async function enVivo(t){
   const base='https://estudiodmg.goatcounter.com/api/v0/',now=new Date(),d0=new Date(now-60*864e5);
   const rango='start='+d0.toISOString().slice(0,10)+'T00:00:00Z&end='+now.toISOString().slice(0,10)+'T23:59:59Z';
-  const get=async(p,q)=>{const r=await fetch(base+p+'?'+rango+(q||''),{headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},cache:'no-store'});
-    if(r.status===401||r.status===403)throw new Error('GoatCounter no aceptó la clave');if(!r.ok)throw new Error('GoatCounter respondió '+r.status);return r.json()};
-  const hits=await get('stats/hits','&limit=100'),refs=await get('stats/toprefs','&limit=20'),loc=await get('stats/locations','&limit=20');
+  const fallas=[];
+  const get=async(p,q,vacio)=>{
+    let r;try{r=await fetch(base+p+'?'+rango+(q||''),{headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},cache:'no-store'})}
+    catch(e){fallas.push(p+': sin conexión');return vacio}
+    if(r.status===401||r.status===403)throw new Error('GoatCounter no aceptó la clave');
+    if(!r.ok){let b='';try{b=(await r.text()).slice(0,80)}catch(e){}fallas.push(p+': '+r.status+' '+b);return vacio}
+    return r.json()};
+  const hits=await get('stats/hits','&limit=100',null),refs=await get('stats/toprefs','&limit=20',{}),loc=await get('stats/locations','&limit=20',{});
+  if(!hits)throw new Error('GoatCounter respondió '+fallas.join(' · '));
   const lista=hits.hits||[],dias={};
   lista.forEach(h=>{if(h.event)return;(h.stats||[]).forEach(x=>{if(x.day){const k=x.day.slice(0,10);dias[k]=(dias[k]||0)+(x.daily||0)}})});
   const hoyAR=new Date(Date.now()-3*36e5).toISOString().slice(0,10),ks=Object.keys(dias).sort(),por_dia=[];
   if(ks.length){for(let d=new Date(ks[0]+'T00:00:00Z');d.toISOString().slice(0,10)<=hoyAR;d=new Date(+d+864e5)){const k=d.toISOString().slice(0,10);por_dia.push({f:k,v:dias[k]||0})}}
   return {vivo:true,ok:true,actualizado:now.toISOString().slice(0,16)+'Z',por_dia,total:por_dia.reduce((a,x)=>a+x.v,0),
-    por_pagina:lista.map(h=>({p:h.path,v:h.count||0})),por_origen:(refs.stats||[]).map(x=>({o:x.name||'(directo)',v:x.count||0})),por_pais:(loc.stats||[]).map(x=>({o:x.name||x.id,v:x.count||0}))};
+    por_pagina:lista.map(h=>({p:h.path,v:h.count||0})),por_origen:(refs.stats||[]).map(x=>({o:x.name||'(directo)',v:x.count||0})),por_pais:(loc.stats||[]).map(x=>({o:x.name||x.id,v:x.count||0})),fallas};
 }
 function vivoUI(){
   const el=$('vivo');
-  if(tok()){el.innerHTML=(vivoErr?`<p class="err">No pude leer las visitas en vivo: ${esc(vivoErr)}. Muestro las de la última actualización automática.</p>`:'<p>✓ <b>Visitas en vivo</b>: el panel las lee de GoatCounter cada vez que lo abrís y cada 5 minutos.<small>La clave quedó guardada solo en este navegador.</small></p>')+'<form><button type="button" id="vivoX">Quitar la clave</button></form>';
+  if(tok()){el.innerHTML=(vivoErr?`<p class="err">No pude leer las visitas en vivo: ${esc(vivoErr)}. Muestro las de la última actualización automática.</p>`:'<p>✓ <b>Visitas en vivo</b>: el panel las lee de GoatCounter cada vez que lo abrís y cada 5 minutos.<small>La clave quedó guardada solo en este navegador.'+(V&&V.fallas&&V.fallas.length?' No se pudo leer en vivo: '+esc(V.fallas.join(' · '))+'.':'')+'</small></p>')+'<form><button type="button" id="vivoX">Quitar la clave</button></form>';
     $('vivoX').onclick=()=>{try{localStorage.removeItem('gc_token')}catch(e){}panel()};return}
   el.innerHTML=`<p><b>Ver las visitas en vivo</b><small>Sin esto, el panel muestra las visitas de la última actualización automática, que puede tener horas de atraso. Se hace una sola vez en cada celular o compu:</small></p>
   <ol><li>Entrá a estudiodmg.goatcounter.com con tu cuenta.</li><li>Arriba a la derecha: tu usuario → <b>API</b> → <b>New API token</b>.</li><li>Ponele un nombre (por ejemplo "panel"), marcá solo <b>Read statistics</b> y guardalo.</li><li>Copiá la clave y pegala acá.</li></ol>
