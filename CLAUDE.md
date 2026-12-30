@@ -78,6 +78,7 @@ Sitio de calculadoras laborales, impositivas y financieras 100% argentinas. El d
 
 ## Guías
 - `tools/guias.py` genera `/guias/` y `/guias/<slug>/` (texto propio, ejemplo, errores comunes, fuentes, enlace a su calculadora, JSON-LD Article). Lo corre `seo.inject_all()`. Guía nueva = sumarla en `GUIAS`, en la sección `#guias` del inicio y en el sitemap. Ganancias: sin montos de ahorro, invitar a consultar.
+- `tools/ejemplos.py`: ejemplo resuelto por calculadora (`EJEMPLOS`) y enlace a la guía relacionada (`GUIA_REL`), insertados por seo.py entre `<!--ej-->` y `<!--/ej-->`. Ganancias: sin ejemplo con montos.
 
 ## Publicidad
 - AdSense: cuenta del dueño, editor pub-3126743660018702. `ads.txt` en la raíz (no borrar) y el script de AdSense en el <head> de todas las páginas públicas (lo inserta tools/seo.py con marcadores `<!--ads-->`; no va en dashboard). Los anuncios todavía no están activos. AdSense rechazó el sitio el 30/12/2026 por "contenido de poco valor": se sacaron los cuadros vacíos y se sumó la sección Guías. Cuando Google apruebe el sitio, usar anuncios automáticos o bloques nuevos debajo del resultado.

@@ -6,6 +6,7 @@
 Se ejecuta al final de tools/pages.py."""
 import json, os, re, html
 from faqs import FAQS
+import ejemplos
 
 SITE = 'https://calculosclaros.com.ar/'
 MAIL = 'econtabledmg@gmail.com'
@@ -41,10 +42,11 @@ def pie(prefix):
 def inject(path, slug, prefix):
     s = open(path, encoding='utf-8').read()
     s = re.sub(r'<!--faq-->.*?<!--/faq-->\n?', '', s, flags=re.S)
+    s = re.sub(r'<!--ej-->.*?<!--/ej-->\n?', '', s, flags=re.S)
     s = re.sub(r'<!--pie-->.*?<!--/pie-->', '', s, flags=re.S)
     s = re.sub(r'<!--ads-->.*?<!--/ads-->', '', s, flags=re.S)
     s = s.replace('</head>', ADS + '</head>', 1)
-    s = s.replace('<footer>', faq_block(slug) + '<footer>', 1)
+    s = s.replace('<footer>', (ejemplos.bloque(slug, prefix) if slug else '') + faq_block(slug) + '<footer>', 1)
     s = re.sub(r'(<footer><div class="wrap">)(.*?)(</div></footer>)', lambda m: m.group(1) + m.group(2) + pie(prefix) + m.group(3), s, count=1, flags=re.S)
     if 'class="pie"' in s and '.pie{' not in s:
         s = s.replace('</head>', '<style>.pie{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.pie a{color:inherit;text-decoration:underline}</style></head>', 1)

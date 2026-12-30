@@ -217,6 +217,103 @@ c='''<p class="lead">Cuando pagás en pesos una compra en el exterior con tarjet
 <h2>Fuentes</h2>
 <p>Resolución General ARCA 5617/2024 y servicio "Devolución de percepciones" de ARCA. Esta guía es informativa y no reemplaza el asesoramiento profesional sobre tu caso.</p>''')
 
+GUIAS['siradig-deducciones-ganancias'] = dict(
+t='SiRADIG: los errores que te hacen perder deducciones y cuándo conviene un contador',
+d='Por qué muchos empleados pagan más Ganancias de lo que deberían, los errores más comunes en el SiRADIG, las fechas del año 2026 y cuándo conviene que lo cargue un contador.',
+pub='2026-12-30', mod='2026-12-30', calc=('ganancias-cuarta-categoria/', 'Mirá tu nivel de retención'),
+c='''<p class="lead">Si sos empleado y te retienen Ganancias, lo que informás en el SiRADIG define cuánto te descuentan. Muchas personas pagan de más porque no cargan gastos que podían deducir, o los cargan mal y después tienen que devolver. En esta guía te contamos dónde están los errores más comunes y cuándo conviene dejarlo en manos de un profesional.</p>
+
+<h2>Qué es el SiRADIG y por qué importa</h2>
+<p>Es el formulario de ARCA donde el empleado le informa a su empleador sus cargas de familia, sus deducciones, otros sueldos si tiene más de un trabajo y algunas percepciones. Con esa información la empresa calcula la retención de cada mes y hace la liquidación anual. Si no cargás nada, la empresa retiene como si no tuvieras ningún gasto que deducir.</p>
+
+<h2>Qué tipo de gastos pueden bajar la retención</h2>
+<p>Entre otros: cargas de familia, medicina prepaga, honorarios médicos, alquiler de la vivienda, intereses de un crédito hipotecario, servicio doméstico, gastos educativos de los hijos, indumentaria de trabajo, seguros de vida y de retiro, donaciones y gastos de sepelio. Cada uno tiene condiciones, comprobantes y límites distintos, que cambian todos los años.</p>
+
+<h2>Los errores que más plata cuestan</h2>
+<ul>
+<li><b>No cargar nada.</b> Es el más común: la retención sale completa aunque tengas gastos deducibles todos los meses.</li>
+<li><b>Cargar un gasto que no corresponde.</b> Si ARCA lo objeta después, la diferencia se paga con intereses.</li>
+<li><b>Comprobantes que no sirven.</b> Facturas a nombre de otra persona, de otro período o de un tipo que no se acepta para esa deducción.</li>
+<li><b>Hijos mal repartidos.</b> Cuando los dos padres trabajan, la forma de cargarlos cambia el resultado de los dos.</li>
+<li><b>Otro empleo sin informar.</b> Si tenés dos sueldos y no lo informás, te retienen de menos y en la liquidación anual aparece un saldo a pagar.</li>
+<li><b>Percepciones olvidadas.</b> Las del dólar tarjeta se pueden computar contra Ganancias, pero solo si se informan a tiempo.</li>
+<li><b>Llegar tarde.</b> Lo que no se carga antes del cierre ya no se recupera por esta vía.</li>
+</ul>
+
+<h2>Las fechas del año 2026</h2>
+<ul>
+<li><b>Sueldo de diciembre:</b> el corte para que impactara fue el 15 de diciembre de 2026, y cada empresa fija el suyo.</li>
+<li><b>Liquidación anual:</b> hay tiempo hasta el 31 de marzo de 2027 para cargar o corregir las deducciones de 2026. La empresa las computa en la liquidación anual, que suele verse en el sueldo de abril.</li>
+<li><b>Percepciones de 2026:</b> se pueden informar desde el 1 de enero de 2027.</li>
+</ul>
+<p>Si no llegaste para diciembre, todavía estás a tiempo de recuperar lo del año.</p>
+
+<h2>Cuándo conviene que lo haga un contador</h2>
+<ul>
+<li>Tenés más de un trabajo, o cambiaste de empleo durante el año.</li>
+<li>Tenés hijos y tu pareja también trabaja.</li>
+<li>Pagás alquiler, prepaga, servicio doméstico o un crédito hipotecario.</li>
+<li>Viajaste y te cobraron el 30% del dólar tarjeta.</li>
+<li>Tenés ingresos además del sueldo, como alquileres, inversiones o un monotributo.</li>
+<li>Nunca cargaste el SiRADIG o no sabés si lo que cargaste está bien.</li>
+</ul>
+<p>En cualquiera de esos casos, revisar el formulario con un profesional suele recuperar más de lo que cuesta, y evita reclamos de ARCA más adelante.</p>
+
+<h2>Fuentes</h2>
+<p>Ley de Impuesto a las Ganancias (t.o. 2019), arts. 30 y 85, y Resolución General AFIP 4003/2017 (régimen de retención para empleados). Fechas informadas para el período fiscal 2026. Esta guía es informativa y no reemplaza el asesoramiento profesional. En Estudio DMG cargamos y revisamos tu SiRADIG por vos.</p>''')
+
+GUIAS['bienes-personales-2026'] = dict(
+t='Bienes Personales 2026: quién paga y qué hay que declarar',
+d='Quién paga Bienes Personales por el período 2026, cuál es el mínimo no imponible, qué bienes están exentos, cómo se valúa todo al 31 de diciembre y quiénes presentan la declaración informativa.',
+pub='2026-12-30', mod='2026-12-30', calc=('bienes-personales/', 'Calculá si pagás y cuánto'),
+c='''<p class="lead">Bienes Personales es un impuesto anual sobre lo que tenés al 31 de diciembre: inmuebles, autos, dinero, inversiones y otros bienes. Lo pagan las personas cuyo patrimonio supera un mínimo que se actualiza cada año. Esta guía repasa qué cambia para el período fiscal 2026.</p>
+
+<h2>La fecha que importa: 31 de diciembre</h2>
+<p>El impuesto mira tu patrimonio en una sola foto: el 31 de diciembre de 2026. No importa cuánto tuviste durante el año, sino lo que tenías ese día. Por eso las decisiones de fin de año, como dónde tenés tus ahorros, cambian el resultado.</p>
+
+<h2>Quién paga</h2>
+<ul>
+<li><b>Residentes en Argentina</b> pagan por sus bienes en el país y en el exterior.</li>
+<li><b>Mínimo no imponible 2026:</b> $512.200.873,06. Si tu patrimonio gravado no lo supera, no pagás.</li>
+<li><b>Casa-habitación:</b> la vivienda donde vivís está exenta hasta $1.792.703.055,71 de valuación.</li>
+<li><b>Alícuotas:</b> sobre lo que supera el mínimo se paga 0,5% hasta $70.113.662,07 y 0,75% sobre el resto.</li>
+</ul>
+
+<h2>Qué bienes no se cuentan</h2>
+<p>Hay bienes exentos que no suman para el mínimo ni pagan, con sus condiciones:</p>
+<ul>
+<li>Cajas de ahorro y plazos fijos en bancos argentinos, en pesos o en dólares.</li>
+<li>Títulos públicos argentinos.</li>
+<li>Algunos fondos comunes de inversión y obligaciones negociables con oferta pública.</li>
+<li>Inmuebles rurales, en ciertos casos.</li>
+</ul>
+<p>Sí se cuentan, entre otros: inmuebles (salvo la exención de la vivienda), autos, dinero en efectivo, cuentas y dólares en el exterior, acciones, CEDEARs, criptomonedas y créditos a cobrar.</p>
+
+<h2>Ejemplo</h2>
+<p>Carlos tiene al 31 de diciembre de 2026 un departamento donde vive, un auto valuado en $25.000.000, dólares en efectivo por $40.000.000 y un plazo fijo de $60.000.000.</p>
+<ul>
+<li>El departamento está dentro de la exención de casa-habitación.</li>
+<li>El plazo fijo está exento.</li>
+<li>Su patrimonio gravado es $65.000.000 (auto y efectivo), muy por debajo del mínimo: no paga.</li>
+</ul>
+<p>Si en lugar del plazo fijo tuviera esos $60.000.000 en efectivo, el patrimonio gravado sería $125.000.000: tampoco llegaría al mínimo, pero conviene seguir la cuenta año a año.</p>
+
+<h2>La declaración informativa</h2>
+<p>Algunos empleados, jubilados y pensionados tienen que presentar una declaración jurada informativa aunque no paguen el impuesto: los que en 2026 tuvieron ingresos brutos de más de $262.223.383,21. Quienes adhirieron al Régimen Especial de Ingreso (REIBP) están dispensados de presentar por los períodos 2024 a 2027.</p>
+
+<h2>Cuándo se presenta</h2>
+<p>La declaración jurada del período 2026 se presenta a mediados de 2027, según el calendario de vencimientos que publica ARCA. Las percepciones del dólar tarjeta que te imputaron a Bienes Personales se descuentan del impuesto a pagar.</p>
+
+<h2>Errores comunes</h2>
+<ul>
+<li><b>Valuar a precio de mercado.</b> Cada bien tiene su regla: los inmuebles, por ejemplo, se valúan con criterios propios del impuesto.</li>
+<li><b>Olvidarse de lo que está afuera.</b> Las cuentas, las billeteras y los bienes en el exterior se declaran.</li>
+<li><b>Seguir inscripto sin necesidad.</b> Si ya no superás el mínimo, se puede pedir la baja, que no borra los períodos anteriores.</li>
+</ul>
+
+<h2>Fuentes</h2>
+<p>Ley 23.966, Título VI, con el texto de la Ley 27.743, y valores informados por ARCA para el período fiscal 2026. Esta guía es informativa y no reemplaza el asesoramiento profesional sobre tu caso.</p>''')
+
 CSS = '''<style>
 :root{--bg:#F4F6FA;--ink:#0B2545;--sky:#1A4BA8;--pink:#FF6B1A;--card:#fff;--line:#DCE3EE;--mute:#5B6B82}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
