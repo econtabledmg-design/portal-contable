@@ -49,7 +49,7 @@ build('aguinaldo',
 
 build('vacaciones',
   conv="{sueldo:'sue',ing:'ing'}",
-  title='Calculadora de vacaciones 2026: días y cuánto cobrás | Estudio DMG',
+  title='Calculadora de vacaciones 2027: cuántos días te tocan y cuánto cobrás | Estudio DMG',
   desc='Calculá cuántos días de vacaciones te corresponden según tu antigüedad y cuánto cobrás (sueldo dividido 25), con las reglas vigentes tras la Ley 27.802.',
   h1='¿Cuántos días de vacaciones te tocan y cuánto cobrás?',
   lead='Días según tu antigüedad, valor de cada día y el plus que se cobra frente a un mes normal.',
@@ -94,7 +94,7 @@ function calc(){
 }''')
 
 build('liquidacion-final-renuncia',
-  title='Calculadora de liquidación final por renuncia 2026 | Estudio DMG',
+  title='Calculadora de liquidación final por renuncia 2027 | Estudio DMG',
   desc='Calculá cuánto cobrás si renunciás a tu trabajo en Argentina: días trabajados, aguinaldo proporcional y vacaciones no gozadas, con las reglas vigentes tras la Ley 27.802.',
   h1='¿Cuánto cobrás si renunciás?',
   lead='Cuando renunciás no hay indemnización, pero sí una liquidación final con todo lo que ya generaste.',
@@ -102,7 +102,7 @@ build('liquidacion-final-renuncia',
   conv="{sueldo:'sue',ing:'ing'}",
   form='''    <div class="two">
       <label>Fecha de ingreso<input type="date" id="ing" value="2022-04-04"></label>
-      <label>Último día de trabajo<input type="date" id="egr" value="2026-12-20"></label>
+      <label>Último día de trabajo<input type="date" id="egr" value="2027-01-15"></label>
     </div>
     <label>Sueldo mensual bruto
       <input id="sue" inputmode="decimal" value="1500000">
@@ -140,7 +140,7 @@ build('liquidacion-final-renuncia',
 }''')
 
 build('horas-extra',
-  title='Calculadora de horas extra 2026: al 50% y al 100% | Estudio DMG',
+  title='Calculadora de horas extra 2027: al 50% y al 100% | Estudio DMG',
   desc='Calculá cuánto cobrás por tus horas extra en Argentina: valor de la hora, recargo del 50% en días comunes y del 100% sábados después de las 13, domingos y feriados.',
   h1='¿Cuánto te pagan las horas extra?',
   lead='Cargá tu sueldo, tu jornada y las horas extra del mes.',
@@ -176,7 +176,7 @@ build('horas-extra',
 }''')
 
 build('iva', nota='Resultado orientativo.',
-  title='Calculadora de IVA Argentina 2026: agregar o quitar IVA | Estudio DMG',
+  title='Calculadora de IVA Argentina 2027: agregar o quitar IVA | Estudio DMG',
   desc='Sumá o sacá el IVA de un precio en segundos: 21%, 10,5%, 27% y otras alícuotas vigentes en Argentina. Neto, IVA y total.',
   h1='Agregar o quitar IVA a un precio',
   lead='Elegí si el monto ya tiene IVA o no, y la alícuota.',
@@ -205,7 +205,7 @@ build('iva', nota='Resultado orientativo.',
 }''')
 
 build('interes-compuesto', nota='Simulación orientativa. No es una recomendación de inversión.',
-  title='Calculadora de interés compuesto en pesos 2026 | Estudio DMG',
+  title='Calculadora de interés compuesto en pesos 2027 | Estudio DMG',
   desc='Calculá cuánto crece tu ahorro con interés compuesto: capital inicial, aporte mensual, tasa anual y plazo. Con ajuste opcional por inflación.',
   h1='¿Cuánto crece tu ahorro?',
   lead='Interés compuesto con aportes mensuales. Sumá la inflación esperada para ver el valor real.',

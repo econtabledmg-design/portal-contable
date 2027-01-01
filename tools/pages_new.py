@@ -13,11 +13,11 @@ function ganMensual(S,sac,cony,hijos){const T=D.ganancias.anual,d=T.deducciones,
 
 # ---------------------------------------------------------------- Sueldo neto
 build('sueldo-neto', nota='Resultado orientativo. Tu recibo puede tener otros conceptos (horas extra, adicionales, embargos, cuota sindical distinta).',
-  title='Calculadora de sueldo neto 2026: de bruto a neto con aportes y Ganancias | Estudio DMG',
-  desc='Calculá tu sueldo neto (de bolsillo) a partir del bruto en 2026: jubilación, PAMI, obra social, cuota sindical y la retención estimada de Ganancias, con el tope de aportes vigente.',
+  title='Calculadora de sueldo neto 2027: de bruto a neto con aportes y Ganancias | Estudio DMG',
+  desc='Calculá tu sueldo neto (de bolsillo) a partir del bruto en enero 2027: jubilación, PAMI, obra social, cuota sindical y la retención estimada de Ganancias, con el tope de aportes vigente.',
   h1='¿Cuánto cobrás de bolsillo?',
   lead='Pasá tu sueldo bruto a neto con los descuentos de ley, el tope de aportes vigente y una estimación de Ganancias.',
-  law='Ley 24.241 (aportes) · Res. ANSES 327/2026 (tope) · Ley de Ganancias',
+  law='Ley 24.241 (aportes) · Res. ANSES 347/2026 (tope de enero 2027) · Ley de Ganancias',
   form='''    <label>Sueldo bruto mensual
       <input id="sue" inputmode="decimal" value="1500000">
       <small>Lo remunerativo del recibo, antes de descuentos.</small>
@@ -57,11 +57,11 @@ build('sueldo-neto', nota='Resultado orientativo. Tu recibo puede tener otros co
 
 # ---------------------------------------------------------------- Costo laboral
 build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende de tu aseguradora y actividad, y el convenio puede sumar otras contribuciones.',
-  title='Calculadora de costo laboral 2026: cuánto cuesta un empleado | Estudio DMG',
-  desc='Calculá cuánto le cuesta al empleador un trabajador en 2026: sueldo, contribuciones patronales (18% o 20,4%, o 5% con el RIFL de la Ley 27.802), obra social, ART y aguinaldo.',
+  title='Calculadora de costo laboral 2027: cuánto cuesta un empleado | Estudio DMG',
+  desc='Calculá cuánto le cuesta al empleador un trabajador en 2027: sueldo, contribuciones patronales (18% o 20,4%, o 5% con el RIFL de la Ley 27.802), obra social, ART y aguinaldo.',
   h1='¿Cuánto cuesta un empleado?',
   lead='El costo real para el empleador: sueldo bruto más contribuciones patronales, obra social, ART y la parte proporcional del aguinaldo.',
-  law='Ley 27.541 art. 19 · Ley 27.802 (RIFL y FAL) · Res. ANSES 327/2026',
+  law='Ley 27.541 art. 19 · Ley 27.802 (RIFL y FAL) · Res. ANSES 347/2026',
   form='''    <label>Sueldo bruto mensual del empleado<input id="sue" inputmode="decimal" value="1500000"></label>
     <label>Tipo de empleador<select id="tip"><option value="p">Pyme (18%)</option><option value="g">Grande de comercio o servicios (20,4%)</option></select></label>
     <label class="chk"><input type="checkbox" id="rifl"> Es un empleado nuevo dado de alta en el Régimen de Incentivo a la Formalización Laboral (RIFL)</label>
@@ -98,10 +98,10 @@ build('costo-laboral', nota='Resultado orientativo. La alícuota de ART depende 
 
 # ---------------------------------------------------------------- Empleada doméstica
 build('empleada-domestica', conv='', nota='Son los sueldos mínimos de la escala oficial. Se puede pagar más. No incluye bonos no remunerativos que fije la Comisión ni los aportes que paga el empleador.',
-  title='Calculadora de sueldo de empleada doméstica diciembre 2026: hora y mes | Estudio DMG',
-  desc='Calculá cuánto pagarle a una empleada doméstica en diciembre 2026: valor por hora y mensual de cada categoría, con o sin retiro, antigüedad y zona desfavorable.',
+  title='Calculadora de sueldo de empleada doméstica enero 2027: hora y mes | Estudio DMG',
+  desc='Calculá cuánto pagarle a una empleada doméstica en enero 2027: valor por hora y mensual de cada categoría, con o sin retiro, antigüedad y zona desfavorable, con la última escala oficial.',
   h1='¿Cuánto pagarle a una empleada doméstica?',
-  lead='Con la escala oficial del personal de casas particulares vigente en diciembre de 2026.',
+  lead='Con la última escala oficial del personal de casas particulares (diciembre de 2026). Para enero de 2027 todavía no hay un aumento nuevo publicado.',
   law='Ley 26.844 · escala de la Comisión Nacional de Trabajo en Casas Particulares',
   form='''    <label>Categoría<select id="cat"></select></label>
     <label>Modalidad<select id="ret"><option value="c">Con retiro (vuelve a su casa)</option><option value="s">Sin retiro (vive en la casa)</option></select></label>
@@ -139,7 +139,7 @@ function calc(){
 
 # ---------------------------------------------------------------- Sueldo por convenio
 build('sueldo-por-convenio', conv='', nota='Escalas cargadas por Estudio DMG a partir de fuentes públicas. Si tu recibo tiene otros ítems (horas extra, guardias, zona, premios), cargalos en "Otros conceptos" para acercarte al sueldo real.',
-  title='Calculadora de sueldo por convenio 2026: Comercio, UOM, Sanidad, UOCRA y más | Estudio DMG',
+  title='Calculadora de sueldo por convenio 2027: Comercio, UOM, Sanidad, UOCRA y más | Estudio DMG',
   desc='Calculá cuánto cobra un empleado de comercio, metalúrgico, de sanidad, de la construcción o telefónico según su categoría y antigüedad, con la escala vigente y el sueldo neto estimado.',
   h1='¿Cuánto cobrás según tu convenio?',
   lead='Elegí tu convenio y tu categoría y te mostramos el sueldo bruto de la escala, los adicionales y el neto estimado.',
@@ -224,7 +224,7 @@ build('bienes-personales', conv='', nota=NOTA_IMP,
 
 # ---------------------------------------------------------------- Monotributo o Responsable Inscripto
 build('monotributo-o-responsable-inscripto', conv='', nota='Comparación simplificada para orientarte. No incluye Ingresos Brutos (se paga en los dos regímenes), percepciones ni casos especiales. Antes de cambiar de régimen, consultalo.',
-  title='¿Monotributo o Responsable Inscripto? Calculadora para comparar 2026 | Estudio DMG',
+  title='¿Monotributo o Responsable Inscripto? Calculadora para comparar 2027 | Estudio DMG',
   desc='Compará cuánto pagarías por año como monotributista y como Responsable Inscripto (IVA, Ganancias y autónomos) con tus ingresos y gastos, con los valores vigentes de ARCA.',
   h1='¿Te conviene el monotributo o ser Responsable Inscripto?',
   lead='Una comparación anual aproximada con tus números, para saber cuál te conviene antes de hablar con un profesional.',
@@ -269,8 +269,8 @@ build('monotributo-o-responsable-inscripto', conv='', nota='Comparación simplif
 
 # ---------------------------------------------------------------- Autónomos
 build('autonomos', conv='', nota=NOTA_IMP,
-  title='Calculadora de aportes de autónomos diciembre 2026: cuánto pagás por categoría | Estudio DMG',
-  desc='Calculá cuánto pagás de aportes como trabajador autónomo desde diciembre 2026 según tu actividad y categoría (I a V), con los valores vigentes de ARCA.',
+  title='Calculadora de aportes de autónomos 2027: cuánto pagás por categoría | Estudio DMG',
+  desc='Calculá cuánto pagás de aportes como trabajador autónomo según tu actividad y categoría (I a V), con los valores vigentes de ARCA, que cambian cada mes desde el día 15.',
   h1='¿Cuánto pagás de autónomos?',
   lead='Los aportes mensuales vigentes según tu actividad, actualizados por ARCA todos los meses.',
   law='Ley 24.241 · valores ARCA desde el 15/12/2026',
@@ -333,7 +333,7 @@ function calc(){
 
 # ---------------------------------------------------------------- Impuesto al cheque
 build('impuesto-al-cheque', conv='', nota=NOTA_IMP,
-  title='Calculadora del impuesto al cheque 2026 (débitos y créditos bancarios) | Estudio DMG',
+  title='Calculadora del impuesto al cheque 2027 (débitos y créditos bancarios) | Estudio DMG',
   desc='Calculá cuánto pagás de impuesto a los débitos y créditos bancarios (0,6% + 0,6%) y cuánto podés descontar de Ganancias: 33% en general o 100% si sos micro o pequeña empresa.',
   h1='¿Cuánto te cobran de impuesto al cheque?',
   lead='El impuesto a los débitos y créditos en cuentas bancarias, y la parte que podés recuperar en Ganancias.',

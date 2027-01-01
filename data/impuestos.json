@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30",
+ "actualizado": "2027-01-01",
  "nota": "Valores tomados de fuentes oficiales (ARCA, INDEC). Los mantiene el agente impositivo de Estudio DMG.",
  "ganancias": {
   "norma": "Ley de Impuesto a las Ganancias (t.o. 2019) arts. 30 y 94, actualizados por IPC (Ley 27.743) · RG ARCA 4003",
@@ -438,20 +438,20 @@
   ]
  },
  "iibb_arba": {
-  "norma": "Ley 15.558 (Ley Impositiva 2026 de la provincia de Buenos Aires), arts. 20 y siguientes; régimen simplificado: art. 227 duodecies del Código Fiscal (incorporado por art. 101 de la Ley 15.558)",
-  "vigencia": "Período fiscal 2026. Cuotas del régimen simplificado desde agosto 2026.",
-  "fuente": "https://normas.gba.gob.ar/documentos/Bd5moXfD.html",
+  "norma": "Ley 15.762 (Ley Impositiva 2027 de la provincia de Buenos Aires, publicada el 30/12/2026), art. 20; régimen simplificado: art. 227 duodecies del Código Fiscal (incorporado por art. 101 de la Ley 15.558)",
+  "vigencia": "Período fiscal 2027 (tramos y alícuotas de la Ley 15.762). Cuotas del régimen simplificado desde agosto 2026.",
+  "fuente": "https://normas.gba.gob.ar/ar-b/ley/2026/15762/644327",
   "fuente_simplificado": "https://www.iprofesional.com/impuestos/461356-monotributo-unificado-buenos-aires-cuanto-pagas-con-los-nuevos-importes-de-arba",
   "tramos_hasta": [
-   1834326000,
-   1222884000,
-   917163000,
-   163364760,
-   47034000,
-   31356000,
-   15286053
+   2503000000,
+   1602000000,
+   1202000000,
+   214000000,
+   62000000,
+   41000000,
+   20000000
   ],
-  "nota_tramos": "Alícuota general si los ingresos del año anterior (todas las jurisdicciones) superan $1.834.326.000; si no, la del tramo más bajo que corresponda.",
+  "nota_tramos": "Alícuota general si los ingresos del año anterior (todas las jurisdicciones) superan $2.503.000.000; si no, la del tramo más bajo que corresponda. Las alícuotas de las 12 actividades se verificaron contra el art. 20 de la Ley 15.762 (iguales a 2026).",
   "actividades": [
    {
     "n": "Comercio minorista (ropa, accesorios y similares)",
@@ -653,11 +653,11 @@
   }
  },
  "seguridad_social": {
-  "norma": "Ley 24.241 art. 9 · Res. ANSES 327/2026 (movilidad diciembre 2026)",
-  "vigencia": "2026-12",
-  "fuente": "https://web.cpcecba.org.ar/contribuciones-patronales-limites-de-remuneracion-imponible-para-diciembre-2026/",
-  "base_min": 152838.61,
-  "base_max": 4967183.95,
+  "norma": "Ley 24.241 art. 9 · Res. ANSES 347/2026 (movilidad enero 2027: 1,52%)",
+  "vigencia": "2027-01",
+  "fuente": "https://blogdelcontador.com.ar/bases-imponibles-asignaciones-familiares-enero-2027-topes-montos/",
+  "base_min": 155161.76,
+  "base_max": 5042685.15,
   "aportes": {
    "jubilacion": 11,
    "pami": 3,

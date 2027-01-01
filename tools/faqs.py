@@ -28,6 +28,8 @@ FAQS = {
  ('¿Cómo se calcula el pago de las vacaciones?', 'Se divide el sueldo mensual por 25 y se multiplica por los días de vacaciones. Por eso cobrás un poco más que en un mes normal.'),
  ('¿Qué pasa si trabajé poco tiempo en el año?', 'Si trabajaste menos de la mitad de los días hábiles del año, te corresponde un día de vacaciones cada 20 días trabajados.'),
  ('¿Cuándo me las tienen que pagar?', 'Antes de empezar las vacaciones. Las no gozadas se pagan al terminar la relación laboral.'),
+ ('¿Entre qué fechas me tienen que dar las vacaciones?', 'Entre el 1 de octubre y el 30 de abril del año siguiente, salvo que acuerdes otras fechas con tu empleador. La fecha de inicio te la tienen que avisar por escrito con al menos 30 días de anticipación (art. 154 de la LCT, según la Ley 27.802).'),
+ ('¿Puedo dividir las vacaciones en partes?', 'Sí, si lo acordás con tu empleador, siempre que cada parte sea de 7 días o más. Además, al menos una vez cada tres años te tienen que tocar en verano.'),
 ],
 'horas-extra': [
  ('¿Cuánto se paga una hora extra?', 'Con un recargo del 50% los días hábiles y los sábados hasta las 13, y del 100% los sábados después de las 13, domingos y feriados.'),
@@ -37,7 +39,7 @@ FAQS = {
 ],
 'sueldo-neto': [
  ('¿Cuánto me descuentan del sueldo bruto?', 'En general 17%: 11% de jubilación, 3% de PAMI y 3% de obra social. Además puede haber cuota sindical y retención de Ganancias.'),
- ('¿Qué es el tope de aportes?', 'Es un sueldo máximo sobre el que se calculan los aportes. ANSES lo actualiza todos los meses; lo que supere el tope no paga jubilación, PAMI ni obra social.'),
+ ('¿Qué es el tope de aportes?', 'Es un sueldo máximo sobre el que se calculan los aportes. ANSES lo actualiza todos los meses con la movilidad; lo que supere el tope no paga jubilación, PAMI ni obra social.'),
  ('¿Desde qué sueldo se paga Ganancias?', 'Depende de tus deducciones (cónyuge, hijos, alquiler, etc.). La calculadora lo estima con las tablas vigentes de ARCA.'),
  ('¿Las sumas no remunerativas tienen descuentos?', 'No pagan jubilación, pero según el convenio pueden pagar obra social o cuota sindical.'),
 ],
@@ -53,6 +55,7 @@ FAQS = {
  ('¿Tiene aguinaldo y vacaciones?', 'Sí. El personal de casas particulares registrado tiene aguinaldo, vacaciones pagas, licencias e indemnización como cualquier trabajador (Ley 26.844).'),
  ('¿Cómo se paga la antigüedad?', 'Un 1% más del sueldo por cada año trabajado con el mismo empleador.'),
  ('¿Lo que le pago se deduce de Ganancias?', 'Sí. Si pagás Ganancias, podés deducir el sueldo y los aportes de la trabajadora registrada, hasta un tope anual.'),
+ ('¿Cuándo aumenta el sueldo de la empleada doméstica?', 'Cuando la Comisión Nacional de Trabajo en Casas Particulares publica una resolución con la escala nueva. Mientras no haya una nueva, se paga con la última escala vigente.'),
 ],
 'costo-laboral': [
  ('¿Cuánto le cuesta un empleado al empleador?', 'Además del sueldo, el empleador paga contribuciones a la seguridad social (18% o 20,4%), 6% de obra social, la ART y la parte proporcional del aguinaldo. En total suele ser entre 30% y 40% más que el sueldo bruto.'),
@@ -69,10 +72,11 @@ FAQS = {
 ],
 'monotributo': [
  ('¿Cómo sé qué categoría de monotributo me corresponde?', 'Se toma la más alta que te marque cualquiera de los parámetros: ingresos de los últimos 12 meses, superficie del local, energía consumida, alquileres y, si vendés, el precio unitario máximo.'),
- ('¿Cuándo hay que recategorizarse?', 'Dos veces por año, en enero y en julio, con los ingresos de los últimos 12 meses.'),
+ ('¿Cuándo hay que recategorizarse?', 'Dos veces por año, con los ingresos de los últimos 12 meses: la de enero se hace hasta el 5 de febrero y la de julio, hasta el 5 de agosto. La cuota nueva se paga desde febrero y desde agosto.'),
  ('¿Qué incluye la cuota del monotributo?', 'El impuesto integrado, el aporte jubilatorio (SIPA) y la obra social. Si trabajás en relación de dependencia o sos jubilado, puede que no pagues los aportes.'),
  ('¿Qué pasa si supero la categoría K?', 'Quedás excluido del monotributo y tenés que pasar al régimen general como Responsable Inscripto.'),
  ('¿El monotributo incluye Ingresos Brutos?', 'Depende de la provincia. En Buenos Aires existe el Monotributo Unificado, que suma una cuota fija de Ingresos Brutos.'),
+ ('¿Qué pasa si no me recategorizo?', 'Si tus ingresos te llevan a una categoría más alta y no lo informás, ARCA puede recategorizarte de oficio y cobrarte la diferencia con intereses y multa. Si te corresponde bajar y no lo hacés, seguís pagando la cuota más cara.'),
 ],
 'iva': [
  ('¿Cuál es la alícuota general del IVA?', '21%. También existen la reducida del 10,5% (por ejemplo, algunos alimentos y la construcción de viviendas) y la del 27% para algunos servicios a empresas como luz, gas y teléfono.'),
@@ -91,6 +95,7 @@ FAQS = {
  ('¿Qué alícuota de Ingresos Brutos me corresponde?', 'Depende de tu código de actividad y de lo que facturaste el año anterior: la Ley Impositiva fija alícuotas más bajas para quienes facturan menos.'),
  ('¿Puedo restar las retenciones y percepciones?', 'Sí. Lo que te retuvieron bancos y clientes se descuenta del impuesto del mes. Si sobra, queda saldo a favor.'),
  ('¿Cuándo se actualizan las cuotas del régimen simplificado?', 'ARBA las actualiza junto con el monotributo, en febrero y en agosto.'),
+ ('¿Qué cambia en Ingresos Brutos en 2027?', 'La Ley Impositiva 2027 (Ley 15.762) mantiene las alícuotas de las actividades más comunes y sube los montos de facturación de cada tramo, así que más contribuyentes pueden quedar en un tramo con alícuota reducida.'),
 ],
 'bienes-personales': [
  ('¿Desde qué monto se paga Bienes Personales en 2026?', 'Cuando tus bienes gravados al 31 de diciembre superan el mínimo no imponible que publica ARCA. La casa donde vivís está exenta hasta un monto alto.'),

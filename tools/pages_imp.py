@@ -96,8 +96,8 @@ build('ganancias-cuarta-categoria', conv='', nota=NOTA_IMP,
 
 # ---------------------------------------------------------------- Monotributo
 build('monotributo', conv='', nota=NOTA_IMP,
-  title='Calculadora de monotributo 2026: qué categoría te corresponde y cuánto pagás | Estudio DMG',
-  desc='Averiguá tu categoría de monotributo (A a K) según tus ingresos, superficie, energía y alquileres, y cuánto pagás por mes con los valores vigentes de ARCA.',
+  title='Calculadora de monotributo 2027: recategorización, categoría y cuánto pagás | Estudio DMG',
+  desc='Recategorización de monotributo de enero 2027: averiguá tu categoría (A a K) según tus ingresos de los últimos 12 meses, superficie, energía y alquileres, y cuánto pagás por mes con la tabla vigente de ARCA.',
   h1='¿Qué categoría de monotributo te toca?',
   lead='Cargá tus números de los últimos 12 meses y te decimos la categoría y la cuota mensual, con la tabla vigente de ARCA.',
   law='Ley 24.977 · categorías ARCA vigentes',
@@ -159,7 +159,7 @@ function calc(){
 
 # ---------------------------------------------------------------- Alquileres
 build('actualizacion-alquiler', conv='', nota='Resultado orientativo. Revisá qué dice tu contrato sobre el índice y los meses que se toman.',
-  title='Calculadora de actualización de alquiler por IPC 2026 (INDEC) | Estudio DMG',
+  title='Calculadora de actualización de alquiler por IPC 2027 (INDEC) | Estudio DMG',
   desc='Calculá el aumento de tu alquiler por inflación (IPC del INDEC): elegí los meses del período y obtené el nuevo valor. Datos oficiales mes a mes, actualizados.',
   h1='¿Cuánto aumenta tu alquiler por IPC?',
   lead='Actualizá el valor del alquiler con la inflación oficial del INDEC para los meses que fija tu contrato.',
@@ -204,11 +204,11 @@ function calc(){
 
 # ---------------------------------------------------------------- Ingresos Brutos ARBA
 build('ingresos-brutos-arba', conv='', nota=NOTA_IMP,
-  title='Calculadora de Ingresos Brutos ARBA 2026: cuánto pagás por mes | Estudio DMG',
-  desc='Calculá cuánto pagás de Ingresos Brutos en la provincia de Buenos Aires en 2026: cuota fija si sos monotributista o alícuota por actividad y tramo de facturación (Ley 15.558).',
+  title='Calculadora de Ingresos Brutos ARBA 2027: cuánto pagás por mes | Estudio DMG',
+  desc='Calculá cuánto pagás de Ingresos Brutos en la provincia de Buenos Aires en 2027: cuota fija si sos monotributista o alícuota por actividad y tramo de facturación (Ley Impositiva 2027, Ley 15.762).',
   h1='¿Cuánto pagás de Ingresos Brutos en ARBA?',
   lead='Para la provincia de Buenos Aires. Si sos monotributista te mostramos la cuota fija; si estás en el régimen general, la alícuota según tu actividad y lo que facturaste el año pasado.',
-  law='Ley 15.558 (Impositiva 2026) · Código Fiscal art. 227 duodecies',
+  law='Ley 15.762 (Impositiva 2027) · Código Fiscal art. 227 duodecies',
   form='''    <label>¿Cómo estás inscripto?<select id="reg"><option value="s">Monotributista (Ingresos Brutos Simplificado)</option><option value="g">Régimen general (Responsable Inscripto, sociedades)</option></select></label>
     <div id="bs">
       <label>Actividad<select id="sact"><option value="servicios">Servicios (locaciones y prestaciones)</option><option value="venta">Venta de cosas muebles</option></select></label>
@@ -233,7 +233,7 @@ build('ingresos-brutos-arba', conv='', nota=NOTA_IMP,
   rules=[
     ('Monotributistas', 'Pagan una cuota fija mensual según la categoría de monotributo, junto con la cuota de ARCA (Monotributo Unificado). No presentan declaraciones juradas.'),
     ('Régimen general', 'Se paga un porcentaje (alícuota) sobre lo facturado en el mes. La alícuota depende del código de actividad (NAIIB-18).'),
-    ('Tramos por facturación', 'La Ley 15.558 fija siete tramos con alícuotas reducidas según los ingresos del año anterior. Si superás $1.834.326.000 se aplica la alícuota general.'),
+    ('Tramos por facturación', 'La Ley Impositiva 2027 (Ley 15.762, art. 20) fija siete tramos con alícuotas reducidas según los ingresos del año anterior. Si superás $2.503.000.000 se aplica la alícuota general.'),
     ('Retenciones y percepciones', 'Lo que te retuvieron bancos y clientes se descuenta del impuesto del mes. Si sobra, queda saldo a favor.'),
     ('Si empezaste este año', 'El tramo se mide con lo facturado en los dos primeros meses de actividad.'),
   ],
@@ -272,7 +272,7 @@ function calc(){
    +row('Impuesto del mes',pf(imp),`${fmt(mes)} × ${pc(al)}.`);
   if(ret)r+=row('Menos retenciones y percepciones',pf(ret),'')+row(saldo>=0?'A pagar':'Saldo a favor',pf(Math.abs(saldo)),saldo<0?'Se usa en los meses siguientes o se puede pedir que te bajen la alícuota de recaudación.':'');
   if(t>0&&A.alic[0]>al)r+=row('Ahorro por el tramo',pf(mes*(A.alic[0]-al)/100),'Lo que pagarías de más con la alícuota general.');
-  r+=row('Fuente','Ley 15.558 · 2026',`Alícuotas del Título II. <a href="${I.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver ley</a>.`);
+  r+=row('Fuente','Ley 15.762 · 2027',`Alícuotas del Título II. <a href="${I.fuente}" target="_blank" rel="noopener" style="color:inherit">Ver ley</a>.`);
   rows.innerHTML=r;
   msg.innerHTML='<div class="warn">Si tu actividad no está en la lista o tenés varias, la alícuota puede ser otra: revisá tu código de actividad en ARBA.</div>';
   last=`Ingresos Brutos ARBA\\n${A.n}\\nAlícuota ${pc(al)}\\nA pagar: ${pf(Math.max(saldo,0))}\\nResultado orientativo.`;

@@ -14,7 +14,7 @@ const btnAse=(t,b)=>`<div class="topes"><h3>${t}</h3><p>${b}</p><button type="bu
 
 # ---------------------------------------------------------------- Plazo fijo UVA
 build('plazo-fijo-uva', conv='', scripts=FIN_S, nota=NOTA_INV,
-  title='Simulador de plazo fijo UVA 2026: tradicional y precancelable, a 90 días | Estudio DMG',
+  title='Simulador de plazo fijo UVA 2027: tradicional y precancelable, a 90 días | Estudio DMG',
   desc='Simulá un plazo fijo UVA a 90 días o precancelable con las tasas de cada banco informadas al BCRA y la inflación que esperás, y comparalo con el plazo fijo tradicional.',
   h1='¿Conviene un plazo fijo UVA?',
   lead='Te ajusta por inflación (UVA) y además paga una tasa fija. Simulalo con las tasas de los bancos y comparalo con el plazo fijo común.',
@@ -114,7 +114,7 @@ function calc(){
 
 # ---------------------------------------------------------------- Comparador
 build('donde-invertir-pesos', conv='', scripts=FIN_S, nota=NOTA_INV,
-  title='¿Dónde rinde más tu plata? Comparador de plazo fijo, UVA, FCI y billeteras 2026 | Estudio DMG',
+  title='¿Dónde rinde más tu plata? Comparador de plazo fijo, UVA, FCI y billeteras 2027 | Estudio DMG',
   desc='Compará cuánto ganás con un plazo fijo, un plazo fijo UVA, un fondo money market o billeteras como Mercado Pago, Ualá, Naranja X y Personal Pay, con tasas de hoy y contra la inflación.',
   h1='¿Dónde rinde más tu plata?',
   lead='Cargá cuánto querés invertir y por cuánto tiempo. Te comparamos las opciones en pesos con las tasas de hoy y te decimos cuáles le ganan a la inflación.',

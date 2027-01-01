@@ -7,7 +7,7 @@ build('alicuotas-ingresos-brutos', conv='',
   desc='Buscá tu actividad por nombre o código y mirá qué alícuota de Ingresos Brutos te corresponde en la Provincia de Buenos Aires (ARBA) y en CABA (AGIP), con su ley y el tramo según lo que facturaste el año anterior.',
   h1='¿Qué alícuota de Ingresos Brutos te corresponde?',
   lead='Buscá tu actividad por nombre o por código y te mostramos la alícuota en la Provincia de Buenos Aires y en la Ciudad, con la ley de donde sale.',
-  law='Ley 15.558 (PBA) · Ley 6927 y Ley 6948 (CABA)',
+  law='Ley 15.558 y Ley 15.762 (PBA) · Ley 6927, Ley 6948 y Ley 7020 (CABA)',
   form='''    <style>#tot{font-size:clamp(26px,5vw,40px)}</style>
     <div class="two">
       <label>Año
@@ -33,7 +33,7 @@ build('alicuotas-ingresos-brutos', conv='',
   totlabel='Alícuota de Ingresos Brutos',
   rulesh='Cómo funciona el buscador',
   rules=[
-    ('De dónde salen las alícuotas', 'Provincia de Buenos Aires: artículo 20 de la Ley Impositiva 2026 (Ley 15.558). Ciudad de Buenos Aires: Ley Impositiva 2026 (Ley 6927), con los montos que cambió la Ley 6948 desde junio de 2026.'),
+    ('De dónde salen las alícuotas', 'Provincia de Buenos Aires: artículo 20 de la Ley Impositiva 2026 (Ley 15.558) y de la Ley Impositiva 2027 (Ley 15.762, publicada el 30/12/2026). Ciudad de Buenos Aires: Ley Impositiva 2026 (Ley 6927), con los montos que cambió la Ley 6948 desde junio de 2026.'),
     ('Tramos por facturación', 'En las dos jurisdicciones la alícuota baja si facturaste menos el año anterior. Se cuentan todos tus ingresos, de todas las actividades y lugares. Si empezaste este año, se mira lo facturado en los primeros meses.'),
     ('Monotributistas', 'Si sos monotributista, en general pagás Ingresos Brutos con una cuota fija mensual junto con el monotributo, y no con estas alícuotas.'),
     ('Exenciones', 'Algunas actividades pueden estar exentas, por ejemplo profesiones universitarias en la Ciudad. Cada exención tiene requisitos: el buscador te avisa cuando puede aplicar.'),
@@ -91,11 +91,11 @@ function calc(){
   const pb=j!=='caba',cb=j!=='pba';let r='',big=[],txt=[`Alícuotas de Ingresos Brutos ${y}`,`Actividad: ${a.c} · ${a.n}`];
   r+=row('Actividad',a.c,a.n+(EX?` (incluye tu código ${EX}).`:'.'));
   if(pb){const p=pbaAl(a,ant,y),o=pbaAl(a,ant,oy);big.push((cb?'PBA ':'')+p.txt);
-    r+=row('Provincia de Buenos Aires',p.txt,p.tr+` <br>Ley 15.558, art. 20${y==='2027'?' (para 2027, mismas alícuotas con los tramos nuevos)':''}.`);
-    if(y==='2027')r+=row('2027 en la Provincia','A confirmar',D.pba.n2027);
+    r+=row('Provincia de Buenos Aires',p.txt,p.tr+` <br>${y==='2027'?'Ley 15.762 (Impositiva 2027), art. 20':'Ley 15.558, art. 20'}.`);
+    if(y==='2027')r+=row('2027 en la Provincia','Ley 15.762',D.pba.n2027);
     if(cmp&&o.txt!==p.txt)r+=row(`Provincia en ${oy}`,o.txt,o.tr);else if(cmp)r+=row(`Provincia en ${oy}`,o.txt,'Sin cambios para este caso.');
     if(a.p[0]>0&&a.p.slice(1).every(x=>x===0))r+=row('Alícuota 0% en los tramos',pc(0),'La ley fija 0% hasta el tramo 1 para esta actividad. Esas alícuotas reducidas pueden tener requisitos: revisalos antes de aplicarlas.');
-    txt.push(`PBA: ${p.txt} (Ley 15.558, art. 20)`)}
+    txt.push(`PBA: ${p.txt} (${y==='2027'?'Ley 15.762':'Ley 15.558'}, art. 20)`)}
   if(cb){const c=cabaAl(a,ant,y),o=cabaAl(a,ant,oy);
     if(c){big.push((pb?'CABA ':'')+c.txt);r+=row('Ciudad de Buenos Aires',c.txt,c.tr+` <br>Ley Impositiva ${y==='2027'?'2027 (Ley 7020)':'2026 (Ley 6927, montos según Ley 6948)'}, ${c.art}.`);
       if(cmp&&o)r+=row(`Ciudad en ${oy}`,o.txt,o.txt===c.txt?'Sin cambios para este caso.':o.tr);
