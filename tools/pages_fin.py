@@ -43,7 +43,7 @@ def prest_form(monto, plazo, tasa):
 
 
 build('prestamos-personales', conv='', scripts=FIN_S, nota=NOTA_FIN,
-  title='Simulador de préstamos personales 2026: tasas de todos los bancos | Estudio DMG',
+  title='Simulador de préstamos personales 2027: tasas de todos los bancos | Estudio DMG',
   desc='Compará préstamos personales de todos los bancos de Argentina con las tasas oficiales del BCRA: cuota, TEA y costo financiero total (CFT) según monto y plazo. Se actualiza todos los días.',
   h1='¿Cuánto pagás por un préstamo personal?',
   lead='Elegí cualquier banco y compará la cuota y el costo total de todos, con las tasas que informan al Banco Central.',
@@ -55,7 +55,7 @@ build('prestamos-personales', conv='', scripts=FIN_S, nota=NOTA_FIN,
   js=prestamo_js('prestamos-personales.json'))
 
 build('prestamos-prendarios', conv='', scripts=FIN_S, nota=NOTA_FIN,
-  title='Simulador de préstamos prendarios para autos 2026: todos los bancos | Estudio DMG',
+  title='Simulador de préstamos prendarios para autos 2027: todos los bancos | Estudio DMG',
   desc='Simulá un préstamo prendario para comprar un auto con las tasas de todos los bancos de Argentina informadas al BCRA, en pesos o UVA: cuota, TEA y CFT. Actualizado todos los días.',
   h1='¿Cuánto pagás por un crédito prendario?',
   lead='Créditos para comprar un vehículo, en pesos o en UVA, con las tasas oficiales de cada banco.',
@@ -67,7 +67,7 @@ build('prestamos-prendarios', conv='', scripts=FIN_S, nota=NOTA_FIN,
   js=prestamo_js('prestamos-prendarios.json'))
 
 build('credito-hipotecario-uva', conv='', scripts=FIN_S, nota=NOTA_FIN,
-  title='Simulador de crédito hipotecario UVA 2026: todos los bancos | Estudio DMG',
+  title='Simulador de crédito hipotecario UVA 2027: todos los bancos | Estudio DMG',
   desc='Calculá la cuota inicial de un crédito hipotecario UVA con el valor UVA del día y las tasas de todos los bancos informadas al BCRA. Ingreso necesario y comparación entre bancos.',
   h1='¿Cuánto pagás por un crédito hipotecario UVA?',
   lead='Cuota inicial en pesos y en UVAs, con el valor UVA del día y las tasas de cada banco.',
@@ -107,7 +107,7 @@ function calc(){
   calc()})();""".replace('CARGA', CARGA).replace('SIN', SIN))
 
 build('plazo-fijo', conv='', scripts=FIN_S, nota=NOTA_FIN,
-  title='Calculadora de plazo fijo 2026: tasas de todos los bancos | Estudio DMG',
+  title='Calculadora de plazo fijo 2027: tasas de todos los bancos | Estudio DMG',
   desc='Calculá cuánto gana tu plazo fijo con las tasas de todos los bancos de Argentina informadas al BCRA. Interés, TNA y TEA según monto y días. Se actualiza todos los días.',
   h1='¿Cuánto gana tu plazo fijo?',
   lead='Elegí cualquier banco o cargá tu tasa, el monto y los días.',
@@ -146,7 +146,7 @@ function calc(){
 # ---------------------------------------------------------------- Fondos comunes de inversión
 build('fondos-comunes-de-inversion', conv='', scripts=FIN_S,
   nota='Resultado orientativo: usa el rendimiento reciente de cada fondo, que puede cambiar. Los fondos comunes no tienen rendimiento garantizado. No es una recomendación de inversión.',
-  title='Calculadora de fondos comunes de inversión (FCI) 2026: cuánto rinde cada uno | Estudio DMG',
+  title='Calculadora de fondos comunes de inversión (FCI) 2027: cuánto rinde cada uno | Estudio DMG',
   desc='Compará cuánto rinden los fondos comunes de inversión en pesos (money market y renta fija) de Argentina y cuánto ganarías con tu plata, frente al mejor plazo fijo. Datos diarios de CAFCI.',
   h1='¿Cuánto rinde tu plata en un fondo común?',
   lead='Rendimiento reciente de los fondos en pesos de Argentina, actualizado todos los días, comparado con el mejor plazo fijo.',
